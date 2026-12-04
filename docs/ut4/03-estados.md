@@ -11,7 +11,16 @@ En este apartado usamos **Jakarta Persistence** (`EntityManager`). Con `Session`
 
 ## La pregunta de este apartado
 
-En Hibernate nativo viste que se puede modificar una fila **cambiando un atributo de un objeto gestionado**, sin llamar a ningún método de actualización. Pero ¿qué significa que un objeto esté «gestionado»? ¿Ocurre lo mismo con cualquier objeto? La respuesta está en la **relación entre cada objeto y Hibernate**, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.
+Fíjate en este código: modifica una fila **sin llamar a ningún método de actualización**.
+
+```java
+tx.begin();
+Cliente c = em.find(Cliente.class, 1L);
+c.setEmail("nuevo@demo.es");   // no hay ningún "update"
+tx.commit();                   // y aun así la fila cambia
+```
+
+Funciona porque `c` está **gestionado** por Hibernate. Pero ¿qué significa eso? ¿Ocurre lo mismo con cualquier objeto? La respuesta está en la **relación entre cada objeto y Hibernate**, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.
 
 ## 1. Clase normal y clase persistente
 

@@ -163,7 +163,7 @@ Va en `src/main/resources/`.
   <session-factory>
     <!-- 1) Conexión -->
     <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/tienda_orm?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Europe/Madrid</property>
+    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/tienda_orm?serverTimezone=Europe/Madrid</property>
     <property name="hibernate.connection.username">tienda_user</property>
     <property name="hibernate.connection.password">CAMBIAR_PASSWORD</property>
 
@@ -375,6 +375,23 @@ El patrón no cambia; solo cambia la línea central:
 
 En `FROM Cliente`, `Cliente` es el nombre de la **clase**, no de la tabla: es una consulta HQL.
 
+!!! info "`find` busca solo por clave primaria"
+    - Devuelve **un objeto**, ya gestionado, o **`null`** si no existe.
+    - El valor que recibe es el del identificador (`<id>` o `@Id`) y debe ser de su mismo tipo. Si la clave es compuesta, se le pasa un objeto con todos sus campos.
+    - Para buscar por otro campo, aunque sea único, o para recuperar varios objetos, se usa una **consulta**.
+    - Dentro de una misma sesión, pedir dos veces el mismo id devuelve **el mismo objeto**, sin repetir el `select`.
+
+    ```java
+    // Por clave primaria
+    Cliente c = session.find(Cliente.class, 5);
+
+    // Por otro campo: consulta HQL
+    Cliente porEmail = session
+        .createQuery("from Cliente c where c.email = :email", Cliente.class)
+        .setParameter("email", "ana@demo.es")
+        .uniqueResult();        // null si no existe
+    ```
+
 !!! warning "Tutoriales antiguos"
     En **Hibernate 7** ya no existen `save()`, `update()`, `saveOrUpdate()` ni `delete()`, y `get()` está obsoleto. Usa `persist()`, `merge()`, `remove()` y `find()`.
 
@@ -423,14 +440,15 @@ Ahora comprueba sobre una aplicación completa todo el recorrido. Primero ejecú
 3. Pon la misma contraseña en `hibernate.cfg.xml`.
 4. Ejecuta la clase `com.example.App` desde el IDE.
 5. Da de alta un cliente y observa el SQL de la consola.
+6. En el menú de clientes, elige **4. Modificar email**. Verás un `select` y un `update`, aunque el método `cambiarEmail` de `ClienteDao` no llama a ningún método de actualización: el objeto está gestionado. Compáralo con `actualizar`, que usa `merge`.
 
-!!! warning "MySQL 8.4 o posterior"
-    El paso 3 del script (`ALTER USER ... mysql_native_password`) puede fallar porque ese método viene desactivado. **Coméntalo**: no es necesario. Si al conectar aparece `Public Key Retrieval is not allowed`, añade `&amp;allowPublicKeyRetrieval=true` a la URL de `hibernate.cfg.xml` (solo en el entorno local de prácticas).
+!!! warning "Si la conexión falla"
+    Si aparece `Public Key Retrieval is not allowed`, añade `&amp;allowPublicKeyRetrieval=true` al final de la URL de `hibernate.cfg.xml` (solo en el entorno local de prácticas).
 
 Recorre el código en este orden: `pom.xml` → `hibernate.cfg.xml` → `Cliente.java` junto a `Cliente.hbm.xml` → `HibernateUtil` → sigue un alta desde `MenuView` hasta `ClienteDao`.
 
 ??? tip "Mejora propuesta sobre el código"
-    En los DAO del proyecto, el `catch` está fuera del `try (Session ...)`, así que `rollback()` se llama cuando la sesión ya se ha cerrado. Compáralo con el patrón del apartado 7 y corrígelo.
+    En los DAO del proyecto, el `catch` está fuera del `try (Session ...)`, así que `rollback()` se llama cuando la sesión ya se ha cerrado. Compáralo con el patrón del apartado 7 (o con `cambiarEmail`, en `ClienteDao`) y corrígelo.
 
 ## 10. Comprueba lo aprendido
 
