@@ -4826,14 +4826,14 @@
 <p>HQL: <code>SELECT p FROM Producto p WHERE p.precio &gt;= :minimo</code>. SQL nativo: <code>SELECT COUNT(*) FROM productos</code>.</p>
 </details>
 <h2 id="actividad-4-componente-orm-ra6e">Actividad 4. Componente ORM (RA6.e)<a class="headerlink" href="#actividad-4-componente-orm-ra6e" title="Permanent link">&para;</a></h2>
-<p>Integra <code>ProductoJpaDAO</code> detrás de la interfaz <code>ProductoDAO</code>, sin escribir código de persistencia en el controlador.</p>
+<p>Integra una implementación <code>ProductoJpaDAO</code> detrás de la interfaz <code>ProductoDAO</code> de la <a href="../../ut3/08-actividades-descargas/">UT3</a>, sin escribir código de persistencia en el controlador.</p>
 <details class="success">
 <summary>Comprobación</summary>
 <p>El controlador solo conoce el servicio; el servicio utiliza la interfaz DAO; la implementación ORM utiliza <code>EntityManager</code>.</p>
 </details>
-<p>Este apartado reúne en un solo sitio los proyectos que has ido encontrando en cada página, por si necesitas volver a descargarlos.</p>
 <h2 id="catalogo-completo-de-proyectos-de-ejemplo">Catálogo completo de proyectos de ejemplo<a class="headerlink" href="#catalogo-completo-de-proyectos-de-ejemplo" title="Permanent link">&para;</a></h2>
-<p>Los proyectos proceden de las carpetas <code>code</code> del curso anterior y se han organizado siguiendo la teoría original. Cada ZIP conserva el código fuente y el POM del proyecto. Se ejecutan con JDK 21; las versiones de las librerías pueden variar entre proyectos, y la configuración válida es la de <code>persistence.xml</code> o <code>hibernate.cfg.xml</code>, aunque algún <code>README</code> indique otra.</p>
+<p>Este apartado reúne en un solo sitio los proyectos que has ido encontrando en cada página, por si necesitas volver a descargarlos.</p>
+<p>Se ejecutan con JDK 21. La configuración válida de cada uno es la de su <code>persistence.xml</code> o <code>hibernate.cfg.xml</code>.</p>
 <table>
 <thead>
 <tr>
@@ -4911,23 +4911,19 @@
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Configuración MySQL y validación</p>
-<p>Los ejemplos incluyen configuraciones de bases de datos diferentes. Antes de ejecutarlos, crea la base correspondiente y sustituye <code>CAMBIAR_PASSWORD</code> en el XML de configuración. Los ZIP están preparados como <strong>materiales para revisión</strong>, no como proyectos ya verificados con MySQL. No utilices una base de datos con información importante si el ejemplo tiene <code>create</code> o <code>create-drop</code>.</p>
+<p class="admonition-title">Antes de ejecutar</p>
+<p>Cada proyecto usa su propia base de datos. Créala y pon tu usuario y contraseña en el XML de configuración. No uses una base con información importante: varios scripts la borran, y las opciones <code>create</code> y <code>create-drop</code> eliminan tablas.</p>
 </div>
 <h2 id="como-trabajar-con-cada-proyecto">Cómo trabajar con cada proyecto<a class="headerlink" href="#como-trabajar-con-cada-proyecto" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Lee el apartado teórico y descarga el ZIP que aparece en esa misma página.</li>
 <li>Descomprime el proyecto y abre su carpeta en VS Code.</li>
 <li>Revisa el <code>pom.xml</code>, el XML de configuración y las entidades antes de ejecutar.</li>
-<li>Ejecuta <code>mvn clean test</code> y, si procede, el método <code>main</code> de la demostración.</li>
-<li>Compara los resultados con el PDF y contesta las preguntas del apartado.</li>
+<li>Ejecuta la clase que tiene el método <code>main</code> desde el IDE (en la mayoría de proyectos también con <code>mvn clean compile exec:java</code>).</li>
+<li>Compara los resultados con lo explicado en el apartado y contesta sus preguntas.</li>
 </ol>
 <h2 id="evaluacion">Evaluación<a class="headerlink" href="#evaluacion" title="Permanent link">&para;</a></h2>
 <p>Según la programación: <strong>40 % prueba objetiva</strong> y <strong>60 % práctica(s)</strong>. La práctica debe permitir evidenciar los CE del RA3 y el componente ORM del RA6.e; puede incluir comprobación individual de funcionamiento y explicación.</p>
-<div class="admonition note">
-<p class="admonition-title">Material del curso anterior</p>
-<p>Los PDF y ejemplos de las carpetas 01–07 se han utilizado como referencias para los contenidos. No se incluyen automáticamente todos los proyectos antiguos, porque sus dependencias y configuraciones deben verificarse antes de presentarlos como soluciones actualizadas.</p>
-</div>
 <h2 id="practicas-guiadas">Prácticas guiadas<a class="headerlink" href="#practicas-guiadas" title="Permanent link">&para;</a></h2>
 <p>Cada ZIP contiene el enunciado en PDF, el proyecto de partida y los scripts SQL.</p>
 <table>

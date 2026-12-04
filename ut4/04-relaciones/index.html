@@ -4809,7 +4809,6 @@
 <li>Usar <code>cascade</code>, <code>orphanRemoval</code> y <code>FetchType</code> con criterio.</li>
 </ul>
 </div>
-<p><strong>Sigue en:</strong> <a href="../04-herencia/">Herencia</a> y <a href="../04-ejercicios/">Ejercicios</a></p>
 <p>En SQL las tablas se relacionan con <strong>claves foráneas</strong>. En un ORM relacionamos <strong>objetos</strong>: usamos referencias y colecciones, no ids sueltos.</p>
 <h2 id="1-la-idea-que-lo-explica-todo-el-propietario">1. La idea que lo explica todo: el propietario<a class="headerlink" href="#1-la-idea-que-lo-explica-todo-el-propietario" title="Permanent link">&para;</a></h2>
 <p>Entre dos objetos la relación puede recorrerse en dos sentidos, pero en las tablas solo hay <strong>una</strong> clave foránea. Hibernate necesita saber cuál de los dos lados manda sobre ella. Entendido esto, los tres tipos de relación son variaciones de la misma idea.</p>
@@ -5105,14 +5104,13 @@
 </div>
 <ol>
 <li>Crea la base de datos con <code>src/main/resources/sql/01_crear_bd.sql</code>.</li>
-<li>Pon tu contraseña en <code>persistence.xml</code> (usuario <code>root</code>).</li>
+<li>Pon tu usuario y contraseña en <code>persistence.xml</code> (viene con <code>root</code>).</li>
 <li><code>mvn clean compile exec:java</code></li>
 </ol>
+<p>En la consola verás los mensajes de cada paso y el SQL que genera Hibernate. En Linux es habitual que <code>root</code> no pueda entrar con contraseña: usa otro usuario con permisos sobre la base de datos de la demo.</p>
 <div class="admonition warning">
-<p class="admonition-title">Repetir la demo N-M</p>
-<p>Antes de ejecutarla otra vez, borra y vuelve a crear la base de datos. El script no la borra y el nombre de las asignaturas es único, así que la segunda ejecución fallaría.</p>
-<div class="highlight"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">demo_jpa_relacion_nan</span><span class="p">;</span>
-</code></pre></div>
+<p class="admonition-title">Repetir una demo</p>
+<p>Cada script <strong>borra</strong> su base de datos si ya existe. Antes de repetir la demo N-M, ejecútalo de nuevo: el nombre de las asignaturas es único y, si no, la segunda ejecución falla.</p>
 </div>
 <h2 id="8-comprueba-lo-aprendido">8. Comprueba lo aprendido<a class="headerlink" href="#8-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
 <details class="question">

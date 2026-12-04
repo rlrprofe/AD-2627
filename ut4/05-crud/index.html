@@ -4843,10 +4843,12 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
+<p>Hay dos situaciones distintas. Si cargas el objeto en la misma transacción, está <em>managed</em> y basta con cambiarlo:</p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
-<span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Nuevo nombre"</span><span class="p">);</span><span class="w">                    </span><span class="c1">// dirty checking</span>
-
-<span class="n">Cliente</span><span class="w"> </span><span class="n">gestionado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">clienteDetached</span><span class="p">);</span><span class="w"> </span><span class="c1">// si estaba separado</span>
+<span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Nuevo nombre"</span><span class="p">);</span><span class="w">                    </span><span class="c1">// dirty checking: UPDATE al confirmar</span>
+</code></pre></div>
+<p>Si el objeto llega de fuera, porque se cargó con un <code>EntityManager</code> que ya se cerró, está <em>detached</em> y hay que usar <code>merge</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">gestionado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">clienteDetached</span><span class="p">);</span><span class="w"> </span><span class="c1">// el managed es el objeto devuelto</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -4862,7 +4864,7 @@
 <ul>
 <li>Con <code>cascade = PERSIST</code> o <code>ALL</code>, al guardar el cliente se guardan sus pedidos.</li>
 <li>Sin cascada de borrado, eliminar un padre con hijos produce un error de integridad referencial.</li>
-<li>En N-M no se borra en cascada.</li>
+<li>En N-M no conviene borrar en cascada: se eliminarían datos que otros comparten.</li>
 </ul>
 <h2 id="5-reducir-codigo-repetido">5. Reducir código repetido<a class="headerlink" href="#5-reducir-codigo-repetido" title="Permanent link">&para;</a></h2>
 <p>A estas alturas la plantilla se habría copiado en cada método. Como solo cambia la parte central, se puede escribir una vez y recibir esa parte como parámetro, mediante una expresión lambda.</p>
@@ -4892,11 +4894,12 @@
 </ul>
 </div>
 <ol>
-<li>Ejecuta <code>src/main/resources/sql/01_crear_bd.sql</code>.</li>
-<li>Pon tu contraseña en <code>persistence.xml</code>.</li>
+<li>Ejecuta <code>src/main/resources/sql/01_crear_bd.sql</code>. Borra la base <code>demo_jpa_crud_estados</code> si ya existe y la crea de nuevo.</li>
+<li>Pon tu usuario y contraseña en <code>persistence.xml</code> (viene con <code>root</code>).</li>
 <li><code>mvn clean compile exec:java</code></li>
-<li>El programa recorre ocho escenarios: alta, lectura, <em>dirty checking</em>, detached sin y con <code>merge</code>, error LAZY, acceso LAZY correcto y borrado.</li>
+<li>El programa recorre ocho escenarios: alta, lectura, <em>dirty checking</em>, detached sin y con <code>merge</code>, error LAZY, acceso LAZY correcto y borrado. En cada uno, compara el mensaje con el SQL que muestra la consola.</li>
 </ol>
+<p>En Linux es habitual que <code>root</code> no pueda entrar con contraseña: usa otro usuario con permisos sobre esa base de datos.</p>
 <h2 id="7-comprueba-lo-aprendido">7. Comprueba lo aprendido<a class="headerlink" href="#7-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>1. Dos cambios en una transacción; el segundo falla y haces <code>rollback</code>. ¿Qué queda guardado?</summary>

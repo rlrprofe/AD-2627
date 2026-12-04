@@ -4759,8 +4759,8 @@
 </ul>
 </div>
 <ol>
-<li>Ejecuta <code>src/main/resources/sql/01_crear_bd.sql</code> (base <code>demo_consola_orm</code>).</li>
-<li>Pon tu contraseña en <code>persistence.xml</code> (usuario <code>root</code>).</li>
+<li>Ejecuta <code>src/main/resources/sql/01_crear_bd.sql</code> (base <code>demo_consola_orm</code>). Si ya existe, la borra y la crea de nuevo con datos de ejemplo.</li>
+<li>Pon tu usuario y contraseña en <code>persistence.xml</code> (viene con <code>root</code>; en Linux puede que necesites otro usuario con permisos sobre esa base).</li>
 <li><code>mvn clean compile exec:java</code></li>
 </ol>
 <p>El proyecto usa <code>hbm2ddl.auto=validate</code>: sin el script, no arranca.</p>
@@ -4773,6 +4773,7 @@
 <li><code>ClienteService</code>: comprobación de correo duplicado.</li>
 <li>Sigue un alta desde el menú hasta la base de datos y explícala.</li>
 </ol>
+<p>Para ver el SQL mientras la sigues, pon <code>hibernate.show_sql</code> a <code>true</code> en <code>persistence.xml</code>. Está desactivado para que no se mezcle con los menús.</p>
 <h2 id="4-retos">4. Retos<a class="headerlink" href="#4-retos" title="Permanent link">&para;</a></h2>
 <p>Cuando entiendas el recorrido, amplíalo. En cada reto, decide primero <strong>en qué capa</strong> va el cambio.</p>
 <details class="question">

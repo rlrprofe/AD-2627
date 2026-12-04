@@ -4091,6 +4091,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Ejemplos habituales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos-sueltos-recuentos-y-grupos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos sueltos, recuentos y grupos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4676,6 +4693,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Ejemplos habituales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atributos-sueltos-recuentos-y-grupos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atributos sueltos, recuentos y grupos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4836,6 +4870,37 @@
 <span class="w">  </span><span class="p">.</span><span class="na">setMaxResults</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w">    </span><span class="c1">// devuelve 10</span>
 <span class="w">  </span><span class="p">.</span><span class="na">getResultList</span><span class="p">();</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Paginación y <code>JOIN FETCH</code></p>
+<p>No combines la paginación con el <code>JOIN FETCH</code> de una <strong>colección</strong>: cada fila del resultado corresponde a un elemento de la colección y Hibernate tiene que paginar en memoria, después de traerlo todo.</p>
+</div>
+<h3 id="atributos-sueltos-recuentos-y-grupos">Atributos sueltos, recuentos y grupos<a class="headerlink" href="#atributos-sueltos-recuentos-y-grupos" title="Permanent link">&para;</a></h3>
+<p>Una consulta no siempre devuelve entidades. Según lo que pidas en <code>SELECT</code>, cambia el tipo de resultado:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Un solo atributo: lista de String</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nombres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span>
+<span class="w">    </span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span><span class="s">"SELECT c.nombre FROM Cliente c"</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getResultList</span><span class="p">();</span>
+
+<span class="c1">// Un recuento: un único valor</span>
+<span class="n">Long</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span>
+<span class="w">    </span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span><span class="s">"SELECT COUNT(c) FROM Cliente c"</span><span class="p">,</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getSingleResult</span><span class="p">();</span>
+
+<span class="c1">// Varias columnas: cada fila es un Object[]</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">Object</span><span class="o">[]&gt;</span><span class="w"> </span><span class="n">filas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"SELECT c.nombre, COUNT(p) FROM Cliente c LEFT JOIN c.pedidos p "</span>
+<span class="w">      </span><span class="o">+</span><span class="w"> </span><span class="s">"GROUP BY c.id, c.nombre"</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">[]</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getResultList</span><span class="p">();</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Object</span><span class="o">[]</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">filas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">f</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>GROUP BY</code> forma un grupo por cada valor y las funciones (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>) se calculan en cada grupo.</li>
+<li><code>HAVING</code> filtra <strong>grupos</strong>, igual que <code>WHERE</code> filtra filas. Por ejemplo, <code>HAVING COUNT(p) &gt; 1</code> deja los clientes con más de un pedido.</li>
+<li>Con <code>LEFT JOIN</code> aparecen también los clientes sin pedidos; con <code>JOIN</code>, no.</li>
+</ul>
 <h2 id="4-sql-nativo">4. SQL nativo<a class="headerlink" href="#4-sql-nativo" title="Permanent link">&para;</a></h2>
 <p>JPQL cubre la mayoría de los casos. Cuando no llega, no hace falta abandonar el ORM: se puede enviar SQL desde el mismo <code>EntityManager</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">Object</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">createNativeQuery</span><span class="p">(</span><span class="s">"SELECT COUNT(*) FROM clientes"</span><span class="p">).</span><span class="na">getSingleResult</span><span class="p">();</span>
@@ -4853,7 +4918,13 @@
 <li><a href="../../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip"><code>jpa-demo-jpql-consultas-mysql</code> (ZIP)</a> — proyecto completo, con su script SQL</li>
 </ul>
 </div>
-<p>Ejecuta el script SQL, pon tu contraseña y lanza <code>mvn clean compile exec:java</code>. Recorre: consulta básica, parámetro, ordenación, relación, paginación, error LAZY y <code>JOIN FETCH</code>.</p>
+<ol>
+<li>Ejecuta <code>src/main/resources/sql/01_crear_bd.sql</code>. Borra la base <code>demo_jpa_jpql</code> si ya existe y la crea de nuevo.</li>
+<li>Pon tu usuario y contraseña en <code>persistence.xml</code> (viene con <code>root</code>; en Linux puede que necesites otro usuario con permisos sobre esa base).</li>
+<li>Lanza <code>mvn clean compile exec:java</code>.</li>
+</ol>
+<p>El programa inserta datos de prueba si la base está vacía y recorre: consulta básica, parámetro, ordenación, relación, paginación, error LAZY y <code>JOIN FETCH</code>.</p>
+<p>El último escenario combina <code>JOIN FETCH</code> con <code>setMaxResults(1)</code> para simplificar el ejemplo: es justo el caso del aviso del apartado 3.</p>
 <h2 id="6-comprueba-lo-aprendido">6. Comprueba lo aprendido<a class="headerlink" href="#6-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>1. ¿Por qué falla <code>SELECT c FROM clientes c</code>?</summary>
