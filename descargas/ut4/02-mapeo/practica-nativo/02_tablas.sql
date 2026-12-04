@@ -1,0 +1,9 @@
+SET NAMES utf8mb4;
+USE biblioteca_orm;
+
+CREATE TABLE IF NOT EXISTS libros (
+  id     BIGINT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(150) NOT NULL,
+  isbn   VARCHAR(20)  NOT NULL UNIQUE,
+  anio   INT          NOT NULL
+);

@@ -18,7 +18,7 @@
         <link rel="prev" href="../00-antes-de-empezar/">
       
       
-        <link rel="next" href="../02-mapeo/">
+        <link rel="next" href="../01-actividades-introduccion/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>4.1. Introducción al ORM - Acceso a Datos - 2º DAM</title>
+        <title>Teoría - Acceso a Datos - 2º DAM</title>
       
     
     
@@ -106,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              4.1. Introducción al ORM
+              Teoría
             
           </span>
         </div>
@@ -3554,6 +3554,61 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1. Introducción al ORM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.1. Introducción al ORM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -3569,7 +3624,7 @@
   <span class="md-ellipsis">
     
   
-    4.1. Introducción al ORM
+    Teoría
   
 
     
@@ -3587,7 +3642,7 @@
   <span class="md-ellipsis">
     
   
-    4.1. Introducción al ORM
+    Teoría
   
 
     
@@ -3632,6 +3687,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Persistencia: memoria frente a almacenamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#persistencia-y-arquitectura-de-una-aplicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistencia y arquitectura de una aplicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3643,6 +3715,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. ¿Qué es ORM?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jpa-y-hibernate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPA y Hibernate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-problema-resuelve-el-mapeo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué problema resuelve el mapeo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3653,6 +3753,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. ORM frente a JDBC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparacion-razonada-entre-jdbc-y-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparación razonada entre JDBC y ORM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3679,60 +3796,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#desarrollo-de-los-contenidos-del-documento-original" class="md-nav__link">
+  <a href="#6-actividades-de-aprendizaje" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Desarrollo de los contenidos del documento original
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Desarrollo de los contenidos del documento original">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#persistencia-y-arquitectura-de-una-aplicacion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Persistencia y arquitectura de una aplicación
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#que-problema-resuelve-el-mapeo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué problema resuelve el mapeo?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#comparacion-razonada-entre-jdbc-y-orm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comparación razonada entre JDBC y ORM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#actividades-de-aprendizaje-del-material-original" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Actividades de aprendizaje del material original
+        6. Actividades de aprendizaje
       
     </span>
   </a>
@@ -3740,10 +3807,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#documentacion-teorica-original-de-referencia" class="md-nav__link">
+  <a href="#7-comprueba-lo-aprendido" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Documentación teórica original de referencia
+        7. Comprueba lo aprendido
       
     </span>
   </a>
@@ -3766,8 +3833,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-mapeo/" class="md-nav__link">
+      <a href="../01-actividades-introduccion/" class="md-nav__link">
         
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3781,7 +3903,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.2. Configuración y mapeo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-mapeo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hibernate nativo
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-practica-nativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica guiada nativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-jakarta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jakarta Persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3821,9 +4043,28 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../04-relaciones/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3837,7 +4078,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.4. Relaciones entre entidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asociaciones
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-herencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4407,6 +4748,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Persistencia: memoria frente a almacenamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#persistencia-y-arquitectura-de-una-aplicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistencia y arquitectura de una aplicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4418,6 +4776,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. ¿Qué es ORM?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jpa-y-hibernate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPA y Hibernate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-problema-resuelve-el-mapeo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué problema resuelve el mapeo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4428,6 +4814,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. ORM frente a JDBC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comparacion-razonada-entre-jdbc-y-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparación razonada entre JDBC y ORM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4454,60 +4857,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#desarrollo-de-los-contenidos-del-documento-original" class="md-nav__link">
+  <a href="#6-actividades-de-aprendizaje" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Desarrollo de los contenidos del documento original
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Desarrollo de los contenidos del documento original">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#persistencia-y-arquitectura-de-una-aplicacion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Persistencia y arquitectura de una aplicación
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#que-problema-resuelve-el-mapeo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ¿Qué problema resuelve el mapeo?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#comparacion-razonada-entre-jdbc-y-orm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comparación razonada entre JDBC y ORM
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#actividades-de-aprendizaje-del-material-original" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Actividades de aprendizaje del material original
+        6. Actividades de aprendizaje
       
     </span>
   </a>
@@ -4515,10 +4868,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#documentacion-teorica-original-de-referencia" class="md-nav__link">
+  <a href="#7-comprueba-lo-aprendido" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Documentación teórica original de referencia
+        7. Comprueba lo aprendido
       
     </span>
   </a>
@@ -4548,11 +4901,23 @@
 <h1 id="41-introduccion-a-la-persistencia-y-orm">4.1. Introducción a la persistencia y ORM<a class="headerlink" href="#41-introduccion-a-la-persistencia-y-orm" title="Permanent link">&para;</a></h1>
 <h2 id="objetivos">Objetivos<a class="headerlink" href="#objetivos" title="Permanent link">&para;</a></h2>
 <p>Comprender qué significa persistir datos, por qué los objetos Java no se guardan automáticamente al finalizar el programa y qué aporta un ORM frente al acceso mediante JDBC.</p>
+<p>Seguiremos un orden de preguntas: ¿qué significa guardar datos?, ¿qué es un ORM?, ¿qué cambia respecto a JDBC?</p>
 <h2 id="1-persistencia-memoria-frente-a-almacenamiento">1. Persistencia: memoria frente a almacenamiento<a class="headerlink" href="#1-persistencia-memoria-frente-a-almacenamiento" title="Permanent link">&para;</a></h2>
 <p>Cuando creamos <code>new Producto("Teclado", 19.95)</code>, el objeto vive en la memoria de la aplicación. Si el proceso termina, ese objeto desaparece. <strong>Persistir</strong> significa almacenar sus datos en un medio duradero para recuperarlos en otra ejecución.</p>
 <p>En JDBC aprendimos a abrir una conexión, preparar una sentencia SQL, asignar parámetros y transformar filas de <code>ResultSet</code> en objetos Java. Este trabajo es correcto, pero suele repetirse en cada DAO.</p>
+<pre class="mermaid"><code>flowchart LR
+    O["Objeto en memoria&lt;br/&gt;desaparece al cerrar"] --&gt;|guardar| BD[("Base de datos&lt;br/&gt;permanece")]
+    BD --&gt;|recuperar| O</code></pre>
+<p>Necesitan persistencia, por ejemplo, una tienda online (clientes y pedidos), una aplicación de notas o un sistema de gestión académica.</p>
+<h3 id="persistencia-y-arquitectura-de-una-aplicacion">Persistencia y arquitectura de una aplicación<a class="headerlink" href="#persistencia-y-arquitectura-de-una-aplicacion" title="Permanent link">&para;</a></h3>
+<p>La <strong>presentación</strong> se comunica con el usuario, la <strong>lógica de negocio</strong> aplica las reglas y la <strong>persistencia</strong> accede al almacenamiento.</p>
+<pre class="mermaid"><code>flowchart LR
+    P["Presentación&lt;br/&gt;consola, web, JavaFX"] --&gt; N["Negocio&lt;br/&gt;reglas y validaciones"] --&gt; D["Acceso a datos&lt;br/&gt;JDBC u ORM"] --&gt; BD[("Base de datos")]</code></pre>
+<p>Estas capas no son exclusivas de Hibernate: también se utilizan con JDBC. Lo que cambia es <strong>cómo se implementa el acceso a los datos</strong>. <strong>MVC</strong> (Modelo, Vista, Controlador) organiza la parte de interacción y se combina con estas capas.</p>
 <h2 id="2-que-es-orm">2. ¿Qué es ORM?<a class="headerlink" href="#2-que-es-orm" title="Permanent link">&para;</a></h2>
 <p><strong>Object-Relational Mapping</strong> (mapeo objeto-relacional) es una técnica que relaciona las clases y propiedades de un programa con tablas y columnas de una base de datos relacional.</p>
+<pre class="mermaid"><code>flowchart LR
+    J["Java&lt;br/&gt;objeto Producto"] &lt;--&gt; M["ORM&lt;br/&gt;usa el mapeo"] &lt;--&gt; T[("Tabla productos&lt;br/&gt;fila")]</code></pre>
 <table>
 <thead>
 <tr>
@@ -4584,39 +4949,46 @@
 </tbody>
 </table>
 <p>Hibernate es una implementación muy utilizada de esta técnica. <strong>JPA/Jakarta Persistence</strong> define una API y unas reglas estándar; Hibernate puede actuar como su proveedor.</p>
+<h3 id="jpa-y-hibernate">JPA y Hibernate<a class="headerlink" href="#jpa-y-hibernate" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jakarta Persistence (JPA)</th>
+<th>Hibernate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué es</td>
+<td>Especificación</td>
+<td>Implementación</td>
+</tr>
+<tr>
+<td>¿Funciona sola?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Es estándar?</td>
+<td>Sí</td>
+<td>No, pero lo implementa</td>
+</tr>
+</tbody>
+</table>
+<p>Otras implementaciones son EclipseLink y OpenJPA. Más detalle en <a href="../00-antes-de-empezar/">Antes de empezar</a>.</p>
+<pre class="mermaid"><code>flowchart TB
+    APP["Tu aplicación"] --&gt; JPA["Jakarta Persistence&lt;br/&gt;reglas e interfaces"] --&gt; H["Hibernate&lt;br/&gt;las implementa"] --&gt; JDBC["JDBC"] --&gt; BD[("Base de datos")]</code></pre>
+<h3 id="que-problema-resuelve-el-mapeo">¿Qué problema resuelve el mapeo?<a class="headerlink" href="#que-problema-resuelve-el-mapeo" title="Permanent link">&para;</a></h3>
+<p>En Java trabajamos con objetos, atributos y referencias; en MySQL, con tablas, columnas y claves foráneas. El ORM resuelve buena parte de la traducción entre ambos modelos.</p>
+<p>Considera una clase <code>Cliente</code> con <code>id</code>, <code>nombre</code> y una colección de pedidos. En la base de datos podríamos tener las tablas <code>clientes</code> y <code>pedidos</code>, relacionadas mediante <code>cliente_id</code>. El ORM necesita saber qué atributo es la clave primaria y cómo se relacionan las entidades; después construye las operaciones SQL necesarias.</p>
 <h2 id="3-orm-frente-a-jdbc">3. ORM frente a JDBC<a class="headerlink" href="#3-orm-frente-a-jdbc" title="Permanent link">&para;</a></h2>
+<p>Ya sabemos qué hace un ORM. La pregunta siguiente es si compensa frente a lo que ya dominas de la unidad anterior.</p>
 <p><strong>Ventajas:</strong> menos código repetitivo, trabajo orientado a objetos, seguimiento de cambios de entidades y gestión de asociaciones. <strong>Inconvenientes:</strong> curva de aprendizaje, SQL generado menos evidente, posibles consultas ineficientes y necesidad de entender el contexto de persistencia.</p>
 <div class="admonition tip">
 <p class="admonition-title">ORM no elimina SQL</p>
 <p>El ORM genera o ejecuta SQL contra la base de datos. Comprender claves, índices, transacciones y consultas SQL sigue siendo imprescindible.</p>
 </div>
-<h2 id="4-ejemplo-conceptual">4. Ejemplo conceptual<a class="headerlink" href="#4-ejemplo-conceptual" title="Permanent link">&para;</a></h2>
-<p>Con JDBC:</p>
-<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"INSERT INTO productos (nombre, precio) VALUES (?, ?)"</span><span class="p">;</span>
-<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexion</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">.</span><span class="na">getNombre</span><span class="p">());</span>
-<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">setDouble</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">.</span><span class="na">getPrecio</span><span class="p">());</span>
-<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">();</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>Con Jakarta Persistence, dentro de una transacción:</p>
-<div class="highlight"><pre><span></span><code><span class="n">entityManager</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">producto</span><span class="p">);</span>
-</code></pre></div>
-<p>La segunda instrucción parece más sencilla porque <strong>el mapeo ya indica cómo almacenar la entidad</strong>. La configuración y la transacción siguen siendo necesarias.</p>
-<h2 id="5-actividad-de-inicio">5. Actividad de inicio<a class="headerlink" href="#5-actividad-de-inicio" title="Permanent link">&para;</a></h2>
-<p>Explica con tus palabras qué problemas aparecen si una aplicación mantiene todos los productos únicamente en un <code>ArrayList</code>.</p>
-<details class="success">
-<summary>Orientación</summary>
-<p>Los objetos desaparecen al finalizar el programa; no hay persistencia. Para conservarlos necesitamos ficheros, una base de datos u otro almacenamiento. Un ORM permite trabajar con objetos sin programar manualmente todas las sentencias CRUD.</p>
-</details>
-<p><strong>Referencia de partida:</strong> PDF <code>1.1 IntroORM.pdf</code> del material del curso anterior.</p>
-<h2 id="desarrollo-de-los-contenidos-del-documento-original">Desarrollo de los contenidos del documento original<a class="headerlink" href="#desarrollo-de-los-contenidos-del-documento-original" title="Permanent link">&para;</a></h2>
-<h3 id="persistencia-y-arquitectura-de-una-aplicacion">Persistencia y arquitectura de una aplicación<a class="headerlink" href="#persistencia-y-arquitectura-de-una-aplicacion" title="Permanent link">&para;</a></h3>
-<p>En una aplicación Java podemos distinguir entre los <strong>datos que solo existen durante la ejecución</strong> y los que deben permanecer cuando el programa termina. Un objeto <code>Producto</code> creado con <code>new</code> no se guarda por sí mismo. La capa de persistencia se encarga de transformar ese estado temporal en datos almacenados y de recuperarlos cuando sea necesario.</p>
-<p>El PDF original presenta las capas habituales de una aplicación. La <strong>vista</strong> se comunica con el usuario; la <strong>lógica de negocio</strong> aplica las reglas; y la <strong>persistencia</strong> accede al almacenamiento. Estas capas no son una característica exclusiva de Hibernate: también se utilizan con JDBC. Lo que cambia es <strong>cómo se implementa el acceso a los datos</strong>.</p>
-<h3 id="que-problema-resuelve-el-mapeo">¿Qué problema resuelve el mapeo?<a class="headerlink" href="#que-problema-resuelve-el-mapeo" title="Permanent link">&para;</a></h3>
-<p>En Java trabajamos con objetos, atributos y referencias. En MySQL trabajamos con tablas, columnas y claves foráneas. El ORM resuelve buena parte de la traducción entre ambos modelos.</p>
-<p>Considera una clase <code>Cliente</code> con <code>id</code>, <code>nombre</code> y una colección de pedidos. En la base de datos podríamos tener las tablas <code>clientes</code> y <code>pedidos</code>, relacionadas mediante <code>cliente_id</code>. El ORM necesita saber qué atributo representa la clave primaria y cómo se relacionan las entidades; después puede construir las operaciones SQL necesarias.</p>
 <h3 id="comparacion-razonada-entre-jdbc-y-orm">Comparación razonada entre JDBC y ORM<a class="headerlink" href="#comparacion-razonada-entre-jdbc-y-orm" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4660,7 +5032,52 @@
 </tbody>
 </table>
 <p>El ORM <strong>no es siempre mejor</strong>. Para consultas muy específicas o tareas sencillas, JDBC puede ser suficiente. Hibernate resulta especialmente útil cuando tenemos muchas entidades y queremos mantener el código centrado en el modelo de objetos.</p>
-<h2 id="actividades-de-aprendizaje-del-material-original">Actividades de aprendizaje del material original<a class="headerlink" href="#actividades-de-aprendizaje-del-material-original" title="Permanent link">&para;</a></h2>
+<h2 id="4-ejemplo-conceptual">4. Ejemplo conceptual<a class="headerlink" href="#4-ejemplo-conceptual" title="Permanent link">&para;</a></h2>
+<p>La diferencia se aprecia mejor con la misma operación escrita de las dos formas.</p>
+<p>Con JDBC:</p>
+<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"INSERT INTO productos (nombre, precio) VALUES (?, ?)"</span><span class="p">;</span>
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexion</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">.</span><span class="na">getNombre</span><span class="p">());</span>
+<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">setDouble</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">producto</span><span class="p">.</span><span class="na">getPrecio</span><span class="p">());</span>
+<span class="w">    </span><span class="n">ps</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Con Jakarta Persistence, dentro de una transacción:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entityManager</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">producto</span><span class="p">);</span>
+</code></pre></div>
+<p>La segunda instrucción parece más sencilla porque <strong>el mapeo ya indica cómo almacenar la entidad</strong>. La configuración y la transacción siguen siendo necesarias.</p>
+<p>Lo mismo ocurre al leer un dato:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">JDBC</label><label for="__tabbed_1_2">ORM</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SELECT id, nombre, email FROM clientes WHERE id = ?"</span><span class="p">;</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexion</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">st</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">idBuscado</span><span class="p">);</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cliente</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"nombre"</span><span class="p">),</span><span class="w"> </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"email"</span><span class="p">));</span>
+<span class="w">            </span><span class="n">c</span><span class="p">.</span><span class="na">setId</span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"id"</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entityManager</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">idBuscado</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="5-actividad-de-inicio">5. Actividad de inicio<a class="headerlink" href="#5-actividad-de-inicio" title="Permanent link">&para;</a></h2>
+<p>Antes de pasar al mapeo, relaciona lo leído con un caso propio.</p>
+<p>Explica con tus palabras qué problemas aparecen si una aplicación mantiene todos los productos únicamente en un <code>ArrayList</code>.</p>
+<details class="success">
+<summary>Orientación</summary>
+<p>Los objetos desaparecen al finalizar el programa; no hay persistencia. Para conservarlos necesitamos ficheros, una base de datos u otro almacenamiento. Un ORM permite trabajar con objetos sin programar manualmente todas las sentencias CRUD.</p>
+</details>
+<h2 id="6-actividades-de-aprendizaje">6. Actividades de aprendizaje<a class="headerlink" href="#6-actividades-de-aprendizaje" title="Permanent link">&para;</a></h2>
+<p>Estas tres actividades recorren, en el mismo orden, las ideas del apartado: persistencia, comparación y capas.</p>
 <p><strong>Actividad A. Memoria o persistencia.</strong> Clasifica: una partida que desaparece al cerrar el juego, un pedido que podemos consultar al día siguiente, un formulario sin enviar, un documento guardado en la nube y una variable local <code>int</code>.</p>
 <details class="success">
 <summary>Solución orientativa</summary>
@@ -4676,11 +5093,20 @@
 <summary>Orientación</summary>
 <p>En una tienda: <code>MenuVista</code>, <code>ProductoService</code> y <code>ProductoDAO</code>. JDBC o Hibernate son <strong>alternativas de implementación</strong> de la persistencia, no sustitutos de la vista ni de las reglas de negocio.</p>
 </details>
-<h2 id="documentacion-teorica-original-de-referencia">Documentación teórica original de referencia<a class="headerlink" href="#documentacion-teorica-original-de-referencia" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="../../descargas/ut4/teoria/1.1%20IntroORM.pdf">Consultar PDF: 1.1 IntroORM</a></li>
-<li><a href="../../descargas/ut4/teoria/1.2%20ActividadesAprendizaje.pdf">Consultar PDF: 1.2 ActividadesAprendizaje</a></li>
-</ul>
+<p>Tienes más actividades en <a href="../01-actividades-introduccion/">Actividades de introducción</a>.</p>
+<h2 id="7-comprueba-lo-aprendido">7. Comprueba lo aprendido<a class="headerlink" href="#7-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>1. Verdadero o falso: con un ORM no hace falta saber SQL.</summary>
+<p>Falso. Hace falta para diseñar, depurar y optimizar.</p>
+</details>
+<details class="question">
+<summary>2. ¿En qué capa está el ORM?</summary>
+<p>En la de acceso a datos.</p>
+</details>
+<details class="question">
+<summary>3. ¿A qué corresponde una referencia entre dos entidades?</summary>
+<p>A una clave foránea o, en las relaciones N-M, a una tabla intermedia.</p>
+</details>
 
 
 

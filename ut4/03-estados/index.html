@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://rlrprofe.github.io/AD-2627/ut4/03-estados/">
       
       
-        <link rel="prev" href="../02-mapeo/">
+        <link rel="prev" href="../02-jakarta/">
       
       
         <link rel="next" href="../04-relaciones/">
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#43-clases-persistentes-sesiones-y-estados" class="md-skip">
+        <a href="#43-clases-persistentes-y-estados" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -3552,6 +3552,59 @@
   
   
   
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1. Introducción al ORM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.1. Introducción al ORM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../01-introduccion/" class="md-nav__link">
         
@@ -3560,7 +3613,7 @@
   <span class="md-ellipsis">
     
   
-    4.1. Introducción al ORM
+    Teoría
   
 
     
@@ -3581,8 +3634,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-mapeo/" class="md-nav__link">
+      <a href="../01-actividades-introduccion/" class="md-nav__link">
         
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3596,7 +3704,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.2. Configuración y mapeo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-mapeo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hibernate nativo
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-practica-nativo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica guiada nativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-jakarta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jakarta Persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3669,10 +3877,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-que-es-una-entidad-persistente" class="md-nav__link">
+  <a href="#la-pregunta-de-este-apartado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. ¿Qué es una entidad persistente?
+        La pregunta de este apartado
       
     </span>
   </a>
@@ -3680,10 +3888,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-contexto-de-persistencia" class="md-nav__link">
+  <a href="#1-clase-normal-y-clase-persistente" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Contexto de persistencia
+        1. Clase normal y clase persistente
       
     </span>
   </a>
@@ -3691,10 +3899,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-ejemplo-comentado" class="md-nav__link">
+  <a href="#2-el-contexto-de-persistencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Ejemplo comentado
+        2. El contexto de persistencia
       
     </span>
   </a>
@@ -3702,55 +3910,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-actualizacion-de-objetos" class="md-nav__link">
+  <a href="#3-los-estados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Actualización de objetos
+        3. Los estados
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-carga-diferida-lazy-loading" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Carga diferida (lazy loading)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-actividad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Actividad
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#laboratorio-guiado-observar-los-estados-en-ejecucion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Laboratorio guiado: observar los estados en ejecución
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Laboratorio guiado: observar los estados en ejecución">
+    <nav class="md-nav" aria-label="3. Los estados">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#proyecto-jpa-hibernate-estados-demo" class="md-nav__link">
+  <a href="#31-transient" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Proyecto: jpa-hibernate-estados-demo
+        3.1. Transient
       
     </span>
   </a>
@@ -3758,10 +3933,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#secuencia-de-comprobacion" class="md-nav__link">
+  <a href="#32-de-transient-a-managed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Secuencia de comprobación
+        3.2. De transient a managed
       
     </span>
   </a>
@@ -3769,10 +3944,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#preguntas-de-comprension" class="md-nav__link">
+  <a href="#33-managed-y-dirty-checking" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preguntas de comprensión
+        3.3. Managed y dirty checking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-detached" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Detached
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-volver-a-gestionar-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Volver a gestionar: merge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Removed
       
     </span>
   </a>
@@ -3785,10 +3993,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#documentacion-teorica-original-de-referencia" class="md-nav__link">
+  <a href="#4-el-problema-clasico-carga-diferida" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Documentación teórica original de referencia
+        4. El problema clásico: carga diferida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-que-pasa-si-haz-tu-apuesta-antes-de-abrir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ¿Qué pasa si...? (haz tu apuesta antes de abrir)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-laboratorio-jpa-hibernate-estados-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Laboratorio: jpa-hibernate-estados-demo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica guiada
       
     </span>
   </a>
@@ -3810,9 +4051,28 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../04-relaciones/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -3826,7 +4086,107 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.4. Relaciones entre entidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asociaciones
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-herencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4377,10 +4737,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-que-es-una-entidad-persistente" class="md-nav__link">
+  <a href="#la-pregunta-de-este-apartado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. ¿Qué es una entidad persistente?
+        La pregunta de este apartado
       
     </span>
   </a>
@@ -4388,10 +4748,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-contexto-de-persistencia" class="md-nav__link">
+  <a href="#1-clase-normal-y-clase-persistente" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Contexto de persistencia
+        1. Clase normal y clase persistente
       
     </span>
   </a>
@@ -4399,10 +4759,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-ejemplo-comentado" class="md-nav__link">
+  <a href="#2-el-contexto-de-persistencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Ejemplo comentado
+        2. El contexto de persistencia
       
     </span>
   </a>
@@ -4410,55 +4770,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-actualizacion-de-objetos" class="md-nav__link">
+  <a href="#3-los-estados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Actualización de objetos
+        3. Los estados
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-carga-diferida-lazy-loading" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Carga diferida (lazy loading)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-actividad" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Actividad
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#laboratorio-guiado-observar-los-estados-en-ejecucion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Laboratorio guiado: observar los estados en ejecución
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Laboratorio guiado: observar los estados en ejecución">
+    <nav class="md-nav" aria-label="3. Los estados">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#proyecto-jpa-hibernate-estados-demo" class="md-nav__link">
+  <a href="#31-transient" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Proyecto: jpa-hibernate-estados-demo
+        3.1. Transient
       
     </span>
   </a>
@@ -4466,10 +4793,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#secuencia-de-comprobacion" class="md-nav__link">
+  <a href="#32-de-transient-a-managed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Secuencia de comprobación
+        3.2. De transient a managed
       
     </span>
   </a>
@@ -4477,10 +4804,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#preguntas-de-comprension" class="md-nav__link">
+  <a href="#33-managed-y-dirty-checking" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Preguntas de comprensión
+        3.3. Managed y dirty checking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-detached" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. Detached
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-volver-a-gestionar-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. Volver a gestionar: merge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. Removed
       
     </span>
   </a>
@@ -4493,10 +4853,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#documentacion-teorica-original-de-referencia" class="md-nav__link">
+  <a href="#4-el-problema-clasico-carga-diferida" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Documentación teórica original de referencia
+        4. El problema clásico: carga diferida
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-que-pasa-si-haz-tu-apuesta-antes-de-abrir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ¿Qué pasa si...? (haz tu apuesta antes de abrir)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-laboratorio-jpa-hibernate-estados-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Laboratorio: jpa-hibernate-estados-demo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practica-guiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Práctica guiada
       
     </span>
   </a>
@@ -4523,96 +4916,235 @@
   
 
 
-<h1 id="43-clases-persistentes-sesiones-y-estados">4.3. Clases persistentes, sesiones y estados<a class="headerlink" href="#43-clases-persistentes-sesiones-y-estados" title="Permanent link">&para;</a></h1>
-<h2 id="1-que-es-una-entidad-persistente">1. ¿Qué es una entidad persistente?<a class="headerlink" href="#1-que-es-una-entidad-persistente" title="Permanent link">&para;</a></h2>
-<p>Es un objeto Java cuyo estado puede gestionarse mediante ORM. No todos los objetos de una aplicación son entidades: las clases de vista, controlador y configuración no tienen por qué almacenarse.</p>
-<h2 id="2-contexto-de-persistencia">2. Contexto de persistencia<a class="headerlink" href="#2-contexto-de-persistencia" title="Permanent link">&para;</a></h2>
-<p>El <code>EntityManager</code> administra un <strong>contexto de persistencia</strong>: mantiene entidades gestionadas, detecta cambios y coordina su sincronización con la base de datos.</p>
+<h1 id="43-clases-persistentes-y-estados">4.3. Clases persistentes y estados<a class="headerlink" href="#43-clases-persistentes-y-estados" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Al terminar este apartado sabrás</p>
+<ul>
+<li>Qué es una clase persistente y qué es el contexto de persistencia.</li>
+<li>Reconocer los estados de una entidad y predecir qué SQL se ejecutará.</li>
+<li>Evitar los dos errores clásicos: cambios que no se guardan y <code>LazyInitializationException</code>.</li>
+</ul>
+</div>
+<p><strong>Descargas:</strong> <a href="../../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip">proyecto <code>jpa-hibernate-estados-demo</code></a></p>
+<p>En este apartado usamos <strong>Jakarta Persistence</strong> (<code>EntityManager</code>). Con <code>Session</code> los estados significan lo mismo.</p>
+<h2 id="la-pregunta-de-este-apartado">La pregunta de este apartado<a class="headerlink" href="#la-pregunta-de-este-apartado" title="Permanent link">&para;</a></h2>
+<p>En los ejemplos anteriores a veces bastaba cambiar un atributo para que la base de datos se actualizara, y otras veces no. La explicación está en la <strong>relación entre cada objeto y Hibernate</strong>, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.</p>
+<h2 id="1-clase-normal-y-clase-persistente">1. Clase normal y clase persistente<a class="headerlink" href="#1-clase-normal-y-clase-persistente" title="Permanent link">&para;</a></h2>
+<p>Para hablar de estados, antes hay que saber qué objetos pueden tenerlos.</p>
+<p>Una <strong>clase persistente</strong> es una clase Java que el ORM sabe guardar y recuperar, porque tiene un <strong>mapeo</strong> (anotaciones o <code>hbm.xml</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cliente</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"ana@demo.es"</span><span class="p">);</span><span class="w">  </span><span class="c1">// solo en memoria</span>
+<span class="n">em</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// ahora el ORM la gestiona</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Error conceptual típico</p>
+<p>"He creado el objeto, ¿por qué no está en la base de datos?" Porque <strong>crear un objeto no es persistirlo</strong>.</p>
+</div>
+<h2 id="2-el-contexto-de-persistencia">2. El contexto de persistencia<a class="headerlink" href="#2-el-contexto-de-persistencia" title="Permanent link">&para;</a></h2>
+<p>Que una clase sea persistente no significa que todos sus objetos estén controlados. Solo lo están los que se encuentran en un lugar concreto.</p>
+<p>Es el espacio de memoria en el que el <code>EntityManager</code> guarda las entidades que está <strong>vigilando</strong>. De ellas recuerda cómo estaban y detecta qué cambia.</p>
+<div class="admonition tip">
+<p class="admonition-title">Analogía</p>
+<p>Es como un documento compartido abierto: lo que cambias mientras está abierto y se confirma, queda. Una copia descargada ya no se sincroniza.</p>
+</div>
+<h2 id="3-los-estados">3. Los estados<a class="headerlink" href="#3-los-estados" title="Permanent link">&para;</a></h2>
+<p>Según esté o no en ese contexto, y tenga o no fila en la base de datos, un objeto se encuentra en una de cuatro situaciones. El diagrama muestra qué operación provoca cada paso; después los recorremos uno a uno con el mismo <code>Cliente</code>.</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Transient : new
+    Transient --&gt; Managed : persist()
+    [*] --&gt; Managed : find() o consulta
+    Managed --&gt; Detached : close(), detach(), clear()
+    Detached --&gt; Managed : merge()
+    Managed --&gt; Removed : remove()
+    Removed --&gt; [*] : commit</code></pre>
 <table>
 <thead>
 <tr>
 <th>Estado</th>
-<th>Significado</th>
-<th>Ejemplo</th>
+<th>¿Lo vigila el ORM?</th>
+<th>¿Tiene fila en la BD?</th>
+<th>¿Se guardan los cambios?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Nuevo o transitorio</td>
-<td>Objeto Java aún no gestionado</td>
-<td><code>new Producto(...)</code></td>
+<td><strong>Transient</strong> (nuevo)</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Gestionado (<em>managed</em>)</td>
-<td>Asociado al contexto de persistencia</td>
-<td>Después de <code>persist()</code> o <code>find()</code></td>
+<td><strong>Managed</strong> (gestionado)</td>
+<td>Sí</td>
+<td>Sí, o la tendrá al confirmar</td>
+<td>Sí, al confirmar</td>
 </tr>
 <tr>
-<td>Separado (<em>detached</em>)</td>
-<td>Existió en un contexto, pero ya no está gestionado</td>
-<td>Tras cerrar el <code>EntityManager</code></td>
+<td><strong>Detached</strong> (separado)</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Eliminado (<em>removed</em>)</td>
-<td>Marcado para eliminar</td>
-<td>Después de <code>remove()</code></td>
+<td><strong>Removed</strong> (eliminado)</td>
+<td>Sí</td>
+<td>Hasta que se confirma</td>
+<td>Se borra</td>
 </tr>
 </tbody>
 </table>
-<h2 id="3-ejemplo-comentado">3. Ejemplo comentado<a class="headerlink" href="#3-ejemplo-comentado" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Producto</span><span class="p">(</span><span class="s">"Ratón"</span><span class="p">,</span><span class="w"> </span><span class="mf">12.50</span><span class="p">);</span><span class="w"> </span><span class="c1">// Nuevo</span>
-<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">begin</span><span class="p">();</span>
-<span class="n">em</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">                              </span><span class="c1">// Gestionado</span>
-<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">commit</span><span class="p">();</span><span class="w">               </span><span class="c1">// Se sincroniza</span>
-<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w">                                 </span><span class="c1">// Separado</span>
-</code></pre></div>
-<p>El momento exacto en que se envía SQL puede depender de la estrategia de generación de identificadores, del <code>flush</code> y de la transacción.</p>
-<h2 id="4-actualizacion-de-objetos">4. Actualización de objetos<a class="headerlink" href="#4-actualizacion-de-objetos" title="Permanent link">&para;</a></h2>
-<p>Una entidad gestionada puede cambiarse con sus setters. Hibernate detecta el cambio (<em>dirty checking</em>) y lo sincroniza cuando corresponde.</p>
-<div class="highlight"><pre><span></span><code><span class="n">Producto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Producto</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="na">setPrecio</span><span class="p">(</span><span class="mf">15.0</span><span class="p">);</span>
-<span class="p">}</span>
-</code></pre></div>
-<p>Este código debe ejecutarse en el contexto y transacción adecuados cuando queremos confirmar modificaciones.</p>
-<h2 id="5-carga-diferida-lazy-loading">5. Carga diferida (<em>lazy loading</em>)<a class="headerlink" href="#5-carga-diferida-lazy-loading" title="Permanent link">&para;</a></h2>
-<p>Una relación configurada como <code>LAZY</code> puede no cargarse hasta que se accede a ella. Si cerramos el contexto antes de acceder, podemos encontrarnos con un error. Conviene recuperar los datos necesarios <strong>dentro de la operación de servicio o DAO</strong>, sin dejar que la vista navegue por entidades separadas.</p>
-<h2 id="6-actividad">6. Actividad<a class="headerlink" href="#6-actividad" title="Permanent link">&para;</a></h2>
-<p>¿Por qué no es recomendable mantener un <code>EntityManager</code> abierto durante toda la vida de una aplicación de consola?</p>
-<details class="success">
-<summary>Solución</summary>
-<p>Porque el contexto puede acumular entidades, mantener recursos ocupados y mezclar operaciones independientes. Es preferible delimitarlo por unidad de trabajo y cerrarlo al terminar.</p>
-</details>
-<p><strong>Referencia:</strong> <code>3.1_Estados_Clases_persistentes.pdf</code>.</p>
-<h2 id="laboratorio-guiado-observar-los-estados-en-ejecucion">Laboratorio guiado: observar los estados en ejecución<a class="headerlink" href="#laboratorio-guiado-observar-los-estados-en-ejecucion" title="Permanent link">&para;</a></h2>
-<p>El PDF distingue <strong>Transient</strong>, <strong>Persistent/Managed</strong> y <strong>Detached</strong>, y analiza el problema de las relaciones <code>LAZY</code> cuando se accede a ellas fuera del contexto de persistencia. Es un contenido que se entiende mejor ejecutando el programa y siguiendo los objetos con el depurador.</p>
-<h3 id="proyecto-jpa-hibernate-estados-demo">Proyecto: <code>jpa-hibernate-estados-demo</code><a class="headerlink" href="#proyecto-jpa-hibernate-estados-demo" title="Permanent link">&para;</a></h3>
-<p><strong><a href="../../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip">Descargar proyecto Maven Java 21</a></strong></p>
-<p>Este es el ejemplo asociado a la teoría del curso anterior. <strong>Qué debes observar:</strong> la clase <code>EstadosDemo</code>, los cambios de estado de <code>Cliente</code> y la relación con <code>Pedido</code>.</p>
-<p><strong>Clases de referencia:</strong> <code>EstadosDemo</code>, <code>JPAUtil</code>, <code>Cliente</code>, <code>Pedido</code>.</p>
-<div class="admonition warning">
-<p class="admonition-title">Preparación y límites de la revisión</p>
-<p>El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por <code>CAMBIAR_PASSWORD</code>. Debes preparar la base MySQL correspondiente. <strong>No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>merge</code> no es un estado: es la <strong>operación</strong> que lleva los datos de un objeto separado a uno gestionado.</p>
 </div>
-<h3 id="secuencia-de-comprobacion">Secuencia de comprobación<a class="headerlink" href="#secuencia-de-comprobacion" title="Permanent link">&para;</a></h3>
+<h3 id="31-transient">3.1. Transient<a class="headerlink" href="#31-transient" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cliente</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"ana@demo.es"</span><span class="p">);</span>
+<span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Ana García"</span><span class="p">);</span><span class="w">   </span><span class="c1">// no hay SQL</span>
+</code></pre></div>
+<h3 id="32-de-transient-a-managed">3.2. De transient a managed<a class="headerlink" href="#32-de-transient-a-managed" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">tx</span><span class="p">.</span><span class="na">begin</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">getId</span><span class="p">());</span><span class="w">  </span><span class="c1">// con IDENTITY ya tiene valor</span>
+<span class="n">tx</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">¿Cuándo se ejecuta el INSERT?</p>
+<p>Depende de cómo se genere el id. Con <code>IDENTITY</code> (MySQL) se ejecuta <strong>al hacer <code>persist</code></strong>, porque la base de datos debe dar el id. Con otras estrategias puede retrasarse hasta el <code>commit</code>. En ambos casos, solo queda confirmado con el <code>commit</code>.</p>
+</div>
+<h3 id="33-managed-y-dirty-checking">3.3. Managed y <em>dirty checking</em><a class="headerlink" href="#33-managed-y-dirty-checking" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">tx</span><span class="p">.</span><span class="na">begin</span><span class="p">();</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span><span class="w">   </span><span class="c1">// SELECT: queda gestionado</span>
+<span class="n">c</span><span class="p">.</span><span class="na">setEmail</span><span class="p">(</span><span class="s">"nuevo@demo.es"</span><span class="p">);</span><span class="w">              </span><span class="c1">// no llamamos a ningún update</span>
+<span class="n">tx</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span><span class="w">                              </span><span class="c1">// Hibernate genera el UPDATE</span>
+</code></pre></div>
+<p>El ORM compara el objeto con la copia que guardó al cargarlo. Si ha cambiado, genera el <code>UPDATE</code>. Es una de las grandes diferencias con JDBC.</p>
+<p><strong>Sin transacción confirmada no hay cambio:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
+<span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Nombre nuevo"</span><span class="p">);</span>
+<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w">                </span><span class="c1">// no hay UPDATE</span>
+</code></pre></div>
+<h3 id="34-detached">3.4. Detached<a class="headerlink" href="#34-detached" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
+<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w">                               </span><span class="c1">// c pasa a detached</span>
+<span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Cambio fuera de contexto"</span><span class="p">);</span><span class="w">  </span><span class="c1">// el ORM no se entera</span>
+</code></pre></div>
+<h3 id="35-volver-a-gestionar-merge">3.5. Volver a gestionar: <code>merge</code><a class="headerlink" href="#35-volver-a-gestionar-merge" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">EntityManager</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPAUtil</span><span class="p">.</span><span class="na">getEmf</span><span class="p">().</span><span class="na">createEntityManager</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">begin</span><span class="p">();</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">gestionado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">   </span><span class="c1">// c SIGUE detached</span>
+<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">commit</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Regla de oro</p>
+<p>Después de <code>merge</code>, usa <strong>el objeto que devuelve</strong>, no el original.</p>
+</div>
+<h3 id="36-removed">3.6. Removed<a class="headerlink" href="#36-removed" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">tx</span><span class="p">.</span><span class="na">begin</span><span class="p">();</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w">  </span><span class="c1">// remove exige una entidad gestionada</span>
+<span class="n">em</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="n">tx</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span><span class="w">                             </span><span class="c1">// DELETE confirmado</span>
+</code></pre></div>
+<h2 id="4-el-problema-clasico-carga-diferida">4. El problema clásico: carga diferida<a class="headerlink" href="#4-el-problema-clasico-carga-diferida" title="Permanent link">&para;</a></h2>
+<p>Ya sabes que un objeto separado no guarda cambios. Tiene además otra limitación, que es probablemente el error que más verás: tampoco puede ir a buscar datos que le faltan.</p>
+<p>Una relación <strong>LAZY</strong> no se carga hasta que se usa, y para cargarla hace falta el contexto abierto.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="n">c</span><span class="p">.</span><span class="na">getPedidos</span><span class="p">().</span><span class="na">size</span><span class="p">();</span><span class="w">   </span><span class="c1">// LazyInitializationException</span>
+</code></pre></div>
+<p>Soluciones, de más a menos recomendable:</p>
 <ol>
-<li>Abre <code>EstadosDemo.java</code> y localiza el momento en que se construye un objeto con <code>new</code>.</li>
-<li>Busca dónde se abre el <code>EntityManager</code> y dónde comienza la transacción.</li>
-<li>Localiza <code>persist</code>, <code>find</code>, <code>detach</code>, <code>merge</code> o <code>close</code> <strong>si aparecen en el ejemplo</strong>.</li>
-<li>Añade puntos de ruptura antes y después de las operaciones de persistencia.</li>
-<li>Comprueba qué ocurre si accedes a una relación de carga diferida después de cerrar el contexto.</li>
+<li>
+<p>Pedir los datos en la consulta con <code>JOIN FETCH</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">em</span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span><span class="s">"SELECT c FROM Cliente c LEFT JOIN FETCH c.pedidos WHERE c.id = :id"</span><span class="p">,</span><span class="w"> </span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="na">setParameter</span><span class="p">(</span><span class="s">"id"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="na">getSingleResult</span><span class="p">();</span>
+</code></pre></div>
+</li>
+<li>
+<p>Acceder a la colección <strong>antes</strong> de cerrar el <code>EntityManager</code>.</p>
+</li>
+<li>Cambiar a <code>EAGER</code>: funciona, pero carga datos aunque no se necesiten. No es la solución por defecto.</li>
 </ol>
-<h3 id="preguntas-de-comprension">Preguntas de comprensión<a class="headerlink" href="#preguntas-de-comprension" title="Permanent link">&para;</a></h3>
-<p><strong>¿Un objeto <code>Detached</code> deja de existir?</strong> No. Sigue siendo un objeto Java, pero ya no está gestionado por ese contexto.</p>
-<p><strong>¿Cerrar el <code>EntityManager</code> borra las filas?</strong> No. Cierra el contexto; los cambios confirmados en la base de datos permanecen.</p>
-<details class="success">
-<summary>Actividad: clasificar estados</summary>
-<p><code>new Cliente(...)</code> → nuevo; <code>persist(cliente)</code> en un contexto activo → gestionado; <code>close()</code> → separado. <code>remove(cliente)</code> marca para eliminación una entidad gestionada.</p>
+<h2 id="5-que-pasa-si-haz-tu-apuesta-antes-de-abrir">5. ¿Qué pasa si...? (haz tu apuesta antes de abrir)<a class="headerlink" href="#5-que-pasa-si-haz-tu-apuesta-antes-de-abrir" title="Permanent link">&para;</a></h2>
+<p>Comprueba que puedes predecir el comportamiento sin ejecutar nada. Esa es la habilidad que se busca.</p>
+<details class="question">
+<summary>A. <code>new Cliente()</code>, <code>setNombre()</code>, fin del programa</summary>
+<p>Nada en la base de datos: estaba <em>transient</em>.</p>
 </details>
-<h2 id="documentacion-teorica-original-de-referencia">Documentación teórica original de referencia<a class="headerlink" href="#documentacion-teorica-original-de-referencia" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>B. <code>find()</code>, <code>setNombre()</code>, <code>commit()</code> sin llamar a ningún método de guardado</summary>
+<p>Se ejecuta un <code>UPDATE</code> por <em>dirty checking</em>.</p>
+</details>
+<details class="question">
+<summary>C. <code>find()</code>, <code>close()</code>, <code>setNombre()</code></summary>
+<p>No se guarda: estaba <em>detached</em>.</p>
+</details>
+<details class="question">
+<summary>D. <code>Cliente x = em.merge(c); c.setNombre(\"Z\"); commit()</code></summary>
+<p>El cambio a "Z" no se guarda: <code>c</code> sigue <em>detached</em>; el gestionado es <code>x</code>.</p>
+</details>
+<details class="question">
+<summary>E. ¿Por qué no dejar un <code>EntityManager</code> abierto durante toda la aplicación de consola?</summary>
+<p>El contexto crece sin parar, se trabaja con datos que pueden estar desactualizados y, tras un error, queda en un estado poco fiable.</p>
+</details>
+<h2 id="6-laboratorio-jpa-hibernate-estados-demo">6. Laboratorio: <code>jpa-hibernate-estados-demo</code><a class="headerlink" href="#6-laboratorio-jpa-hibernate-estados-demo" title="Permanent link">&para;</a></h2>
+<p>Ahora verifica tus predicciones con la consola delante.</p>
+<div class="admonition example">
+<p class="admonition-title">Descarga para este apartado</p>
 <ul>
-<li><a href="../../descargas/ut4/teoria/3.1_Estados_Clases_persistentes.pdf">Consultar PDF: 3.1_Estados_Clases_persistentes</a></li>
+<li><a href="../../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip"><code>jpa-hibernate-estados-demo</code> (ZIP)</a> — proyecto completo, con su script SQL</li>
 </ul>
+</div>
+<ol>
+<li>Crea la base de datos con <code>src/main/resources/demo_jpa_estados.sql</code>.</li>
+<li>Pon tu contraseña de MySQL en <code>persistence.xml</code> (usuario <code>root</code>).</li>
+<li>Ejecuta: <code>mvn clean compile exec:java</code></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>El proyecto usa <strong>MySQL</strong>, aunque su <code>README</code> hable de H2. Con <code>create-drop</code>, las tablas se borran al terminar: no lo apuntes a una base con datos.</p>
+</div>
+<p>El programa recorre seis escenarios. Antes de ejecutar cada uno, <strong>anota qué SQL esperas</strong> y compáralo con la consola.</p>
+<table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Qué demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>persist</code>: de transient a managed, y cuándo aparece el id</td>
+</tr>
+<tr>
+<td>2</td>
+<td><em>Dirty checking</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cambios en detached que se pierden</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>merge</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>LazyInitializationException</code> provocada</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>remove</code> y borrado en cascada de los pedidos</td>
+</tr>
+</tbody>
+</table>
+<details class="example">
+<summary>Ampliación</summary>
+<p>Cambia el escenario 5 para que funcione usando <code>JOIN FETCH</code>.</p>
+</details>
+<h2 id="practica-guiada">Práctica guiada<a class="headerlink" href="#practica-guiada" title="Permanent link">&para;</a></h2>
+<p>Para poner en práctica este apartado, descarga <strong><a href="../../descargas/ut4/practicas/practica-03-estados.zip">Práctica: estados de una entidad (ZIP)</a></strong>. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.</p>
 
 
 
