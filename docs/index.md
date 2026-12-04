@@ -74,6 +74,40 @@ Utilizaremos como hilo conductor una aplicación de **Gestión de inventario**, 
 
 ---
 
+### UT4 · Persistencia con ORM (Hibernate)
+
+Aprenderemos a guardar y recuperar objetos Java en una base de datos relacional mediante **Hibernate**.
+
+**Contenidos:**
+
+- Mapeo objeto-relacional: Hibernate nativo y Jakarta Persistence.
+- Clases persistentes y estados de las entidades.
+- Relaciones y herencia.
+- CRUD y transacciones.
+- Consultas JPQL, HQL y SQL nativo.
+- Desarrollo de aplicaciones por capas con ORM.
+
+[:material-arrow-right-circle: Acceder a la UT4](ut4/index.md){ .md-button }
+
+---
+
+### UT5 · Bases de datos documentales (MongoDB)
+
+Trabajaremos con **MongoDB**, una base de datos que guarda la información en documentos, primero desde la consola y después desde Java.
+
+**Contenidos:**
+
+- Modelo documental frente al relacional.
+- Colecciones, documentos y diseño de datos.
+- Conexión desde Java.
+- Alta, baja y modificación.
+- Consultas y agregación.
+- Componente de acceso a datos.
+
+[:material-arrow-right-circle: Acceder a la UT5](ut5/index.md){ .md-button }
+
+---
+
 ## Anexos y recursos complementarios
 
 ### Anexo · Apache Maven

@@ -157,6 +157,19 @@ nav:
       - "4.7. Desarrollo de aplicaciones con ORM": ut4/07-desarrollo.md
       - "4.8. Actividades y descargas": ut4/08-actividades.md
 
+  - "UT5 · Bases de datos documentales":
+      - Guía de la unidad: ut5/index.md
+      - "Preparar el equipo": ut5/00-instalacion.md
+      - "5.1. Introducción": ut5/01-introduccion.md
+      - "5.2. Documentos y colecciones": ut5/02-documentos.md
+      - "5.3. Conexión desde Java": ut5/03-conexion.md
+      - "5.4. CRUD desde Java": ut5/04-crud.md
+      - "5.5. Consultas": ut5/05-consultas.md
+      - "5.6. Componente de acceso a datos": ut5/06-componente.md
+      - "5.7. Actividades y descargas": ut5/07-actividades.md
+      - "Glosario": ut5/10-glosario.md
+      - "Anexo: Python": ut5/09-anexo-python.md
+
   - "Anexo · Apache Maven":
       - Guía del anexo: anexo-maven/index.md
       - "Introducción a Maven": anexo-maven/01-introduccion.md
