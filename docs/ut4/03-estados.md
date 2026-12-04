@@ -259,7 +259,7 @@ Ahora verifica tus predicciones con la consola delante.
     - Con `create-drop`, las tablas se crean al arrancar y se borran al terminar: observa el resultado en la consola, no en Workbench.
     - En Linux es habitual que `root` no pueda entrar con contraseña. En ese caso usa otro usuario con permisos sobre `demo_jpa_estados`.
 
-El programa recorre seis escenarios. Antes de ejecutar cada uno, **anota qué SQL esperas** y compáralo con la consola.
+El programa recorre seis escenarios y, con líneas `[ESTADO]`, muestra en qué estado está el objeto en cada momento. Antes de ejecutar cada uno, **anota qué SQL esperas** y compáralo con la consola.
 
 | Escenario | Qué demuestra |
 |---|---|

@@ -5,8 +5,6 @@
     - Decidir cuál es el lado **propietario** y usar `mappedBy`.
     - Usar `cascade`, `orphanRemoval` y `FetchType` con criterio.
 
-**Sigue en:** [Herencia](04-herencia.md) y [Ejercicios](04-ejercicios.md)
-
 En SQL las tablas se relacionan con **claves foráneas**. En un ORM relacionamos **objetos**: usamos referencias y colecciones, no ids sueltos.
 
 ## 1. La idea que lo explica todo: el propietario
@@ -239,15 +237,13 @@ Los tres se ponen en marcha igual.
     - [`jpa-demo-relacion-NaN` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip)
 
 1. Crea la base de datos con `src/main/resources/sql/01_crear_bd.sql`.
-2. Pon tu contraseña en `persistence.xml` (usuario `root`).
+2. Pon tu usuario y contraseña en `persistence.xml` (viene con `root`).
 3. `mvn clean compile exec:java`
 
-!!! warning "Repetir la demo N-M"
-    Antes de ejecutarla otra vez, borra y vuelve a crear la base de datos. El script no la borra y el nombre de las asignaturas es único, así que la segunda ejecución fallaría.
+En la consola verás los mensajes de cada paso y el SQL que genera Hibernate. En Linux es habitual que `root` no pueda entrar con contraseña: usa otro usuario con permisos sobre la base de datos de la demo.
 
-    ```sql
-    DROP DATABASE demo_jpa_relacion_nan;
-    ```
+!!! warning "Repetir una demo"
+    Cada script **borra** su base de datos si ya existe. Antes de repetir la demo N-M, ejecútalo de nuevo: el nombre de las asignaturas es único y, si no, la segunda ejecución falla.
 
 ## 8. Comprueba lo aprendido
 

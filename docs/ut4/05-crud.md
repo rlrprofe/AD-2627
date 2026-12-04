@@ -71,11 +71,17 @@ Lo único que cambia de un caso a otro es lo que se escribe en el hueco `// oper
 
 === "Update"
 
+    Hay dos situaciones distintas. Si cargas el objeto en la misma transacción, está *managed* y basta con cambiarlo:
+
     ```java
     Cliente c = em.find(Cliente.class, 1L);
-    c.setNombre("Nuevo nombre");                    // dirty checking
+    c.setNombre("Nuevo nombre");                    // dirty checking: UPDATE al confirmar
+    ```
 
-    Cliente gestionado = em.merge(clienteDetached); // si estaba separado
+    Si el objeto llega de fuera, porque se cargó con un `EntityManager` que ya se cerró, está *detached* y hay que usar `merge`:
+
+    ```java
+    Cliente gestionado = em.merge(clienteDetached); // el managed es el objeto devuelto
     ```
 
 === "Delete"
@@ -93,7 +99,7 @@ Los ejemplos anteriores usan un objeto aislado. En una aplicación real, un clie
 
 - Con `cascade = PERSIST` o `ALL`, al guardar el cliente se guardan sus pedidos.
 - Sin cascada de borrado, eliminar un padre con hijos produce un error de integridad referencial.
-- En N-M no se borra en cascada.
+- En N-M no conviene borrar en cascada: se eliminarían datos que otros comparten.
 
 ## 5. Reducir código repetido
 
@@ -126,10 +132,12 @@ Comprueba todo lo anterior en un programa que recorre las operaciones una a una.
 !!! example "Descarga para este apartado"
     - [`jpa-demo-crud-estados-mysql` (ZIP)](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip) — proyecto completo, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-1. Ejecuta `src/main/resources/sql/01_crear_bd.sql`.
-2. Pon tu contraseña en `persistence.xml`.
+1. Ejecuta `src/main/resources/sql/01_crear_bd.sql`. Borra la base `demo_jpa_crud_estados` si ya existe y la crea de nuevo.
+2. Pon tu usuario y contraseña en `persistence.xml` (viene con `root`).
 3. `mvn clean compile exec:java`
-4. El programa recorre ocho escenarios: alta, lectura, *dirty checking*, detached sin y con `merge`, error LAZY, acceso LAZY correcto y borrado.
+4. El programa recorre ocho escenarios: alta, lectura, *dirty checking*, detached sin y con `merge`, error LAZY, acceso LAZY correcto y borrado. En cada uno, compara el mensaje con el SQL que muestra la consola.
+
+En Linux es habitual que `root` no pueda entrar con contraseña: usa otro usuario con permisos sobre esa base de datos.
 
 ## 7. Comprueba lo aprendido
 

@@ -37,8 +37,8 @@ Antes de estudiar el código conviene verlo funcionar.
 !!! example "Descarga para este apartado"
     - [`jpa-proyecto` (ZIP)](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) — aplicación completa, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-1. Ejecuta `src/main/resources/sql/01_crear_bd.sql` (base `demo_consola_orm`).
-2. Pon tu contraseña en `persistence.xml` (usuario `root`).
+1. Ejecuta `src/main/resources/sql/01_crear_bd.sql` (base `demo_consola_orm`). Si ya existe, la borra y la crea de nuevo con datos de ejemplo.
+2. Pon tu usuario y contraseña en `persistence.xml` (viene con `root`; en Linux puede que necesites otro usuario con permisos sobre esa base).
 3. `mvn clean compile exec:java`
 
 El proyecto usa `hbm2ddl.auto=validate`: sin el script, no arranca.
@@ -52,6 +52,8 @@ Con la aplicación en marcha, no leas los ficheros al azar. Sigue el camino que 
 3. `ClienteDao`: consultas y `JOIN FETCH`.
 4. `ClienteService`: comprobación de correo duplicado.
 5. Sigue un alta desde el menú hasta la base de datos y explícala.
+
+Para ver el SQL mientras la sigues, pon `hibernate.show_sql` a `true` en `persistence.xml`. Está desactivado para que no se mezcle con los menús.
 
 ## 4. Retos
 

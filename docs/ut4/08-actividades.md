@@ -34,16 +34,16 @@ Crea una consulta HQL parametrizada para filtrar por precio mínimo y una consul
 
 ## Actividad 4. Componente ORM (RA6.e)
 
-Integra `ProductoJpaDAO` detrás de la interfaz `ProductoDAO`, sin escribir código de persistencia en el controlador.
+Integra una implementación `ProductoJpaDAO` detrás de la interfaz `ProductoDAO` de la [UT3](../ut3/08-actividades-descargas.md), sin escribir código de persistencia en el controlador.
 
 ??? success "Comprobación"
     El controlador solo conoce el servicio; el servicio utiliza la interfaz DAO; la implementación ORM utiliza `EntityManager`.
 
-Este apartado reúne en un solo sitio los proyectos que has ido encontrando en cada página, por si necesitas volver a descargarlos.
-
 ## Catálogo completo de proyectos de ejemplo
 
-Los proyectos proceden de las carpetas `code` del curso anterior y se han organizado siguiendo la teoría original. Cada ZIP conserva el código fuente y el POM del proyecto. Se ejecutan con JDK 21; las versiones de las librerías pueden variar entre proyectos, y la configuración válida es la de `persistence.xml` o `hibernate.cfg.xml`, aunque algún `README` indique otra.
+Este apartado reúne en un solo sitio los proyectos que has ido encontrando en cada página, por si necesitas volver a descargarlos.
+
+Se ejecutan con JDK 21. La configuración válida de cada uno es la de su `persistence.xml` o `hibernate.cfg.xml`.
 
 | Apartado | Proyecto | Descarga |
 |---|---|---|
@@ -61,23 +61,20 @@ Los proyectos proceden de las carpetas `code` del curso anterior y se han organi
 | 06-consultas | `jpa-demo-jpql-consultas-mysql` | [Descargar ZIP](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) |
 | 07-desarrollo | `jpa-proyecto` | [Descargar ZIP](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) |
 
-!!! warning "Configuración MySQL y validación"
-    Los ejemplos incluyen configuraciones de bases de datos diferentes. Antes de ejecutarlos, crea la base correspondiente y sustituye `CAMBIAR_PASSWORD` en el XML de configuración. Los ZIP están preparados como **materiales para revisión**, no como proyectos ya verificados con MySQL. No utilices una base de datos con información importante si el ejemplo tiene `create` o `create-drop`.
+!!! warning "Antes de ejecutar"
+    Cada proyecto usa su propia base de datos. Créala y pon tu usuario y contraseña en el XML de configuración. No uses una base con información importante: varios scripts la borran, y las opciones `create` y `create-drop` eliminan tablas.
 
 ## Cómo trabajar con cada proyecto
 
 1. Lee el apartado teórico y descarga el ZIP que aparece en esa misma página.
 2. Descomprime el proyecto y abre su carpeta en VS Code.
 3. Revisa el `pom.xml`, el XML de configuración y las entidades antes de ejecutar.
-4. Ejecuta `mvn clean test` y, si procede, el método `main` de la demostración.
-5. Compara los resultados con el PDF y contesta las preguntas del apartado.
+4. Ejecuta la clase que tiene el método `main` desde el IDE (en la mayoría de proyectos también con `mvn clean compile exec:java`).
+5. Compara los resultados con lo explicado en el apartado y contesta sus preguntas.
 
 ## Evaluación
 
 Según la programación: **40 % prueba objetiva** y **60 % práctica(s)**. La práctica debe permitir evidenciar los CE del RA3 y el componente ORM del RA6.e; puede incluir comprobación individual de funcionamiento y explicación.
-
-!!! note "Material del curso anterior"
-    Los PDF y ejemplos de las carpetas 01–07 se han utilizado como referencias para los contenidos. No se incluyen automáticamente todos los proyectos antiguos, porque sus dependencias y configuraciones deben verificarse antes de presentarlos como soluciones actualizadas.
 
 ## Prácticas guiadas
 

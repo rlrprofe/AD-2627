@@ -71,6 +71,39 @@ em.createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class)
   .getResultList();
 ```
 
+!!! warning "Paginación y `JOIN FETCH`"
+    No combines la paginación con el `JOIN FETCH` de una **colección**: cada fila del resultado corresponde a un elemento de la colección y Hibernate tiene que paginar en memoria, después de traerlo todo.
+
+### Atributos sueltos, recuentos y grupos
+
+Una consulta no siempre devuelve entidades. Según lo que pidas en `SELECT`, cambia el tipo de resultado:
+
+```java
+// Un solo atributo: lista de String
+List<String> nombres = em
+    .createQuery("SELECT c.nombre FROM Cliente c", String.class)
+    .getResultList();
+
+// Un recuento: un único valor
+Long total = em
+    .createQuery("SELECT COUNT(c) FROM Cliente c", Long.class)
+    .getSingleResult();
+
+// Varias columnas: cada fila es un Object[]
+List<Object[]> filas = em.createQuery(
+        "SELECT c.nombre, COUNT(p) FROM Cliente c LEFT JOIN c.pedidos p "
+      + "GROUP BY c.id, c.nombre", Object[].class)
+    .getResultList();
+
+for (Object[] f : filas) {
+    System.out.println(f[0] + ": " + f[1]);
+}
+```
+
+- `GROUP BY` forma un grupo por cada valor y las funciones (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) se calculan en cada grupo.
+- `HAVING` filtra **grupos**, igual que `WHERE` filtra filas. Por ejemplo, `HAVING COUNT(p) > 1` deja los clientes con más de un pedido.
+- Con `LEFT JOIN` aparecen también los clientes sin pedidos; con `JOIN`, no.
+
 ## 4. SQL nativo
 
 JPQL cubre la mayoría de los casos. Cuando no llega, no hace falta abandonar el ORM: se puede enviar SQL desde el mismo `EntityManager`.
@@ -91,7 +124,13 @@ Ejecuta las consultas y compara cada una con el SQL que aparece en la consola: e
 !!! example "Descarga para este apartado"
     - [`jpa-demo-jpql-consultas-mysql` (ZIP)](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) — proyecto completo, con su script SQL
 
-Ejecuta el script SQL, pon tu contraseña y lanza `mvn clean compile exec:java`. Recorre: consulta básica, parámetro, ordenación, relación, paginación, error LAZY y `JOIN FETCH`.
+1. Ejecuta `src/main/resources/sql/01_crear_bd.sql`. Borra la base `demo_jpa_jpql` si ya existe y la crea de nuevo.
+2. Pon tu usuario y contraseña en `persistence.xml` (viene con `root`; en Linux puede que necesites otro usuario con permisos sobre esa base).
+3. Lanza `mvn clean compile exec:java`.
+
+El programa inserta datos de prueba si la base está vacía y recorre: consulta básica, parámetro, ordenación, relación, paginación, error LAZY y `JOIN FETCH`.
+
+El último escenario combina `JOIN FETCH` con `setMaxResults(1)` para simplificar el ejemplo: es justo el caso del aviso del apartado 3.
 
 ## 6. Comprueba lo aprendido
 
