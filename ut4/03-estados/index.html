@@ -4898,12 +4898,44 @@
 <p><strong>Descargas:</strong> <a href="../../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip">proyecto <code>jpa-hibernate-estados-demo</code></a></p>
 <p>En este apartado usamos <strong>Jakarta Persistence</strong> (<code>EntityManager</code>). Con <code>Session</code> los estados significan lo mismo.</p>
 <h2 id="la-pregunta-de-este-apartado">La pregunta de este apartado<a class="headerlink" href="#la-pregunta-de-este-apartado" title="Permanent link">&para;</a></h2>
-<p>En los ejemplos anteriores a veces bastaba cambiar un atributo para que la base de datos se actualizara, y otras veces no. La explicación está en la <strong>relación entre cada objeto y Hibernate</strong>, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.</p>
+<p>En Hibernate nativo viste que se puede modificar una fila <strong>cambiando un atributo de un objeto gestionado</strong>, sin llamar a ningún método de actualización. Pero ¿qué significa que un objeto esté «gestionado»? ¿Ocurre lo mismo con cualquier objeto? La respuesta está en la <strong>relación entre cada objeto y Hibernate</strong>, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.</p>
 <h2 id="1-clase-normal-y-clase-persistente">1. Clase normal y clase persistente<a class="headerlink" href="#1-clase-normal-y-clase-persistente" title="Permanent link">&para;</a></h2>
 <p>Para hablar de estados, antes hay que saber qué objetos pueden tenerlos.</p>
 <p>Una <strong>clase persistente</strong> es una clase Java que el ORM sabe guardar y recuperar, porque tiene un <strong>mapeo</strong> (anotaciones o <code>hbm.xml</code>).</p>
+<p>Con anotaciones, necesita como mínimo:</p>
+<ul>
+<li>La anotación <code>@Entity</code>.</li>
+<li>Un identificador marcado con <code>@Id</code>.</li>
+<li>Un constructor sin argumentos, <code>public</code> o <code>protected</code>.</li>
+<li>No estar declarada como <code>final</code>.</li>
+</ul>
+<p>Esta es la clase que usaremos en los ejemplos:</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@Entity</span>
+<span class="nd">@Table</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"clientes"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Cliente</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Id</span>
+<span class="w">    </span><span class="nd">@GeneratedValue</span><span class="p">(</span><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerationType</span><span class="p">.</span><span class="na">IDENTITY</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">email</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="nf">Cliente</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// lo exige JPA</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Cliente</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">email</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// getters y setters</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Que la clase sea persistente no guarda nada por sí solo:</p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cliente</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"ana@demo.es"</span><span class="p">);</span><span class="w">  </span><span class="c1">// solo en memoria</span>
-<span class="n">em</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// ahora el ORM la gestiona</span>
+<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">begin</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">persist</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// ahora el ORM lo gestiona</span>
+<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">commit</span><span class="p">();</span><span class="w">                   </span><span class="c1">// queda confirmado en la BD</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Error conceptual típico</p>
@@ -4911,7 +4943,7 @@
 </div>
 <h2 id="2-el-contexto-de-persistencia">2. El contexto de persistencia<a class="headerlink" href="#2-el-contexto-de-persistencia" title="Permanent link">&para;</a></h2>
 <p>Que una clase sea persistente no significa que todos sus objetos estén controlados. Solo lo están los que se encuentran en un lugar concreto.</p>
-<p>Es el espacio de memoria en el que el <code>EntityManager</code> guarda las entidades que está <strong>vigilando</strong>. De ellas recuerda cómo estaban y detecta qué cambia.</p>
+<p>Ese lugar es el <strong>contexto de persistencia</strong>: el espacio de memoria en el que el <code>EntityManager</code> guarda las entidades que está <strong>vigilando</strong>. De ellas recuerda cómo estaban y detecta qué cambia. Puedes preguntar si un objeto está dentro con <code>em.contains(objeto)</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Analogía</p>
 <p>Es como un documento compartido abierto: lo que cambias mientras está abierto y se confirma, queda. Una copia descargada ya no se sincroniza.</p>
@@ -4922,9 +4954,10 @@
     [*] --&gt; Transient : new
     Transient --&gt; Managed : persist()
     [*] --&gt; Managed : find() o consulta
-    Managed --&gt; Detached : close(), detach(), clear()
-    Detached --&gt; Managed : merge()
+    Managed --&gt; Detached : close, detach, clear, rollback
+    Detached --&gt; Managed : merge (devuelve una copia)
     Managed --&gt; Removed : remove()
+    Removed --&gt; Managed : persist()
     Removed --&gt; [*] : commit</code></pre>
 <table>
 <thead>
@@ -4943,7 +4976,7 @@
 <td>No</td>
 </tr>
 <tr>
-<td><strong>Managed</strong> (gestionado)</td>
+<td><strong>Managed</strong> (gestionado; Hibernate lo llama también <em>persistent</em>)</td>
 <td>Sí</td>
 <td>Sí, o la tendrá al confirmar</td>
 <td>Sí, al confirmar</td>
@@ -4956,17 +4989,20 @@
 </tr>
 <tr>
 <td><strong>Removed</strong> (eliminado)</td>
-<td>Sí</td>
+<td>Sigue en el contexto, pendiente de borrar</td>
 <td>Hasta que se confirma</td>
-<td>Se borra</td>
+<td>La fila se borra</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code>merge</code> no es un estado: es la <strong>operación</strong> que lleva los datos de un objeto separado a uno gestionado.</p>
+<p><code>merge</code> no es un estado: es la <strong>operación</strong> que lleva los datos de un objeto separado a uno gestionado.
+Con un objeto <em>removed</em>, <code>em.contains()</code> devuelve <code>false</code>, aunque la fila exista hasta que se confirme.</p>
 </div>
+<p>En los ejemplos, <code>em</code> es un <code>EntityManager</code> abierto y <code>tx</code> es su transacción (<code>em.getTransaction()</code>).</p>
 <h3 id="31-transient">3.1. Transient<a class="headerlink" href="#31-transient" title="Permanent link">&para;</a></h3>
+<p>Es un objeto recién creado que Hibernate todavía no conoce.</p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cliente</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"ana@demo.es"</span><span class="p">);</span>
 <span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Ana García"</span><span class="p">);</span><span class="w">   </span><span class="c1">// no hay SQL</span>
 </code></pre></div>
@@ -4987,26 +5023,36 @@
 <span class="n">tx</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span><span class="w">                              </span><span class="c1">// Hibernate genera el UPDATE</span>
 </code></pre></div>
 <p>El ORM compara el objeto con la copia que guardó al cargarlo. Si ha cambiado, genera el <code>UPDATE</code>. Es una de las grandes diferencias con JDBC.</p>
+<p>Ese envío de los cambios a la base de datos se llama <strong><em>flush</em></strong>. Ocurre normalmente al hacer <code>commit</code>, y a veces antes, por ejemplo antes de ejecutar una consulta afectada por esos cambios.</p>
 <p><strong>Sin transacción confirmada no hay cambio:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
 <span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Nombre nuevo"</span><span class="p">);</span>
 <span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w">                </span><span class="c1">// no hay UPDATE</span>
 </code></pre></div>
 <h3 id="34-detached">3.4. Detached<a class="headerlink" href="#34-detached" title="Permanent link">&para;</a></h3>
+<p>Es un objeto que <strong>estuvo</strong> gestionado y ya no lo está. Su fila sigue en la base de datos, pero Hibernate ha dejado de vigilarlo.</p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
 <span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w">                               </span><span class="c1">// c pasa a detached</span>
 <span class="n">c</span><span class="p">.</span><span class="na">setNombre</span><span class="p">(</span><span class="s">"Cambio fuera de contexto"</span><span class="p">);</span><span class="w">  </span><span class="c1">// el ORM no se entera</span>
 </code></pre></div>
+<p>También se separan los objetos con <code>em.detach(c)</code> (solo ese), <code>em.clear()</code> (todos) o al hacer <code>rollback</code>. El <code>rollback</code> deshace los cambios en la base de datos, pero <strong>no</strong> devuelve los atributos del objeto Java a su valor anterior.</p>
 <h3 id="35-volver-a-gestionar-merge">3.5. Volver a gestionar: <code>merge</code><a class="headerlink" href="#35-volver-a-gestionar-merge" title="Permanent link">&para;</a></h3>
+<p>Para guardar los cambios de un objeto separado se usa <code>merge</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">EntityManager</span><span class="w"> </span><span class="n">em</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JPAUtil</span><span class="p">.</span><span class="na">getEmf</span><span class="p">().</span><span class="na">createEntityManager</span><span class="p">();</span>
 <span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">begin</span><span class="p">();</span>
 <span class="n">Cliente</span><span class="w"> </span><span class="n">gestionado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">   </span><span class="c1">// c SIGUE detached</span>
-<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">commit</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">getTransaction</span><span class="p">().</span><span class="na">commit</span><span class="p">();</span><span class="w">       </span><span class="c1">// UPDATE si hay diferencias</span>
 <span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
 </code></pre></div>
+<p>Qué hace <code>merge</code>:</p>
+<ol>
+<li>Localiza el cliente con el mismo id (si no está en el contexto, lanza un <code>SELECT</code>).</li>
+<li>Copia sobre él <strong>todos</strong> los valores de <code>c</code>, incluidos los que sean <code>null</code>.</li>
+<li>Devuelve ese objeto gestionado.</li>
+</ol>
 <div class="admonition danger">
 <p class="admonition-title">Regla de oro</p>
-<p>Después de <code>merge</code>, usa <strong>el objeto que devuelve</strong>, no el original.</p>
+<p>Después de <code>merge</code>, usa <strong>el objeto que devuelve</strong>, no el original. Y no uses <code>persist</code> con un objeto separado: provoca una excepción.</p>
 </div>
 <h3 id="36-removed">3.6. Removed<a class="headerlink" href="#36-removed" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">tx</span><span class="p">.</span><span class="na">begin</span><span class="p">();</span>
@@ -5014,9 +5060,10 @@
 <span class="n">em</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
 <span class="n">tx</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span><span class="w">                             </span><span class="c1">// DELETE confirmado</span>
 </code></pre></div>
+<p>Si pasas a <code>remove</code> un objeto separado, se lanza <code>IllegalArgumentException</code>. Cárgalo antes con <code>find</code>, como en el ejemplo.</p>
 <h2 id="4-el-problema-clasico-carga-diferida">4. El problema clásico: carga diferida<a class="headerlink" href="#4-el-problema-clasico-carga-diferida" title="Permanent link">&para;</a></h2>
 <p>Ya sabes que un objeto separado no guarda cambios. Tiene además otra limitación, que es probablemente el error que más verás: tampoco puede ir a buscar datos que le faltan.</p>
-<p>Una relación <strong>LAZY</strong> no se carga hasta que se usa, y para cargarla hace falta el contexto abierto.</p>
+<p>Las relaciones entre entidades se estudian en el <a href="../04-relaciones/">apartado 4.4</a>. Por ahora basta saber que un <code>Cliente</code> puede tener una lista de pedidos que se guarda en otra tabla. Si esa relación es <strong>LAZY</strong> (perezosa), los pedidos no se cargan hasta que se usan, y para cargarlos hace falta el contexto abierto.</p>
 <div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
 <span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
 <span class="n">c</span><span class="p">.</span><span class="na">getPedidos</span><span class="p">().</span><span class="na">size</span><span class="p">();</span><span class="w">   </span><span class="c1">// LazyInitializationException</span>
@@ -5025,9 +5072,12 @@
 <ol>
 <li>
 <p>Pedir los datos en la consulta con <code>JOIN FETCH</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">em</span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span><span class="s">"SELECT c FROM Cliente c LEFT JOIN FETCH c.pedidos WHERE c.id = :id"</span><span class="p">,</span><span class="w"> </span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
-<span class="w">  </span><span class="p">.</span><span class="na">setParameter</span><span class="p">(</span><span class="s">"id"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
-<span class="w">  </span><span class="p">.</span><span class="na">getSingleResult</span><span class="p">();</span>
+<div class="highlight"><pre><span></span><code><span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"SELECT c FROM Cliente c LEFT JOIN FETCH c.pedidos WHERE c.id = :id"</span><span class="p">,</span><span class="w"> </span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setParameter</span><span class="p">(</span><span class="s">"id"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getSingleResult</span><span class="p">();</span>
+<span class="n">em</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="n">c</span><span class="p">.</span><span class="na">getPedidos</span><span class="p">().</span><span class="na">size</span><span class="p">();</span><span class="w">   </span><span class="c1">// funciona: ya estaban cargados</span>
 </code></pre></div>
 </li>
 <li>
@@ -5042,7 +5092,7 @@
 <p>Nada en la base de datos: estaba <em>transient</em>.</p>
 </details>
 <details class="question">
-<summary>B. <code>find()</code>, <code>setNombre()</code>, <code>commit()</code> sin llamar a ningún método de guardado</summary>
+<summary>B. <code>begin()</code>, <code>find()</code>, <code>setNombre()</code>, <code>commit()</code> sin llamar a ningún método de guardado</summary>
 <p>Se ejecuta un <code>UPDATE</code> por <em>dirty checking</em>.</p>
 </details>
 <details class="question">
@@ -5050,8 +5100,8 @@
 <p>No se guarda: estaba <em>detached</em>.</p>
 </details>
 <details class="question">
-<summary>D. <code>Cliente x = em.merge(c); c.setNombre(\"Z\"); commit()</code></summary>
-<p>El cambio a "Z" no se guarda: <code>c</code> sigue <em>detached</em>; el gestionado es <code>x</code>.</p>
+<summary>D. Con <code>c</code> separado: <code>begin()</code>, <code>x = em.merge(c)</code>, <code>c.setNombre(otro)</code>, <code>commit()</code></summary>
+<p>El nombre nuevo no se guarda: <code>c</code> sigue <em>detached</em>; el gestionado es <code>x</code>.</p>
 </details>
 <details class="question">
 <summary>E. ¿Por qué no dejar un <code>EntityManager</code> abierto durante toda la aplicación de consola?</summary>
@@ -5067,12 +5117,16 @@
 </div>
 <ol>
 <li>Crea la base de datos con <code>src/main/resources/demo_jpa_estados.sql</code>.</li>
-<li>Pon tu contraseña de MySQL en <code>persistence.xml</code> (usuario <code>root</code>).</li>
+<li>Pon tu usuario y contraseña de MySQL en <code>persistence.xml</code> (viene con <code>root</code>).</li>
 <li>Ejecuta: <code>mvn clean compile exec:java</code></li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>El proyecto usa <strong>MySQL</strong>, aunque su <code>README</code> hable de H2. Con <code>create-drop</code>, las tablas se borran al terminar: no lo apuntes a una base con datos.</p>
+<p class="admonition-title">Ten en cuenta</p>
+<ul>
+<li>El script <strong>borra</strong> la base <code>demo_jpa_estados</code> si ya existe y la crea de nuevo.</li>
+<li>Con <code>create-drop</code>, las tablas se crean al arrancar y se borran al terminar: observa el resultado en la consola, no en Workbench.</li>
+<li>En Linux es habitual que <code>root</code> no pueda entrar con contraseña. En ese caso usa otro usuario con permisos sobre <code>demo_jpa_estados</code>.</li>
+</ul>
 </div>
 <p>El programa recorre seis escenarios. Antes de ejecutar cada uno, <strong>anota qué SQL esperas</strong> y compáralo con la consola.</p>
 <table>
