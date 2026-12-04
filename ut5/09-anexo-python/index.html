@@ -1,0 +1,6766 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Material didáctico del módulo de Acceso a Datos">
+      
+      
+        <meta name="author" content="Ruth Lospitao Ruiz">
+      
+      
+        <link rel="canonical" href="https://rlrprofe.github.io/AD-2627/ut5/09-anexo-python/">
+      
+      
+        <link rel="prev" href="../10-glosario/">
+      
+      
+        <link rel="next" href="../../anexo-maven/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Anexo: Python - Acceso a Datos - 2º DAM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#anexo-mongodb-desde-python" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Acceso a Datos - 2º DAM" class="md-header__button md-logo" aria-label="Acceso a Datos - 2º DAM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Acceso a Datos - 2º DAM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Anexo: Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rlrprofe/AD-2627" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/AD-2627
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Acceso a Datos - 2º DAM" class="md-nav__button md-logo" aria-label="Acceso a Datos - 2º DAM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Acceso a Datos - 2º DAM
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rlrprofe/AD-2627" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/AD-2627
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT1 · Ficheros y formatos de intercambio de datos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT1 · Ficheros y formatos de intercambio de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/01-ficheros/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Ficheros, flujos y excepciones
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Ficheros, flujos y excepciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/01-file-directorios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/02-acceso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acceso secuencial y aleatorio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/03-flujos-bytes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flujos de bytes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/04-flujos-caracteres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flujos de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/05-excepciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/01-ficheros/06-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/02-serializacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Serialización de objetos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Serialización de objetos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/01-conceptos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serializable y transient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/02-un-objeto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serializar y deserializar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/03-varios-objetos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Varios objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/04-append/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Añadir objetos - append
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/05-versionado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    serialVersionUID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/02-serializacion/06-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Formatos de intercambio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Formatos de intercambio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/java-json/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java y JSON
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_1" id="__nav_2_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java y JSON
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/java-json/org-json/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    org.json
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_1_2" id="__nav_2_4_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    org.json
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/01-preparacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/02-jsonobject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSONObject
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/03-jsonarray/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSONArray
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/04-guardar-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardar JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/05-leer-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leer JSON y JSONTokener
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/org-json/06-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/java-json/gson/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gson
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_1_3" id="__nav_2_4_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gson
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/01-preparacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/02-serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/03-deserializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deserialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/04-colecciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colecciones y TypeToken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/05-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficheros JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/06-adaptadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/gson/07-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/java-json/jackson/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jackson
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_1_4" id="__nav_2_4_1_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_4_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jackson
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/01-preparacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/02-serializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/03-deserializacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deserialización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/04-colecciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colecciones y TypeReference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/05-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficheros JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/06-jsonnode-anotaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JsonNode y anotaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/java-json/jackson/07-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/python-json/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python y JSON
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_2" id="__nav_2_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python y JSON
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/01-preparacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/02-dumps-loads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dumps() y loads()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/03-estructuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diccionarios y listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/04-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficheros JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/05-pathlib/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pathlib y rutas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/06-personalizacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos personalizados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/python-json/07-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/03-intercambio/xml/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XML
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    XML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/xml/01-xml-basico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura y conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/03-intercambio/xml/02-proyecto-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto Java y ejemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/04-analizadores/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Analizadores XML
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Analizadores XML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/04-analizadores/01-dom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DOM - Lectura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/04-analizadores/02-dom-crud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DOM - Modificación y CRUD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/04-analizadores/03-sax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/04-analizadores/04-jaxb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JAXB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/04-analizadores/05-comparativa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparativa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/05-xpath/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. XPath
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. XPath
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/05-xpath/01-rutas-selectores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rutas y selectores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/05-xpath/02-predicados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predicados y filtros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/05-xpath/03-funciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/05-xpath/04-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XPath desde Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/05-xpath/05-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut1/06-conversion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Conversión XML ↔ JSON
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Conversión XML ↔ JSON
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/06-conversion/01-enfoques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enfoques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/06-conversion/02-xml-json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XML → JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/06-conversion/03-json-xml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON → XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/06-conversion/04-automatica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conversión automática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut1/06-conversion/05-resumen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resumen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT2 · Conexión a bases de datos relacionales (JDBC)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT2 · Conexión a bases de datos relacionales (JDBC)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/01-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1. Conceptos y fundamentos de JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/02-sentencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2. Sentencias DDL y DML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/03-resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3. Procesamiento de resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/04-transacciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4. Transacciones y control de errores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/05-buenas-practicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5. Buenas prácticas JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/06-actividades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6. Ejercicios y consolidación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut2/07-descargas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyectos y descargas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT3 · Diseño y desarrollo de componentes de acceso a datos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT3 · Diseño y desarrollo de componentes de acceso a datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/01-componentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Introducción a la programación orientada a componentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/02-herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2. Herramientas para desarrollar componentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/03-arquitectura-dao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3. Arquitectura por capas, interfaces y DAO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/04-componentes-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.4. Componentes de acceso a ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/05-componentes-jdbc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.5. Componentes de acceso mediante JDBC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/06-pruebas-documentacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.6. Pruebas y documentación de componentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/07-integracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7. Integración de componentes en aplicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut3/08-actividades-descargas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios, proyecto y descargas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ut4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT4 · Persistencia con ORM (Hibernate)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT4 · Persistencia con ORM (Hibernate)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/00-antes-de-empezar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de empezar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1. Introducción al ORM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.1. Introducción al ORM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/01-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teoría
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/01-actividades-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actividades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.2. Configuración y mapeo
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.2. Configuración y mapeo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/02-mapeo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hibernate nativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/02-jakarta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jakarta Persistence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/03-estados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.3. Clases persistentes y estados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.4. Relaciones entre entidades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.4. Relaciones entre entidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/04-relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asociaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/04-herencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/04-ejercicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/05-crud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.5. CRUD y transacciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/06-consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.6. Consultas HQL y SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/07-desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.7. Desarrollo de aplicaciones con ORM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ut4/08-actividades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.8. Actividades y descargas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT5 · Bases de datos documentales
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT5 · Bases de datos documentales
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparar el equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-documentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2. Documentos y colecciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-conexion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.3. Conexión desde Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-crud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.4. CRUD desde Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.5. Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-componente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.6. Componente de acceso a datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-actividades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.7. Actividades y descargas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-glosario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo: Python
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo: Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-misma-base-de-datos-otro-lenguaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La misma base de datos, otro lenguaje
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lo-imprescindible-de-python-viniendo-de-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lo imprescindible de Python viniendo de Java
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-preparar-el-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Preparar el entorno
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Preparar el entorno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-comprobar-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Comprobar Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-el-entorno-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. El entorno virtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-instalar-pymongo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Instalar PyMongo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-conectar-con-el-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Conectar con el servidor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-documentos-diccionarios-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Documentos: diccionarios de Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Documentos: diccionarios de Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-correspondencia-de-tipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Correspondencia de tipos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-leer-los-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Leer los campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-el-identificador-objectid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. El identificador ObjectId
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-insertar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Insertar documentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-consultar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Consultar documentos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Consultar documentos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-uno-o-varios-el-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Uno o varios: el cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-proyeccion-orden-y-paginacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Proyección, orden y paginación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-contar-y-obtener-valores-distintos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Contar y obtener valores distintos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-modificar-y-borrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Modificar y borrar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Modificar y borrar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-modificar-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Modificar campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-insertar-si-no-existe-y-sustituir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Insertar si no existe y sustituir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-modificar-y-obtener-el-documento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Modificar y obtener el documento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-borrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Borrar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-agregacion-e-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Agregación e índices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Agregación e índices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-agrupar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Agrupar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-separar-arrays-y-unir-colecciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Separar arrays y unir colecciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Índices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-control-de-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Control de errores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-un-componente-de-acceso-a-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Un componente de acceso a datos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Un componente de acceso a datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-modelo-y-contrato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Modelo y contrato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-la-traduccion-entre-objetos-y-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. La traducción entre objetos y documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-probarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Probarlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-equivalencias-consola-java-y-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Equivalencias: consola, Java y Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-errores-habituales-al-empezar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Errores habituales al empezar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-el-proyecto-descargable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. El proyecto descargable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-propuestas-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Propuestas de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-comprueba-lo-aprendido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Comprueba lo aprendido
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../anexo-maven/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexo · Apache Maven
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexo · Apache Maven
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/01-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Maven
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/02-recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos de aprendizaje
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/03-instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación y configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/04-estructura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructura del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/05-pom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    El archivo pom.xml
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/06-configuracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuración básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/07-dependencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de dependencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/08-ciclo-vida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciclo de vida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/09-comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos esenciales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/10-jar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empaquetado JAR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo-maven/11-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maven y los IDE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-misma-base-de-datos-otro-lenguaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La misma base de datos, otro lenguaje
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-lo-imprescindible-de-python-viniendo-de-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Lo imprescindible de Python viniendo de Java
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-preparar-el-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Preparar el entorno
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Preparar el entorno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-comprobar-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Comprobar Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-el-entorno-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. El entorno virtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-instalar-pymongo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Instalar PyMongo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-conectar-con-el-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Conectar con el servidor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-documentos-diccionarios-de-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Documentos: diccionarios de Python
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Documentos: diccionarios de Python">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-correspondencia-de-tipos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Correspondencia de tipos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-leer-los-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Leer los campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-el-identificador-objectid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. El identificador ObjectId
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-insertar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Insertar documentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-consultar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Consultar documentos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Consultar documentos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-uno-o-varios-el-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Uno o varios: el cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-proyeccion-orden-y-paginacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Proyección, orden y paginación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-contar-y-obtener-valores-distintos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4. Contar y obtener valores distintos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-modificar-y-borrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Modificar y borrar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Modificar y borrar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-modificar-campos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Modificar campos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-insertar-si-no-existe-y-sustituir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Insertar si no existe y sustituir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-modificar-y-obtener-el-documento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. Modificar y obtener el documento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-borrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Borrar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-agregacion-e-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Agregación e índices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Agregación e índices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-agrupar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Agrupar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-separar-arrays-y-unir-colecciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Separar arrays y unir colecciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Índices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-control-de-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Control de errores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-un-componente-de-acceso-a-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Un componente de acceso a datos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Un componente de acceso a datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-modelo-y-contrato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1. Modelo y contrato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-la-traduccion-entre-objetos-y-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2. La traducción entre objetos y documentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-probarlo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3. Probarlo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-equivalencias-consola-java-y-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Equivalencias: consola, Java y Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-errores-habituales-al-empezar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Errores habituales al empezar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-el-proyecto-descargable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. El proyecto descargable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-propuestas-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Propuestas de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-comprueba-lo-aprendido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Comprueba lo aprendido
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="anexo-mongodb-desde-python">Anexo. MongoDB desde Python<a class="headerlink" href="#anexo-mongodb-desde-python" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Material de ampliación</p>
+<p>La unidad se trabaja y se evalúa con Java. Este anexo muestra que las mismas ideas sirven en otro lenguaje.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Descarga de este anexo</p>
+<ul>
+<li><a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>: cinco ejemplos progresivos y un pequeño componente de acceso a datos</li>
+</ul>
+</div>
+<p>En los apartados anteriores has trabajado con MongoDB desde la consola y desde Java. Ahora harás lo mismo desde <strong>Python</strong>. No hay conceptos nuevos de bases de datos: cambian la sintaxis y la forma de preparar el proyecto. Comparar ambos lenguajes ayuda a distinguir qué pertenece a MongoDB y qué pertenece a Java.</p>
+<p>Al terminar sabrás:</p>
+<ul>
+<li>Preparar un proyecto de Python con su entorno virtual y el driver oficial.</li>
+<li>Conectar con el servidor y controlar los errores.</li>
+<li>Insertar, consultar, modificar y borrar documentos.</li>
+<li>Resumir datos con tuberías de agregación y crear índices.</li>
+<li>Separar el acceso a datos en un componente.</li>
+</ul>
+<h2 id="1-la-misma-base-de-datos-otro-lenguaje">1. La misma base de datos, otro lenguaje<a class="headerlink" href="#1-la-misma-base-de-datos-otro-lenguaje" title="Permanent link">&para;</a></h2>
+<p>El servidor MongoDB no sabe en qué lenguaje está escrito el programa que le habla. Cada lenguaje usa su propio <strong>driver</strong>, una librería que traduce las llamadas del programa al protocolo que entiende el servidor. El driver oficial para Python se llama <strong>PyMongo</strong>.</p>
+<p><img alt="Java, Python y mongosh usan el mismo servidor" src="../img/python-driver.svg" width="760" /></p>
+<p>Como los datos están en el servidor, un documento insertado desde Python se puede leer desde Java o desde <code>mongosh</code>. La jerarquía que ya conoces tampoco cambia:</p>
+<div class="highlight"><pre><span></span><code>MongoClient ──► base de datos ──► colección ──► documentos
+ cliente["biblioteca_demo_python"]["libros"].find_one()
+</code></pre></div>
+<p>Los ejemplos de este anexo usan su propia base, <code>biblioteca_demo_python</code>, para no alterar los datos de los apartados anteriores.</p>
+<h2 id="2-lo-imprescindible-de-python-viniendo-de-java">2. Lo imprescindible de Python viniendo de Java<a class="headerlink" href="#2-lo-imprescindible-de-python-viniendo-de-java" title="Permanent link">&para;</a></h2>
+<p>No hace falta dominar Python para seguir el anexo. Estas son las diferencias que aparecen en los ejemplos.</p>
+<table>
+<thead>
+<tr>
+<th>En Java</th>
+<th>En Python</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>String nombre = "Ana";</code></td>
+<td><code>nombre = "Ana"</code></td>
+<td>No se declara el tipo ni se usa <code>;</code></td>
+</tr>
+<tr>
+<td><code>{ ... }</code> para delimitar bloques</td>
+<td><code>:</code> y sangrado</td>
+<td>El sangrado es obligatorio</td>
+</tr>
+<tr>
+<td><code>Map&lt;String, Object&gt;</code></td>
+<td><code>dict</code>: <code>{"anio": 1914}</code></td>
+<td>Diccionario de pares clave y valor</td>
+</tr>
+<tr>
+<td><code>List&lt;String&gt;</code></td>
+<td><code>list</code>: <code>["novela"]</code></td>
+<td>Lista</td>
+</tr>
+<tr>
+<td><code>true</code>, <code>false</code>, <code>null</code></td>
+<td><code>True</code>, <code>False</code>, <code>None</code></td>
+<td>Con mayúscula inicial</td>
+</tr>
+<tr>
+<td><code>"Hola " + nombre</code></td>
+<td><code>f"Hola {nombre}"</code></td>
+<td><em>f-string</em>: texto con valores dentro</td>
+</tr>
+<tr>
+<td><code>// comentario</code></td>
+<td><code># comentario</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>try { } catch (E e) { }</code></td>
+<td><code>try:</code> y <code>except E:</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>try (var c = ...) { }</code></td>
+<td><code>with ... as c:</code></td>
+<td>Cierra el recurso al salir</td>
+</tr>
+<tr>
+<td><code>main(String[] args)</code></td>
+<td><code>if __name__ == "__main__":</code></td>
+<td>Se cumple al ejecutar el fichero</td>
+</tr>
+</tbody>
+</table>
+<p>El siguiente programa reúne varias de estas ideas. Todavía no usa MongoDB.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">disponibles</span><span class="p">(</span><span class="n">libros</span><span class="p">):</span>
+    <span class="n">resultado</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">libro</span> <span class="ow">in</span> <span class="n">libros</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">libro</span><span class="p">[</span><span class="s2">"ejemplares"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">resultado</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">libro</span><span class="p">[</span><span class="s2">"titulo"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">resultado</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">libros</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"Niebla"</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+              <span class="p">{</span><span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"La tía Tula"</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Disponibles: </span><span class="si">{</span><span class="n">disponibles</span><span class="p">(</span><span class="n">libros</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p>Su salida es:</p>
+<div class="highlight"><pre><span></span><code>Disponibles: ['Niebla']
+</code></pre></div>
+<h2 id="3-preparar-el-entorno">3. Preparar el entorno<a class="headerlink" href="#3-preparar-el-entorno" title="Permanent link">&para;</a></h2>
+<p>Antes de programar necesitas el intérprete de Python, un espacio para las librerías del proyecto y el driver.</p>
+<h3 id="31-comprobar-python">3.1. Comprobar Python<a class="headerlink" href="#31-comprobar-python" title="Permanent link">&para;</a></h3>
+<p>El <strong>intérprete</strong> es el programa que ejecuta los ficheros <code>.py</code>. Comprueba que está instalado y qué versión tienes. Utiliza Python 3.10 o posterior, porque el proyecto de ejemplo usa sintaxis de esa versión.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>--version
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="32-el-entorno-virtual">3.2. El entorno virtual<a class="headerlink" href="#32-el-entorno-virtual" title="Permanent link">&para;</a></h3>
+<p>Un <strong>entorno virtual</strong> es una carpeta, normalmente llamada <code>.venv</code>, con una copia independiente del entorno de Python para un solo proyecto. Las librerías se instalan dentro de ella y no se mezclan con las del sistema ni con las de otros proyectos. Cumple una función parecida a declarar las dependencias de cada proyecto Maven en su <code>pom.xml</code>.</p>
+<p><img alt="Un entorno virtual por proyecto" src="../img/entorno-virtual.svg" width="760" /></p>
+<p>Descarga y descomprime <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>, abre una terminal en su carpeta y crea el entorno:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<details class="note">
+<summary>Si en Linux aparece el error «ensurepip is not available»</summary>
+<p>Significa que a la instalación de Python le falta el módulo que añade <code>pip</code> al entorno. Con permisos de administrador se instala el paquete <code>python3-venv</code>. Sin esos permisos, crea el entorno sin <code>pip</code> y añádelo después:</p>
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-rf<span class="w"> </span>.venv
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--without-pip<span class="w"> </span>.venv
+wget<span class="w"> </span>https://bootstrap.pypa.io/get-pip.py
+.venv/bin/python<span class="w"> </span>get-pip.py
+</code></pre></div>
+</details>
+<h3 id="33-instalar-pymongo">3.3. Instalar PyMongo<a class="headerlink" href="#33-instalar-pymongo" title="Permanent link">&para;</a></h3>
+<p><strong><code>pip</code></strong> es el gestor de paquetes de Python: descarga librerías y las instala. El fichero <code>requirements.txt</code> del proyecto contiene la lista de librerías necesarias, en este caso solo <code>pymongo</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>pymongo
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">show</span> <span class="n">pymongo</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>La segunda orden muestra la versión instalada. Al escribir la ruta del intérprete que está dentro de <code>.venv</code> te aseguras de usar las librerías del proyecto.</p>
+<div class="admonition warning">
+<p class="admonition-title">No instales el paquete <code>bson</code></p>
+<p>PyMongo ya incluye el módulo <code>bson</code>. En el repositorio de paquetes existe otro con el mismo nombre que es incompatible.</p>
+</div>
+<p>Si usas Visual Studio Code, elige el intérprete de <code>.venv</code> con la orden <strong>Python: Select Interpreter</strong> de la paleta de comandos.</p>
+<h2 id="4-conectar-con-el-servidor">4. Conectar con el servidor<a class="headerlink" href="#4-conectar-con-el-servidor" title="Permanent link">&para;</a></h2>
+<p>Con el entorno preparado, el primer programa comprueba la conexión. El fichero <code>conexion.py</code>, incluido en <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>, reúne los datos de conexión para que los demás ejemplos no los repitan:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pymongo</span><span class="w"> </span><span class="kn">import</span> <span class="n">MongoClient</span>
+
+<span class="n">URI</span> <span class="o">=</span> <span class="s2">"mongodb://localhost:27017"</span>
+<span class="n">BASE</span> <span class="o">=</span> <span class="s2">"biblioteca_demo_python"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">crear_cliente</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Devuelve un cliente que espera al servidor 3 segundos como máximo."""</span>
+    <span class="k">return</span> <span class="n">MongoClient</span><span class="p">(</span><span class="n">URI</span><span class="p">,</span> <span class="n">serverSelectionTimeoutMS</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+</code></pre></div>
+<p>La <strong>URI</strong> es la misma que en Java. El parámetro <code>serverSelectionTimeoutMS</code> indica, en milisegundos, cuánto esperar a que aparezca un servidor; si no se indica, son 30 segundos.</p>
+<p>Crear el <code>MongoClient</code> <strong>no garantiza</strong> que haya conexión: el cliente conecta en segundo plano y el error aparece en la primera operación. Por eso <code>01_conexion.py</code> envía un <code>ping</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">with</span> <span class="n">crear_cliente</span><span class="p">()</span> <span class="k">as</span> <span class="n">cliente</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">cliente</span><span class="o">.</span><span class="n">admin</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">"ping"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ServerSelectionTimeoutError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"No se puede conectar. ¿Está arrancado mongod?"</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Conexión correcta"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Versión del servidor:"</span><span class="p">,</span> <span class="n">cliente</span><span class="o">.</span><span class="n">server_info</span><span class="p">()[</span><span class="s2">"version"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Bases de datos:"</span><span class="p">,</span> <span class="n">cliente</span><span class="o">.</span><span class="n">list_database_names</span><span class="p">())</span>
+</code></pre></div>
+<p>Línea a línea:</p>
+<table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>with crear_cliente() as cliente</code></td>
+<td>Crea el cliente y lo cierra al salir del bloque</td>
+</tr>
+<tr>
+<td><code>cliente.admin.command("ping")</code></td>
+<td>Pide una respuesta mínima al servidor</td>
+</tr>
+<tr>
+<td><code>except ServerSelectionTimeoutError</code></td>
+<td>Se ejecuta si no aparece ningún servidor a tiempo</td>
+</tr>
+<tr>
+<td><code>cliente.list_database_names()</code></td>
+<td>Devuelve una lista con los nombres de las bases</td>
+</tr>
+</tbody>
+</table>
+<p>Ejecútalo con el servidor arrancado:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>01_conexion.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">01_conexion</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>El resto de ejemplos se ejecuta igual, cambiando el nombre del fichero.</p>
+<div class="admonition tip">
+<p class="admonition-title">Un cliente por aplicación</p>
+<p>Como en Java, <code>MongoClient</code> gestiona un grupo de conexiones. Se crea una vez, se comparte y se cierra al terminar.</p>
+</div>
+<h2 id="5-documentos-diccionarios-de-python">5. Documentos: diccionarios de Python<a class="headerlink" href="#5-documentos-diccionarios-de-python" title="Permanent link">&para;</a></h2>
+<p>En Java un documento es un objeto <code>Document</code>. En Python es directamente un <strong>diccionario</strong> (<code>dict</code>), por lo que el código se parece mucho a las órdenes de <code>mongosh</code>. PyMongo convierte el diccionario a BSON al guardarlo y hace la conversión inversa al leerlo.</p>
+<p><img alt="Conversión entre diccionario y BSON" src="../img/python-bson.svg" width="760" /></p>
+<h3 id="51-correspondencia-de-tipos">5.1. Correspondencia de tipos<a class="headerlink" href="#51-correspondencia-de-tipos" title="Permanent link">&para;</a></h3>
+<p>Cada valor se guarda con un tipo BSON según el tipo que tenga en Python.</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>BSON</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str</code></td>
+<td>string</td>
+<td><code>"Ana Ruiz"</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>int o long</td>
+<td><code>21</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>double</td>
+<td><code>12.5</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td>null</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>array</td>
+<td><code>["lectura", "ajedrez"]</code></td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>documento embebido</td>
+<td><code>{"ciudad": "Madrid"}</code></td>
+</tr>
+<tr>
+<td><code>datetime.datetime</code></td>
+<td>date</td>
+<td><code>datetime(2026, 10, 1, tzinfo=timezone.utc)</code></td>
+</tr>
+<tr>
+<td><code>bson.ObjectId</code></td>
+<td>objectId</td>
+<td><code>ObjectId()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Para las fechas usa <code>datetime</code>: un objeto <code>date</code> sin hora no se puede guardar. MongoDB almacena las fechas en UTC y, con la configuración por defecto, al leerlas se obtienen sin la información de zona horaria.</p>
+<h3 id="52-leer-los-campos">5.2. Leer los campos<a class="headerlink" href="#52-leer-los-campos" title="Permanent link">&para;</a></h3>
+<p>Se accede a un campo con corchetes. En los documentos embebidos y en los arrays se encadenan los accesos. Si el campo puede no existir, <code>get</code> evita el error.</p>
+<div class="highlight"><pre><span></span><code><span class="n">leido</span> <span class="o">=</span> <span class="n">socios</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">resultado</span><span class="o">.</span><span class="n">inserted_id</span><span class="p">})</span>
+
+<span class="n">leido</span><span class="p">[</span><span class="s2">"nombre"</span><span class="p">]</span>                  <span class="c1"># 'Ana Ruiz'</span>
+<span class="n">leido</span><span class="p">[</span><span class="s2">"direccion"</span><span class="p">][</span><span class="s2">"ciudad"</span><span class="p">]</span>     <span class="c1"># 'Madrid'</span>
+<span class="n">leido</span><span class="p">[</span><span class="s2">"aficiones"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>            <span class="c1"># 'lectura'</span>
+<span class="n">leido</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">"no tiene"</span><span class="p">)</span>   <span class="c1"># 'no tiene'</span>
+<span class="n">leido</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span>                   <span class="c1"># error KeyError: el campo no existe</span>
+</code></pre></div>
+<h3 id="53-el-identificador-objectid">5.3. El identificador <code>ObjectId</code><a class="headerlink" href="#53-el-identificador-objectid" title="Permanent link">&para;</a></h3>
+<p>Si el documento no tiene <code>_id</code>, PyMongo genera un <code>ObjectId</code> y <strong>lo añade al diccionario original</strong> antes de enviarlo. Un <code>ObjectId</code> no es un texto: para buscar a partir de su representación escrita hay que reconstruirlo.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">bson</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObjectId</span>
+
+<span class="n">texto</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">resultado</span><span class="o">.</span><span class="n">inserted_id</span><span class="p">)</span>              <span class="c1"># 24 caracteres</span>
+<span class="n">socios</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">texto</span><span class="p">})</span>                 <span class="c1"># None: busca un texto</span>
+<span class="n">socios</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">ObjectId</span><span class="p">(</span><span class="n">texto</span><span class="p">)})</span>       <span class="c1"># encuentra el documento</span>
+</code></pre></div>
+<p>El ejemplo completo está en <code>02_documentos.py</code>, dentro de <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>.</p>
+<h2 id="6-insertar-documentos">6. Insertar documentos<a class="headerlink" href="#6-insertar-documentos" title="Permanent link">&para;</a></h2>
+<p>Los métodos se llaman como en Java, pero escritos al estilo de Python: palabras en minúscula separadas por guion bajo (<em>snake_case</em>). <code>insert_one</code> guarda un documento e <code>insert_many</code> una lista. Ambos devuelven un objeto con los identificadores.</p>
+<div class="highlight"><pre><span></span><code><span class="n">resultado</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">insert_one</span><span class="p">(</span><span class="n">nuevo</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Insertado:"</span><span class="p">,</span> <span class="n">resultado</span><span class="o">.</span><span class="n">inserted_id</span><span class="p">)</span>
+
+<span class="n">varios</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">insert_many</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L010"</span><span class="p">,</span> <span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"San Manuel Bueno, mártir"</span><span class="p">,</span> <span class="s2">"anio"</span><span class="p">:</span> <span class="mi">1931</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L011"</span><span class="p">,</span> <span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"Insolación"</span><span class="p">,</span> <span class="s2">"anio"</span><span class="p">:</span> <span class="mi">1889</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+<span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Insertados:"</span><span class="p">,</span> <span class="n">varios</span><span class="o">.</span><span class="n">inserted_ids</span><span class="p">)</span>
+</code></pre></div>
+<p>Repetir un <code>_id</code> en <code>insert_one</code> provoca la excepción <code>DuplicateKeyError</code>, que se puede capturar (con <code>insert_many</code> la excepción es <code>BulkWriteError</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pymongo.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DuplicateKeyError</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">libros</span><span class="o">.</span><span class="n">insert_one</span><span class="p">(</span><span class="n">nuevo</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">DuplicateKeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"L009 ya existe: no se repite"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="7-consultar-documentos">7. Consultar documentos<a class="headerlink" href="#7-consultar-documentos" title="Permanent link">&para;</a></h2>
+<p>Los ejemplos de esta sección están en <code>04_consultas.py</code> y parten de los 8 libros de la biblioteca, que carga el módulo <code>datos.py</code>. Los dos ficheros vienen en <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>.</p>
+<h3 id="71-uno-o-varios-el-cursor">7.1. Uno o varios: el cursor<a class="headerlink" href="#71-uno-o-varios-el-cursor" title="Permanent link">&para;</a></h3>
+<p><code>find_one</code> devuelve <strong>un diccionario</strong>, o <code>None</code> si no hay coincidencias. <code>find</code> devuelve un <strong>cursor</strong>: un objeto que va pidiendo los documentos al servidor a medida que se recorre.</p>
+<p><img alt="Funcionamiento de un cursor" src="../img/cursor.svg" width="760" /></p>
+<div class="highlight"><pre><span></span><code><span class="n">libro</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L006"</span><span class="p">})</span>
+<span class="k">if</span> <span class="n">libro</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">libro</span><span class="p">[</span><span class="s2">"titulo"</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">libro</span> <span class="ow">in</span> <span class="n">libros</span><span class="o">.</span><span class="n">find</span><span class="p">({</span><span class="s2">"anio"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$gt"</span><span class="p">:</span> <span class="mi">1900</span><span class="p">}}):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">libro</span><span class="p">[</span><span class="s2">"titulo"</span><span class="p">])</span>
+</code></pre></div>
+<p>La salida de estas instrucciones es:</p>
+<div class="highlight"><pre><span></span><code>Niebla
+Niebla
+La tía Tula
+Nada
+</code></pre></div>
+<p>Un cursor solo se puede recorrer una vez. Si necesitas los resultados varias veces, guárdalos con <code>list(libros.find(...))</code>, siempre que sean pocos.</p>
+<h3 id="72-filtros">7.2. Filtros<a class="headerlink" href="#72-filtros" title="Permanent link">&para;</a></h3>
+<p>Los filtros se escriben como diccionarios, con los mismos operadores que en la consola. En Python las claves y los operadores van <strong>siempre entre comillas</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Qué se busca</th>
+<th>Filtro</th>
+<th>Resultado con los 8 libros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posteriores a 1900</td>
+<td><code>{"anio": {"$gt": 1900}}</code></td>
+<td>Niebla, La tía Tula, Nada</td>
+</tr>
+<tr>
+<td>De Unamuno (campo embebido)</td>
+<td><code>{"autor.nombre": "Miguel de Unamuno"}</code></td>
+<td>Niebla, La tía Tula</td>
+</tr>
+<tr>
+<td>Con un género (array)</td>
+<td><code>{"generos": "realismo"}</code></td>
+<td>4 libros</td>
+</tr>
+<tr>
+<td>Dos condiciones a la vez</td>
+<td><code>{"autor.nombre": "Benito Pérez Galdós", "ejemplares": {"$gt": 0}}</code></td>
+<td>Marianela, Misericordia</td>
+</tr>
+<tr>
+<td>Una u otra</td>
+<td><code>{"$or": [{"anio": {"$lt": 1880}}, {"paginas": {"$gt": 1000}}]}</code></td>
+<td>Marianela, Fortunata y Jacinta</td>
+</tr>
+<tr>
+<td>Entre varios valores</td>
+<td><code>{"_id": {"$in": ["L002", "L006"]}}</code></td>
+<td>La Regenta, Niebla</td>
+</tr>
+<tr>
+<td>Que tienen un campo</td>
+<td><code>{"premio": {"$exists": True}}</code></td>
+<td>Nada</td>
+</tr>
+<tr>
+<td>Texto que empieza así</td>
+<td><code>{"titulo": {"$regex": "^La "}}</code></td>
+<td>La Regenta, La tía Tula</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-proyeccion-orden-y-paginacion">7.3. Proyección, orden y paginación<a class="headerlink" href="#73-proyeccion-orden-y-paginacion" title="Permanent link">&para;</a></h3>
+<p>El segundo parámetro de <code>find</code> es la <strong>proyección</strong>: indica qué campos se devuelven. Un <code>1</code> incluye el campo y un <code>0</code> lo excluye.</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">documento</span> <span class="ow">in</span> <span class="n">libros</span><span class="o">.</span><span class="n">find</span><span class="p">({</span><span class="s2">"anio"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$gt"</span><span class="p">:</span> <span class="mi">1900</span><span class="p">}},</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"titulo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"anio"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">documento</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>{'titulo': 'Niebla', 'anio': 1914}
+{'titulo': 'La tía Tula', 'anio': 1921}
+{'titulo': 'Nada', 'anio': 1945}
+</code></pre></div>
+<p>Sobre el cursor se encadenan <code>sort</code> (ordenar), <code>skip</code> (saltar) y <code>limit</code> (limitar). El sentido del orden se indica con <code>ASCENDING</code> o <code>DESCENDING</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pymongo</span><span class="w"> </span><span class="kn">import</span> <span class="n">ASCENDING</span><span class="p">,</span> <span class="n">DESCENDING</span>
+
+<span class="n">libros</span><span class="o">.</span><span class="n">find</span><span class="p">()</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">"paginas"</span><span class="p">,</span> <span class="n">DESCENDING</span><span class="p">)</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>       <span class="c1"># los tres más largos</span>
+
+<span class="n">pagina</span><span class="p">,</span> <span class="n">tamano</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span>
+<span class="n">libros</span><span class="o">.</span><span class="n">find</span><span class="p">()</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">"anio"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">)</span><span class="o">.</span><span class="n">skip</span><span class="p">((</span><span class="n">pagina</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">tamano</span><span class="p">)</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">tamano</span><span class="p">)</span>
+</code></pre></div>
+<p>Para ordenar por varios campos se pasa una lista de parejas: <code>sort([("autor.nombre", ASCENDING), ("anio", DESCENDING)])</code>.</p>
+<h3 id="74-contar-y-obtener-valores-distintos">7.4. Contar y obtener valores distintos<a class="headerlink" href="#74-contar-y-obtener-valores-distintos" title="Permanent link">&para;</a></h3>
+<p>Para saber cuántos documentos cumplen un filtro no hace falta traerlos. <code>distinct</code> devuelve los valores diferentes de un campo.</p>
+<div class="highlight"><pre><span></span><code><span class="n">libros</span><span class="o">.</span><span class="n">count_documents</span><span class="p">({</span><span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>    <span class="c1"># 2</span>
+<span class="n">libros</span><span class="o">.</span><span class="n">count_documents</span><span class="p">({})</span>                   <span class="c1"># todos</span>
+<span class="n">libros</span><span class="o">.</span><span class="n">distinct</span><span class="p">(</span><span class="s2">"autor.nombre"</span><span class="p">)</span>              <span class="c1"># cinco autores</span>
+</code></pre></div>
+<h2 id="8-modificar-y-borrar">8. Modificar y borrar<a class="headerlink" href="#8-modificar-y-borrar" title="Permanent link">&para;</a></h2>
+<p>Los ejemplos de esta sección corresponden a <code>03_crud.py</code>, incluido en <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>.</p>
+<h3 id="81-modificar-campos">8.1. Modificar campos<a class="headerlink" href="#81-modificar-campos" title="Permanent link">&para;</a></h3>
+<p>Una modificación tiene dos partes: el <strong>filtro</strong>, que elige documentos, y los <strong>operadores de actualización</strong>, que describen el cambio.</p>
+<table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$set</code></td>
+<td>Asigna un valor</td>
+<td><code>{"$set": {"destacado": True}}</code></td>
+</tr>
+<tr>
+<td><code>$inc</code></td>
+<td>Suma una cantidad (negativa para restar)</td>
+<td><code>{"$inc": {"ejemplares": 2}}</code></td>
+</tr>
+<tr>
+<td><code>$push</code></td>
+<td>Añade a un array</td>
+<td><code>{"$push": {"generos": "clásico"}}</code></td>
+</tr>
+<tr>
+<td><code>$pull</code></td>
+<td>Quita de un array</td>
+<td><code>{"$pull": {"generos": "clásico"}}</code></td>
+</tr>
+<tr>
+<td><code>$unset</code></td>
+<td>Elimina un campo</td>
+<td><code>{"$unset": {"destacado": ""}}</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>update_one</code> modifica el primer documento que cumple el filtro y <code>update_many</code> todos. El resultado informa de lo ocurrido:</p>
+<div class="highlight"><pre><span></span><code><span class="n">galdos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"autor.nombre"</span><span class="p">:</span> <span class="s2">"Benito Pérez Galdós"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">intento</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">update_many</span><span class="p">(</span><span class="n">galdos</span><span class="p">,</span> <span class="p">{</span><span class="s2">"$set"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"destacado"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}})</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Intento"</span><span class="p">,</span> <span class="n">intento</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">matched_count</span><span class="p">,</span> <span class="s2">"encontrados,"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">modified_count</span><span class="p">,</span> <span class="s2">"modificados"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Intento 1 -&gt; 3 encontrados, 3 modificados
+Intento 2 -&gt; 3 encontrados, 0 modificados
+</code></pre></div>
+<p>La segunda vez los documentos se encuentran, pero ya tenían ese valor: <code>matched_count</code> cuenta los que cumplen el filtro y <code>modified_count</code> los que han cambiado.</p>
+<h3 id="82-insertar-si-no-existe-y-sustituir">8.2. Insertar si no existe y sustituir<a class="headerlink" href="#82-insertar-si-no-existe-y-sustituir" title="Permanent link">&para;</a></h3>
+<p>Con <code>upsert=True</code> la operación modifica el documento si existe y lo inserta si no. El operador <code>$setOnInsert</code> asigna valores solo en el caso de la inserción. Por su parte, <code>replace_one</code> sustituye el documento completo, conservando el <code>_id</code>, y no admite operadores.</p>
+<div class="highlight"><pre><span></span><code><span class="n">r</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">update_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L012"</span><span class="p">},</span>
+                      <span class="p">{</span><span class="s2">"$set"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"Doña Perfecta"</span><span class="p">},</span> <span class="s2">"$setOnInsert"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+                      <span class="n">upsert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">upserted_id</span><span class="p">)</span>        <span class="c1"># L012: no existía, se ha insertado</span>
+
+<span class="n">libros</span><span class="o">.</span><span class="n">replace_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L012"</span><span class="p">},</span>
+                   <span class="p">{</span><span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"Doña Perfecta"</span><span class="p">,</span> <span class="s2">"anio"</span><span class="p">:</span> <span class="mi">1876</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+</code></pre></div>
+<h3 id="83-modificar-y-obtener-el-documento">8.3. Modificar y obtener el documento<a class="headerlink" href="#83-modificar-y-obtener-el-documento" title="Permanent link">&para;</a></h3>
+<p>Para registrar un préstamo conviene comprobar que quedan ejemplares y restar uno <strong>en la misma operación</strong>, de modo que dos programas no puedan prestar el último ejemplar a la vez. <code>find_one_and_update</code> lo hace y devuelve el documento.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pymongo</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReturnDocument</span>
+
+<span class="n">prestado</span> <span class="o">=</span> <span class="n">libros</span><span class="o">.</span><span class="n">find_one_and_update</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L006"</span><span class="p">,</span> <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$gt"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"$inc"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"ejemplares"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">}},</span>
+    <span class="n">return_document</span><span class="o">=</span><span class="n">ReturnDocument</span><span class="o">.</span><span class="n">AFTER</span><span class="p">)</span>
+</code></pre></div>
+<p>Si ningún documento cumple el filtro devuelve <code>None</code>. Con <code>ReturnDocument.AFTER</code> se obtiene el estado posterior al cambio.</p>
+<h3 id="84-borrar">8.4. Borrar<a class="headerlink" href="#84-borrar" title="Permanent link">&para;</a></h3>
+<p><code>delete_one</code> y <code>delete_many</code> devuelven en <code>deleted_count</code> cuántos documentos han eliminado. Borrar algo que no existe no es un error: el contador vale cero.</p>
+<div class="highlight"><pre><span></span><code><span class="n">libros</span><span class="o">.</span><span class="n">delete_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L012"</span><span class="p">})</span><span class="o">.</span><span class="n">deleted_count</span>       <span class="c1"># 1</span>
+<span class="n">libros</span><span class="o">.</span><span class="n">delete_many</span><span class="p">({</span><span class="s2">"ejemplares"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span><span class="o">.</span><span class="n">deleted_count</span>    <span class="c1"># 2</span>
+<span class="n">libros</span><span class="o">.</span><span class="n">delete_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"XXX"</span><span class="p">})</span><span class="o">.</span><span class="n">deleted_count</span>        <span class="c1"># 0</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Filtro vacío</p>
+<p><code>delete_many({})</code> borra todos los documentos de la colección. <code>drop()</code> elimina además la colección y sus índices.</p>
+</div>
+<h2 id="9-agregacion-e-indices">9. Agregación e índices<a class="headerlink" href="#9-agregacion-e-indices" title="Permanent link">&para;</a></h2>
+<p>Cuando no basta con recuperar documentos y hay que <strong>resumirlos</strong> o combinarlos, se usa una tubería de agregación. En Python es una lista de diccionarios, una por etapa. Los ejemplos están en <code>05_agregacion.py</code>, dentro de <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>.</p>
+<h3 id="91-agrupar">9.1. Agrupar<a class="headerlink" href="#91-agrupar" title="Permanent link">&para;</a></h3>
+<p>La etapa <code>$group</code> reúne los documentos que comparten un valor y calcula totales; <code>$sort</code> ordena el resultado.</p>
+<div class="highlight"><pre><span></span><code><span class="n">por_autor</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"$group"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"$autor.nombre"</span><span class="p">,</span>
+                <span class="s2">"libros"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$sum"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+                <span class="s2">"paginas"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$sum"</span><span class="p">:</span> <span class="s2">"$paginas"</span><span class="p">}}},</span>
+    <span class="p">{</span><span class="s2">"$sort"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"libros"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"_id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">libros</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">por_autor</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">'_id'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;22</span><span class="si">}</span><span class="s2"> libros: </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">'libros'</span><span class="p">]</span><span class="si">}</span><span class="s2">   páginas: </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">'paginas'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Benito Pérez Galdós    libros: 3   páginas:  1624
+Miguel de Unamuno      libros: 2   páginas:   420
+Carmen Laforet         libros: 1   páginas:   280
+Emilia Pardo Bazán     libros: 1   páginas:   320
+Leopoldo Alas          libros: 1   páginas:   700
+</code></pre></div>
+<p>Dentro de la f-string, <code>:&lt;22</code> alinea el texto a la izquierda en 22 caracteres y <code>:&gt;5</code> alinea el número a la derecha en 5.</p>
+<h3 id="92-separar-arrays-y-unir-colecciones">9.2. Separar arrays y unir colecciones<a class="headerlink" href="#92-separar-arrays-y-unir-colecciones" title="Permanent link">&para;</a></h3>
+<p><code>$unwind</code> genera un documento por cada elemento de un array, y así se puede contar por género. <code>$lookup</code> busca en otra colección los documentos relacionados.</p>
+<div class="highlight"><pre><span></span><code><span class="n">por_genero</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"$unwind"</span><span class="p">:</span> <span class="s2">"$generos"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"$group"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"$generos"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$sum"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}}},</span>
+    <span class="p">{</span><span class="s2">"$sort"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"total"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"_id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+<span class="p">]</span>
+
+<span class="n">con_libro</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"$lookup"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"from"</span><span class="p">:</span> <span class="s2">"libros"</span><span class="p">,</span> <span class="s2">"localField"</span><span class="p">:</span> <span class="s2">"libro_id"</span><span class="p">,</span>
+                 <span class="s2">"foreignField"</span><span class="p">:</span> <span class="s2">"_id"</span><span class="p">,</span> <span class="s2">"as"</span><span class="p">:</span> <span class="s2">"libro"</span><span class="p">}},</span>
+    <span class="p">{</span><span class="s2">"$unwind"</span><span class="p">:</span> <span class="s2">"$libro"</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">prestamos</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">con_libro</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">fila</span><span class="p">[</span><span class="s2">"socio"</span><span class="p">],</span> <span class="s2">"tiene"</span><span class="p">,</span> <span class="n">fila</span><span class="p">[</span><span class="s2">"libro"</span><span class="p">][</span><span class="s2">"titulo"</span><span class="p">])</span>
+</code></pre></div>
+<h3 id="93-indices">9.3. Índices<a class="headerlink" href="#93-indices" title="Permanent link">&para;</a></h3>
+<p>Un <strong>índice</strong> acelera las búsquedas por un campo. Si además es <strong>único</strong>, el servidor rechaza valores repetidos.</p>
+<div class="highlight"><pre><span></span><code><span class="n">libros</span><span class="o">.</span><span class="n">create_index</span><span class="p">(</span><span class="s2">"titulo"</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">libros</span><span class="o">.</span><span class="n">insert_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="s2">"L100"</span><span class="p">,</span> <span class="s2">"titulo"</span><span class="p">:</span> <span class="s2">"Niebla"</span><span class="p">})</span>
+<span class="k">except</span> <span class="n">DuplicateKeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Ya hay un libro con ese título"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="10-control-de-errores">10. Control de errores<a class="headerlink" href="#10-control-de-errores" title="Permanent link">&para;</a></h2>
+<p>Las excepciones del driver forman una jerarquía. Capturar una clase superior incluye las que cuelgan de ella.</p>
+<div class="highlight"><pre><span></span><code>PyMongoError                        cualquier error del driver
+├── ConnectionFailure               problemas de comunicación
+│   └── AutoReconnect
+│       └── ServerSelectionTimeoutError    no aparece ningún servidor
+└── OperationFailure                el servidor rechaza la operación
+    ├── BulkWriteError                 fallo en una escritura múltiple
+    └── WriteError
+        └── DuplicateKeyError              clave repetida
+</code></pre></div>
+<p>Se capturan primero las excepciones concretas y al final la general:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pymongo.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DuplicateKeyError</span><span class="p">,</span> <span class="n">PyMongoError</span><span class="p">,</span> <span class="n">ServerSelectionTimeoutError</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">libros</span><span class="o">.</span><span class="n">insert_one</span><span class="p">(</span><span class="n">nuevo</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">DuplicateKeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Ese código ya existe"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">ServerSelectionTimeoutError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No hay conexión con el servidor"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">PyMongoError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Error de base de datos:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="11-un-componente-de-acceso-a-datos">11. Un componente de acceso a datos<a class="headerlink" href="#11-un-componente-de-acceso-a-datos" title="Permanent link">&para;</a></h2>
+<p>En el <a href="../06-componente/">apartado 5.6</a> separaste el acceso a datos de la aplicación. La misma idea se aplica en Python. La carpeta <code>componente</code> de <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a> contiene este diseño:</p>
+<pre class="mermaid"><code>classDiagram
+    class LibroDao {
+        &lt;&lt;abstracta&gt;&gt;
+        crear(libro)
+        buscar(codigo)
+        listar()
+        cambiar_ejemplares(codigo, n)
+        borrar(codigo)
+    }
+    LibroDao &lt;|-- MongoLibroDao
+    LibroDao &lt;|-- MemoriaLibroDao
+    MongoLibroDao ..&gt; Libro
+    MemoriaLibroDao ..&gt; Libro</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>libro.py</code></td>
+<td>La clase <code>Libro</code></td>
+</tr>
+<tr>
+<td><code>libro_dao.py</code></td>
+<td>El contrato: qué operaciones existen</td>
+</tr>
+<tr>
+<td><code>mongo_libro_dao.py</code></td>
+<td>Implementación con MongoDB</td>
+</tr>
+<tr>
+<td><code>memoria_libro_dao.py</code></td>
+<td>Implementación con un diccionario</td>
+</tr>
+<tr>
+<td><code>pruebas.py</code></td>
+<td>Comprobaciones válidas para ambas</td>
+</tr>
+<tr>
+<td><code>main.py</code></td>
+<td>Elige la implementación y ejecuta las pruebas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="111-modelo-y-contrato">11.1. Modelo y contrato<a class="headerlink" href="#111-modelo-y-contrato" title="Permanent link">&para;</a></h3>
+<p>El decorador <code>@dataclass</code> genera el constructor y la comparación de objetos, de forma parecida a un <code>record</code> de Java. El contrato es una <strong>clase abstracta</strong> (<code>ABC</code>), que cumple el papel de la interfaz.</p>
+<div class="highlight"><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Libro</span><span class="p">:</span>
+    <span class="n">codigo</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">titulo</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">autor</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">ejemplares</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">generos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LibroDao</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">crear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">libro</span><span class="p">:</span> <span class="n">Libro</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Guarda el libro. Devuelve False si el código ya existe."""</span>
+</code></pre></div>
+<p>Las anotaciones como <code>: str</code> o <code>-&gt; bool</code> documentan los tipos. Python no los comprueba al ejecutar.</p>
+<h3 id="112-la-traduccion-entre-objetos-y-documentos">11.2. La traducción entre objetos y documentos<a class="headerlink" href="#112-la-traduccion-entre-objetos-y-documentos" title="Permanent link">&para;</a></h3>
+<p>Solo <code>MongoLibroDao</code> conoce la forma del documento. Recibe la colección en el constructor, lo que se llama <strong>inyección de dependencias</strong>. El parámetro <code>self</code> es la referencia al propio objeto, como <code>this</code> en Java.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MongoLibroDao</span><span class="p">(</span><span class="n">LibroDao</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coleccion</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coleccion</span> <span class="o">=</span> <span class="n">coleccion</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">codigo</span><span class="p">):</span>
+        <span class="n">documento</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coleccion</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">codigo</span><span class="p">})</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">documento</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_a_libro</span><span class="p">(</span><span class="n">documento</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_a_documento</span><span class="p">(</span><span class="n">libro</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"_id"</span><span class="p">:</span> <span class="n">libro</span><span class="o">.</span><span class="n">codigo</span><span class="p">,</span> <span class="s2">"titulo"</span><span class="p">:</span> <span class="n">libro</span><span class="o">.</span><span class="n">titulo</span><span class="p">,</span> <span class="s2">"autor"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nombre"</span><span class="p">:</span> <span class="n">libro</span><span class="o">.</span><span class="n">autor</span><span class="p">},</span>
+                <span class="s2">"ejemplares"</span><span class="p">:</span> <span class="n">libro</span><span class="o">.</span><span class="n">ejemplares</span><span class="p">,</span> <span class="s2">"generos"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">libro</span><span class="o">.</span><span class="n">generos</span><span class="p">)}</span>
+</code></pre></div>
+<p>Un nombre que empieza por guion bajo indica, por convenio, que es de uso interno.</p>
+<h3 id="113-probarlo">11.3. Probarlo<a class="headerlink" href="#113-probarlo" title="Permanent link">&para;</a></h3>
+<p>Las dos implementaciones pasan las mismas pruebas. Con el argumento <code>memoria</code> no se usa el servidor.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label><label for="__tabbed_5_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>componente/main.py
+.venv/bin/python<span class="w"> </span>componente/main.py<span class="w"> </span>memoria
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">componente</span><span class="p">/</span><span class="n">main</span><span class="p">.</span><span class="n">py</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">componente</span><span class="p">/</span><span class="n">main</span><span class="p">.</span><span class="n">py</span> <span class="n">memoria</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>La salida con la implementación en memoria es:</p>
+<div class="highlight"><pre><span></span><code>Implementación en memoria
+OK    crear un libro
+OK    no repetir el código
+OK    recuperar lo guardado
+OK    buscar uno que no existe
+OK    cambiar ejemplares
+OK    listar
+OK    borrar
+OK    borrar dos veces
+Fallos: 0
+</code></pre></div>
+<h2 id="12-equivalencias-consola-java-y-python">12. Equivalencias: consola, Java y Python<a class="headerlink" href="#12-equivalencias-consola-java-y-python" title="Permanent link">&para;</a></h2>
+<p>La tabla permite pasar de un entorno a otro.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th><code>mongosh</code></th>
+<th>Java</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colección</td>
+<td><code>db.libros</code></td>
+<td><code>db.getCollection("libros")</code></td>
+<td><code>db["libros"]</code></td>
+</tr>
+<tr>
+<td>Insertar uno</td>
+<td><code>insertOne</code></td>
+<td><code>insertOne</code></td>
+<td><code>insert_one</code></td>
+</tr>
+<tr>
+<td>Insertar varios</td>
+<td><code>insertMany</code></td>
+<td><code>insertMany</code></td>
+<td><code>insert_many</code></td>
+</tr>
+<tr>
+<td>Buscar uno</td>
+<td><code>findOne(f)</code></td>
+<td><code>find(f).first()</code></td>
+<td><code>find_one(f)</code></td>
+</tr>
+<tr>
+<td>Buscar varios</td>
+<td><code>find(f)</code></td>
+<td><code>find(f)</code></td>
+<td><code>find(f)</code></td>
+</tr>
+<tr>
+<td>Filtro «mayor que»</td>
+<td><code>{anio: {$gt: 1900}}</code></td>
+<td><code>Filters.gt("anio", 1900)</code></td>
+<td><code>{"anio": {"$gt": 1900}}</code></td>
+</tr>
+<tr>
+<td>Ordenar</td>
+<td><code>sort({anio: -1})</code></td>
+<td><code>sort(Sorts.descending("anio"))</code></td>
+<td><code>sort("anio", DESCENDING)</code></td>
+</tr>
+<tr>
+<td>Contar</td>
+<td><code>countDocuments(f)</code></td>
+<td><code>countDocuments(f)</code></td>
+<td><code>count_documents(f)</code></td>
+</tr>
+<tr>
+<td>Modificar</td>
+<td><code>updateOne</code></td>
+<td><code>updateOne</code></td>
+<td><code>update_one</code></td>
+</tr>
+<tr>
+<td>Sustituir</td>
+<td><code>replaceOne</code></td>
+<td><code>replaceOne</code></td>
+<td><code>replace_one</code></td>
+</tr>
+<tr>
+<td>Borrar</td>
+<td><code>deleteOne</code></td>
+<td><code>deleteOne</code></td>
+<td><code>delete_one</code></td>
+</tr>
+<tr>
+<td>Agregar</td>
+<td><code>aggregate([...])</code></td>
+<td><code>aggregate(List.of(...))</code></td>
+<td><code>aggregate([...])</code></td>
+</tr>
+<tr>
+<td>Crear índice</td>
+<td><code>createIndex</code></td>
+<td><code>createIndex</code></td>
+<td><code>create_index</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-errores-habituales-al-empezar">13. Errores habituales al empezar<a class="headerlink" href="#13-errores-habituales-al-empezar" title="Permanent link">&para;</a></h2>
+<p>Antes de dar por mala la conexión o el código, revisa esta lista.</p>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'pymongo'</code></td>
+<td>Ejecutas con un intérprete distinto del de <code>.venv</code></td>
+</tr>
+<tr>
+<td><code>externally-managed-environment</code> al usar <code>pip</code></td>
+<td>Intentas instalar en el Python del sistema; usa el entorno virtual</td>
+</tr>
+<tr>
+<td><code>ServerSelectionTimeoutError</code></td>
+<td>El servidor no está arrancado o la URI no es correcta</td>
+</tr>
+<tr>
+<td><code>NameError: name 'true' is not defined</code></td>
+<td>En Python es <code>True</code>; igual con <code>False</code> y <code>None</code></td>
+</tr>
+<tr>
+<td><code>KeyError</code> al leer un campo</td>
+<td>El documento no tiene ese campo; usa <code>get</code></td>
+</tr>
+<tr>
+<td><code>TypeError: 'NoneType' object is not subscriptable</code></td>
+<td><code>find_one</code> no ha encontrado nada</td>
+</tr>
+<tr>
+<td><code>update only works with $ operators</code></td>
+<td>Falta <code>$set</code> en una actualización</td>
+</tr>
+<tr>
+<td>La segunda vez que recorres un cursor no sale nada</td>
+<td>El cursor ya está agotado</td>
+</tr>
+<tr>
+<td>Un filtro por <code>_id</code> no encuentra nada</td>
+<td>Comparas un texto con un <code>ObjectId</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-el-proyecto-descargable">14. El proyecto descargable<a class="headerlink" href="#14-el-proyecto-descargable" title="Permanent link">&para;</a></h2>
+<p>El ZIP <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code></a> reúne el código del anexo. Conviene seguir los ejemplos en orden.</p>
+<table>
+<thead>
+<tr>
+<th>Fichero</th>
+<th>Qué muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conexion.py</code></td>
+<td>URI y creación del cliente</td>
+</tr>
+<tr>
+<td><code>datos.py</code></td>
+<td>Los 8 libros y su carga</td>
+</tr>
+<tr>
+<td><code>01_conexion.py</code></td>
+<td>Comprobar la conexión</td>
+</tr>
+<tr>
+<td><code>02_documentos.py</code></td>
+<td>Tipos de datos y <code>ObjectId</code></td>
+</tr>
+<tr>
+<td><code>03_crud.py</code></td>
+<td>Insertar, modificar y borrar</td>
+</tr>
+<tr>
+<td><code>04_consultas.py</code></td>
+<td>Filtros, proyección, orden y recuentos</td>
+</tr>
+<tr>
+<td><code>05_agregacion.py</code></td>
+<td>Agrupaciones, <code>$lookup</code> e índices</td>
+</tr>
+<tr>
+<td><code>componente/</code></td>
+<td>Componente de acceso a datos con pruebas</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Se pueden repetir</p>
+<p>Cada programa vacía las colecciones que utiliza antes de empezar, así que obtendrás el mismo resultado las veces que lo ejecutes.</p>
+</div>
+<h2 id="15-propuestas-de-trabajo">15. Propuestas de trabajo<a class="headerlink" href="#15-propuestas-de-trabajo" title="Permanent link">&para;</a></h2>
+<p>Estas actividades sirven para comprobar que puedes escribir código propio a partir de los ejemplos de <a href="../../descargas/ut5/anexo/mongo-python.zip"><code>mongo-python</code> (ZIP)</a>.</p>
+<ol>
+<li>Muestra título y año de los libros con menos de 300 páginas, del más antiguo al más reciente.</li>
+<li>Escribe una función que reciba un género y devuelva cuántos ejemplares disponibles suman sus libros.</li>
+<li>Registra la devolución de un libro y muestra los ejemplares que quedan.</li>
+<li>Obtén, mediante agregación, el libro más largo de cada autor.</li>
+<li>Añade al componente un método <code>buscar_por_autor</code> en las dos implementaciones y una prueba para él.</li>
+</ol>
+<h2 id="16-comprueba-lo-aprendido">16. Comprueba lo aprendido<a class="headerlink" href="#16-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
+<ol>
+<li>¿Qué es un entorno virtual y qué problema evita?</li>
+<li>¿Por qué el programa envía un <code>ping</code> después de crear el cliente?</li>
+<li>¿Qué devuelven <code>find_one</code> y <code>find</code> cuando no hay coincidencias?</li>
+<li>¿En qué se diferencian <code>matched_count</code> y <code>modified_count</code>?</li>
+<li>¿Qué cambiarías en la aplicación para pasar de la implementación en memoria a la de MongoDB?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
