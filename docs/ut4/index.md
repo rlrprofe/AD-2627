@@ -13,7 +13,7 @@ Antes de empezar, lee **[el mapa de nombres](00-antes-de-empezar.md)**.
 | Bloque | Qué aprenderemos |
 |---|---|
 | [4.1. Introducción](01-introduccion.md) · [Actividades](01-actividades-introduccion.md) | Persistencia y ORM frente a JDBC |
-| 4.2. Mapeo: [nativo](02-mapeo.md) · [Práctica](02-practica-nativo.md) · [Jakarta](02-jakarta.md) | Configuración, XML y anotaciones |
+| 4.2. Mapeo: [nativo](02-mapeo.md) · [Jakarta](02-jakarta.md) | Configuración, XML y anotaciones |
 | [4.3. Estados](03-estados.md) | Estados de las entidades |
 | 4.4. [Relaciones](04-relaciones.md) · [Herencia](04-herencia.md) · [Ejercicios](04-ejercicios.md) | Asociaciones, herencia y carga diferida |
 | [4.5. CRUD](05-crud.md) | Operaciones y transacciones |

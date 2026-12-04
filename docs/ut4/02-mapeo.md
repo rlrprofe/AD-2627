@@ -7,7 +7,7 @@
 
     Criterios de evaluación: **RA3 a), b), c)**.
 
-**Descargas:** [proyecto `demo-hibernate-nativo`](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) · **Practica en el aula:** [práctica guiada paso a paso](02-practica-nativo.md)
+**Descargas:** [proyecto `demo-hibernate-nativo`](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip)
 
 !!! info "¿Dónde estamos?"
     En esta página se usa la **API propia de Hibernate** (`Session`) y el mapeo en **XML**. En la [página siguiente](02-jakarta.md) harás lo mismo con **Jakarta Persistence** (`EntityManager`) y **anotaciones**.
@@ -461,4 +461,4 @@ Intenta responder antes de desplegar. Si dudas, vuelve al apartado correspondien
 
 ## Práctica guiada
 
-Para poner en práctica este apartado, descarga **[Práctica: biblioteca con Hibernate nativo (ZIP)](../descargas/ut4/practicas/practica-02-nativo.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL. También puedes seguirla [en la web](02-practica-nativo.md).
+Para poner en práctica este apartado, descarga **[Práctica: biblioteca con Hibernate nativo (ZIP)](../descargas/ut4/practicas/practica-02-nativo.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

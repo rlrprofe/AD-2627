@@ -146,7 +146,6 @@ nav:
           - Actividades: ut4/01-actividades-introduccion.md
       - "4.2. Configuración y mapeo":
           - Hibernate nativo: ut4/02-mapeo.md
-          - Práctica guiada nativo: ut4/02-practica-nativo.md
           - Jakarta Persistence: ut4/02-jakarta.md
       - "4.3. Clases persistentes y estados": ut4/03-estados.md
       - "4.4. Relaciones entre entidades":
