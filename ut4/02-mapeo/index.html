@@ -5186,7 +5186,7 @@
 <span class="w">  </span><span class="nt">&lt;session-factory&gt;</span>
 <span class="w">    </span><span class="cm">&lt;!-- 1) Conexión --&gt;</span>
 <span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"hibernate.connection.driver_class"</span><span class="nt">&gt;</span>com.mysql.cj.jdbc.Driver<span class="nt">&lt;/property&gt;</span>
-<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"hibernate.connection.url"</span><span class="nt">&gt;</span>jdbc:mysql://localhost:3306/tienda_orm?useSSL=false<span class="ni">&amp;amp;</span>allowPublicKeyRetrieval=true<span class="ni">&amp;amp;</span>serverTimezone=Europe/Madrid<span class="nt">&lt;/property&gt;</span>
+<span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"hibernate.connection.url"</span><span class="nt">&gt;</span>jdbc:mysql://localhost:3306/tienda_orm?serverTimezone=Europe/Madrid<span class="nt">&lt;/property&gt;</span>
 <span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"hibernate.connection.username"</span><span class="nt">&gt;</span>tienda_user<span class="nt">&lt;/property&gt;</span>
 <span class="w">    </span><span class="nt">&lt;property</span><span class="w"> </span><span class="na">name=</span><span class="s">"hibernate.connection.password"</span><span class="nt">&gt;</span>CAMBIAR_PASSWORD<span class="nt">&lt;/property&gt;</span>
 
@@ -5443,6 +5443,24 @@
 </tbody>
 </table>
 <p>En <code>FROM Cliente</code>, <code>Cliente</code> es el nombre de la <strong>clase</strong>, no de la tabla: es una consulta HQL.</p>
+<div class="admonition info">
+<p class="admonition-title"><code>find</code> busca solo por clave primaria</p>
+<ul>
+<li>Devuelve <strong>un objeto</strong>, ya gestionado, o <strong><code>null</code></strong> si no existe.</li>
+<li>El valor que recibe es el del identificador (<code>&lt;id&gt;</code> o <code>@Id</code>) y debe ser de su mismo tipo. Si la clave es compuesta, se le pasa un objeto con todos sus campos.</li>
+<li>Para buscar por otro campo, aunque sea único, o para recuperar varios objetos, se usa una <strong>consulta</strong>.</li>
+<li>Dentro de una misma sesión, pedir dos veces el mismo id devuelve <strong>el mismo objeto</strong>, sin repetir el <code>select</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// Por clave primaria</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+
+<span class="c1">// Por otro campo: consulta HQL</span>
+<span class="n">Cliente</span><span class="w"> </span><span class="n">porEmail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">session</span>
+<span class="w">    </span><span class="p">.</span><span class="na">createQuery</span><span class="p">(</span><span class="s">"from Cliente c where c.email = :email"</span><span class="p">,</span><span class="w"> </span><span class="n">Cliente</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">setParameter</span><span class="p">(</span><span class="s">"email"</span><span class="p">,</span><span class="w"> </span><span class="s">"ana@demo.es"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">uniqueResult</span><span class="p">();</span><span class="w">        </span><span class="c1">// null si no existe</span>
+</code></pre></div>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Tutoriales antiguos</p>
 <p>En <strong>Hibernate 7</strong> ya no existen <code>save()</code>, <code>update()</code>, <code>saveOrUpdate()</code> ni <code>delete()</code>, y <code>get()</code> está obsoleto. Usa <code>persist()</code>, <code>merge()</code>, <code>remove()</code> y <code>find()</code>.</p>
@@ -5484,15 +5502,16 @@
 <li>Pon la misma contraseña en <code>hibernate.cfg.xml</code>.</li>
 <li>Ejecuta la clase <code>com.example.App</code> desde el IDE.</li>
 <li>Da de alta un cliente y observa el SQL de la consola.</li>
+<li>En el menú de clientes, elige <strong>4. Modificar email</strong>. Verás un <code>select</code> y un <code>update</code>, aunque el método <code>cambiarEmail</code> de <code>ClienteDao</code> no llama a ningún método de actualización: el objeto está gestionado. Compáralo con <code>actualizar</code>, que usa <code>merge</code>.</li>
 </ol>
 <div class="admonition warning">
-<p class="admonition-title">MySQL 8.4 o posterior</p>
-<p>El paso 3 del script (<code>ALTER USER ... mysql_native_password</code>) puede fallar porque ese método viene desactivado. <strong>Coméntalo</strong>: no es necesario. Si al conectar aparece <code>Public Key Retrieval is not allowed</code>, añade <code>&amp;amp;allowPublicKeyRetrieval=true</code> a la URL de <code>hibernate.cfg.xml</code> (solo en el entorno local de prácticas).</p>
+<p class="admonition-title">Si la conexión falla</p>
+<p>Si aparece <code>Public Key Retrieval is not allowed</code>, añade <code>&amp;amp;allowPublicKeyRetrieval=true</code> al final de la URL de <code>hibernate.cfg.xml</code> (solo en el entorno local de prácticas).</p>
 </div>
 <p>Recorre el código en este orden: <code>pom.xml</code> → <code>hibernate.cfg.xml</code> → <code>Cliente.java</code> junto a <code>Cliente.hbm.xml</code> → <code>HibernateUtil</code> → sigue un alta desde <code>MenuView</code> hasta <code>ClienteDao</code>.</p>
 <details class="tip">
 <summary>Mejora propuesta sobre el código</summary>
-<p>En los DAO del proyecto, el <code>catch</code> está fuera del <code>try (Session ...)</code>, así que <code>rollback()</code> se llama cuando la sesión ya se ha cerrado. Compáralo con el patrón del apartado 7 y corrígelo.</p>
+<p>En los DAO del proyecto, el <code>catch</code> está fuera del <code>try (Session ...)</code>, así que <code>rollback()</code> se llama cuando la sesión ya se ha cerrado. Compáralo con el patrón del apartado 7 (o con <code>cambiarEmail</code>, en <code>ClienteDao</code>) y corrígelo.</p>
 </details>
 <h2 id="10-comprueba-lo-aprendido">10. Comprueba lo aprendido<a class="headerlink" href="#10-comprueba-lo-aprendido" title="Permanent link">&para;</a></h2>
 <p>Intenta responder antes de desplegar. Si dudas, vuelve al apartado correspondiente.</p>
