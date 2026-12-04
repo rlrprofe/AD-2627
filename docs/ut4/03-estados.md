@@ -1,92 +1,206 @@
-# 4.3. Clases persistentes, sesiones y estados
+# 4.3. Clases persistentes y estados
 
-## 1. ¿Qué es una entidad persistente?
+!!! abstract "Al terminar este apartado sabrás"
+    - Qué es una clase persistente y qué es el contexto de persistencia.
+    - Reconocer los estados de una entidad y predecir qué SQL se ejecutará.
+    - Evitar los dos errores clásicos: cambios que no se guardan y `LazyInitializationException`.
 
-Es un objeto Java cuyo estado puede gestionarse mediante ORM. No todos los objetos de una aplicación son entidades: las clases de vista, controlador y configuración no tienen por qué almacenarse.
+**Descargas:** [proyecto `jpa-hibernate-estados-demo`](../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip)
 
-## 2. Contexto de persistencia
+En este apartado usamos **Jakarta Persistence** (`EntityManager`). Con `Session` los estados significan lo mismo.
 
-El `EntityManager` administra un **contexto de persistencia**: mantiene entidades gestionadas, detecta cambios y coordina su sincronización con la base de datos.
+## La pregunta de este apartado
 
-| Estado | Significado | Ejemplo |
-|---|---|---|
-| Nuevo o transitorio | Objeto Java aún no gestionado | `new Producto(...)` |
-| Gestionado (*managed*) | Asociado al contexto de persistencia | Después de `persist()` o `find()` |
-| Separado (*detached*) | Existió en un contexto, pero ya no está gestionado | Tras cerrar el `EntityManager` |
-| Eliminado (*removed*) | Marcado para eliminar | Después de `remove()` |
+En los ejemplos anteriores a veces bastaba cambiar un atributo para que la base de datos se actualizara, y otras veces no. La explicación está en la **relación entre cada objeto y Hibernate**, que cambia con el tiempo. Vamos a seguir esa vida del objeto: primero quién lo vigila, después sus estados y, por último, los problemas que aparecen cuando deja de estar vigilado.
 
-## 3. Ejemplo comentado
+## 1. Clase normal y clase persistente
+
+Para hablar de estados, antes hay que saber qué objetos pueden tenerlos.
+
+Una **clase persistente** es una clase Java que el ORM sabe guardar y recuperar, porque tiene un **mapeo** (anotaciones o `hbm.xml`).
 
 ```java
-Producto p = new Producto("Ratón", 12.50); // Nuevo
+Cliente c = new Cliente("Ana", "ana@demo.es");  // solo en memoria
+em.persist(c);                                  // ahora el ORM la gestiona
+```
+
+!!! warning "Error conceptual típico"
+    "He creado el objeto, ¿por qué no está en la base de datos?" Porque **crear un objeto no es persistirlo**.
+
+## 2. El contexto de persistencia
+
+Que una clase sea persistente no significa que todos sus objetos estén controlados. Solo lo están los que se encuentran en un lugar concreto.
+
+Es el espacio de memoria en el que el `EntityManager` guarda las entidades que está **vigilando**. De ellas recuerda cómo estaban y detecta qué cambia.
+
+!!! tip "Analogía"
+    Es como un documento compartido abierto: lo que cambias mientras está abierto y se confirma, queda. Una copia descargada ya no se sincroniza.
+
+## 3. Los estados
+
+Según esté o no en ese contexto, y tenga o no fila en la base de datos, un objeto se encuentra en una de cuatro situaciones. El diagrama muestra qué operación provoca cada paso; después los recorremos uno a uno con el mismo `Cliente`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Transient : new
+    Transient --> Managed : persist()
+    [*] --> Managed : find() o consulta
+    Managed --> Detached : close(), detach(), clear()
+    Detached --> Managed : merge()
+    Managed --> Removed : remove()
+    Removed --> [*] : commit
+```
+
+| Estado | ¿Lo vigila el ORM? | ¿Tiene fila en la BD? | ¿Se guardan los cambios? |
+|---|---|---|---|
+| **Transient** (nuevo) | No | No | No |
+| **Managed** (gestionado) | Sí | Sí, o la tendrá al confirmar | Sí, al confirmar |
+| **Detached** (separado) | No | Sí | No |
+| **Removed** (eliminado) | Sí | Hasta que se confirma | Se borra |
+
+!!! note
+    `merge` no es un estado: es la **operación** que lleva los datos de un objeto separado a uno gestionado.
+
+### 3.1. Transient
+
+```java
+Cliente c = new Cliente("Ana", "ana@demo.es");
+c.setNombre("Ana García");   // no hay SQL
+```
+
+### 3.2. De transient a managed
+
+```java
+tx.begin();
+em.persist(c);
+System.out.println(c.getId());  // con IDENTITY ya tiene valor
+tx.commit();
+```
+
+!!! info "¿Cuándo se ejecuta el INSERT?"
+    Depende de cómo se genere el id. Con `IDENTITY` (MySQL) se ejecuta **al hacer `persist`**, porque la base de datos debe dar el id. Con otras estrategias puede retrasarse hasta el `commit`. En ambos casos, solo queda confirmado con el `commit`.
+
+### 3.3. Managed y *dirty checking*
+
+```java
+tx.begin();
+Cliente c = em.find(Cliente.class, 1L);   // SELECT: queda gestionado
+c.setEmail("nuevo@demo.es");              // no llamamos a ningún update
+tx.commit();                              // Hibernate genera el UPDATE
+```
+
+El ORM compara el objeto con la copia que guardó al cargarlo. Si ha cambiado, genera el `UPDATE`. Es una de las grandes diferencias con JDBC.
+
+**Sin transacción confirmada no hay cambio:**
+
+```java
+Cliente c = em.find(Cliente.class, 1L);
+c.setNombre("Nombre nuevo");
+em.close();                // no hay UPDATE
+```
+
+### 3.4. Detached
+
+```java
+Cliente c = em.find(Cliente.class, 1L);
+em.close();                               // c pasa a detached
+c.setNombre("Cambio fuera de contexto");  // el ORM no se entera
+```
+
+### 3.5. Volver a gestionar: `merge`
+
+```java
+EntityManager em = JPAUtil.getEmf().createEntityManager();
 em.getTransaction().begin();
-em.persist(p);                              // Gestionado
-em.getTransaction().commit();               // Se sincroniza
-em.close();                                 // Separado
+Cliente gestionado = em.merge(c);   // c SIGUE detached
+em.getTransaction().commit();
+em.close();
 ```
 
-El momento exacto en que se envía SQL puede depender de la estrategia de generación de identificadores, del `flush` y de la transacción.
+!!! danger "Regla de oro"
+    Después de `merge`, usa **el objeto que devuelve**, no el original.
 
-## 4. Actualización de objetos
-
-Una entidad gestionada puede cambiarse con sus setters. Hibernate detecta el cambio (*dirty checking*) y lo sincroniza cuando corresponde.
+### 3.6. Removed
 
 ```java
-Producto p = em.find(Producto.class, 1L);
-if (p != null) {
-    p.setPrecio(15.0);
-}
+tx.begin();
+Cliente c = em.find(Cliente.class, id);  // remove exige una entidad gestionada
+em.remove(c);
+tx.commit();                             // DELETE confirmado
 ```
 
-Este código debe ejecutarse en el contexto y transacción adecuados cuando queremos confirmar modificaciones.
+## 4. El problema clásico: carga diferida
 
-## 5. Carga diferida (*lazy loading*)
+Ya sabes que un objeto separado no guarda cambios. Tiene además otra limitación, que es probablemente el error que más verás: tampoco puede ir a buscar datos que le faltan.
 
-Una relación configurada como `LAZY` puede no cargarse hasta que se accede a ella. Si cerramos el contexto antes de acceder, podemos encontrarnos con un error. Conviene recuperar los datos necesarios **dentro de la operación de servicio o DAO**, sin dejar que la vista navegue por entidades separadas.
+Una relación **LAZY** no se carga hasta que se usa, y para cargarla hace falta el contexto abierto.
 
-## 6. Actividad
+```java
+Cliente c = em.find(Cliente.class, id);
+em.close();
+c.getPedidos().size();   // LazyInitializationException
+```
 
-¿Por qué no es recomendable mantener un `EntityManager` abierto durante toda la vida de una aplicación de consola?
+Soluciones, de más a menos recomendable:
 
-??? success "Solución"
-    Porque el contexto puede acumular entidades, mantener recursos ocupados y mezclar operaciones independientes. Es preferible delimitarlo por unidad de trabajo y cerrarlo al terminar.
+1. Pedir los datos en la consulta con `JOIN FETCH`:
 
-**Referencia:** `3.1_Estados_Clases_persistentes.pdf`.
+    ```java
+    em.createQuery("SELECT c FROM Cliente c LEFT JOIN FETCH c.pedidos WHERE c.id = :id", Cliente.class)
+      .setParameter("id", id)
+      .getSingleResult();
+    ```
 
-## Laboratorio guiado: observar los estados en ejecución
+2. Acceder a la colección **antes** de cerrar el `EntityManager`.
+3. Cambiar a `EAGER`: funciona, pero carga datos aunque no se necesiten. No es la solución por defecto.
 
-El PDF distingue **Transient**, **Persistent/Managed** y **Detached**, y analiza el problema de las relaciones `LAZY` cuando se accede a ellas fuera del contexto de persistencia. Es un contenido que se entiende mejor ejecutando el programa y siguiendo los objetos con el depurador.
+## 5. ¿Qué pasa si...? (haz tu apuesta antes de abrir)
 
+Comprueba que puedes predecir el comportamiento sin ejecutar nada. Esa es la habilidad que se busca.
 
-### Proyecto: `jpa-hibernate-estados-demo`
+??? question "A. `new Cliente()`, `setNombre()`, fin del programa"
+    Nada en la base de datos: estaba *transient*.
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip)**
+??? question "B. `find()`, `setNombre()`, `commit()` sin llamar a ningún método de guardado"
+    Se ejecuta un `UPDATE` por *dirty checking*.
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** la clase `EstadosDemo`, los cambios de estado de `Cliente` y la relación con `Pedido`.
+??? question "C. `find()`, `close()`, `setNombre()`"
+    No se guarda: estaba *detached*.
 
-**Clases de referencia:** `EstadosDemo`, `JPAUtil`, `Cliente`, `Pedido`.
+??? question "D. `Cliente x = em.merge(c); c.setNombre(\"Z\"); commit()`"
+    El cambio a "Z" no se guarda: `c` sigue *detached*; el gestionado es `x`.
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+??? question "E. ¿Por qué no dejar un `EntityManager` abierto durante toda la aplicación de consola?"
+    El contexto crece sin parar, se trabaja con datos que pueden estar desactualizados y, tras un error, queda en un estado poco fiable.
 
-### Secuencia de comprobación
+## 6. Laboratorio: `jpa-hibernate-estados-demo`
 
-1. Abre `EstadosDemo.java` y localiza el momento en que se construye un objeto con `new`.
-2. Busca dónde se abre el `EntityManager` y dónde comienza la transacción.
-3. Localiza `persist`, `find`, `detach`, `merge` o `close` **si aparecen en el ejemplo**.
-4. Añade puntos de ruptura antes y después de las operaciones de persistencia.
-5. Comprueba qué ocurre si accedes a una relación de carga diferida después de cerrar el contexto.
+Ahora verifica tus predicciones con la consola delante.
 
-### Preguntas de comprensión
+!!! example "Descarga para este apartado"
+    - [`jpa-hibernate-estados-demo` (ZIP)](../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip) — proyecto completo, con su script SQL
 
-**¿Un objeto `Detached` deja de existir?** No. Sigue siendo un objeto Java, pero ya no está gestionado por ese contexto.
+1. Crea la base de datos con `src/main/resources/demo_jpa_estados.sql`.
+2. Pon tu contraseña de MySQL en `persistence.xml` (usuario `root`).
+3. Ejecuta: `mvn clean compile exec:java`
 
-**¿Cerrar el `EntityManager` borra las filas?** No. Cierra el contexto; los cambios confirmados en la base de datos permanecen.
+!!! warning
+    El proyecto usa **MySQL**, aunque su `README` hable de H2. Con `create-drop`, las tablas se borran al terminar: no lo apuntes a una base con datos.
 
-??? success "Actividad: clasificar estados"
-    `new Cliente(...)` → nuevo; `persist(cliente)` en un contexto activo → gestionado; `close()` → separado. `remove(cliente)` marca para eliminación una entidad gestionada.
+El programa recorre seis escenarios. Antes de ejecutar cada uno, **anota qué SQL esperas** y compáralo con la consola.
 
+| Escenario | Qué demuestra |
+|---|---|
+| 1 | `persist`: de transient a managed, y cuándo aparece el id |
+| 2 | *Dirty checking* |
+| 3 | Cambios en detached que se pierden |
+| 4 | `merge` |
+| 5 | `LazyInitializationException` provocada |
+| 6 | `remove` y borrado en cascada de los pedidos |
 
-## Documentación teórica original de referencia
+??? example "Ampliación"
+    Cambia el escenario 5 para que funcione usando `JOIN FETCH`.
 
-- [Consultar PDF: 3.1_Estados_Clases_persistentes](../descargas/ut4/teoria/3.1_Estados_Clases_persistentes.pdf)
+## Práctica guiada
+
+Para poner en práctica este apartado, descarga **[Práctica: estados de una entidad (ZIP)](../descargas/ut4/practicas/practica-03-estados.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

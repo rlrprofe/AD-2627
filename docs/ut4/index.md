@@ -1,7 +1,5 @@
 # UT4. Persistencia con ORM (Hibernate)
 
-**Módulo:** Acceso a Datos · 2.º DAM · **2.ª evaluación** · 
-
 En las unidades anteriores hemos trabajado con ficheros, JDBC y componentes de acceso a datos. Ahora aprenderemos a **guardar y recuperar objetos Java en una base de datos relacional** mediante Hibernate. En vez de escribir manualmente cada `INSERT`, `UPDATE` o `DELETE`, describiremos cómo se corresponde una clase Java con una tabla y dejaremos que el ORM gestione muchas operaciones.
 
 !!! info "Resultados de aprendizaje"
@@ -10,22 +8,24 @@ En las unidades anteriores hemos trabajado con ficheros, JDBC y componentes de a
 
 ## Contenidos de la programación
 
-Antes de comenzar los contenidos de ORM, consulta **[Antes de empezar: Hibernate nativo y Jakarta Persistence](00-antes-de-empezar.md)**. Este apartado explica las dos API que encontrarás en los ejemplos y cómo distinguirlas.
+Antes de empezar, lee **[el mapa de nombres](00-antes-de-empezar.md)**.
 
 | Bloque | Qué aprenderemos |
 |---|---|
-| [4.1. Concepto de ORM](01-introduccion.md) | Persistencia, ventajas y limitaciones frente a JDBC |
-| [4.2. Mapeo](02-mapeo.md) | Configuración de Hibernate, XML y anotaciones |
-| [4.3. Clases y estados](03-estados.md) | Entidades, sesiones y estados de persistencia |
-| [4.4. Relaciones](04-relaciones.md) | Asociaciones entre entidades y carga diferida |
-| [4.5. CRUD](05-crud.md) | Crear, recuperar, modificar, eliminar y transacciones |
-| [4.6. Consultas HQL](06-consultas.md) | HQL/JPQL, parámetros y consultas SQL nativas |
-| [4.7. Desarrollo con ORM](07-desarrollo.md) | Integración con DAO y pruebas |
-| [4.8. Actividades y descargas](08-actividades.md) | Prácticas guiadas y proyecto integrador |
+| [4.1. Introducción](01-introduccion.md) · [Actividades](01-actividades-introduccion.md) | Persistencia y ORM frente a JDBC |
+| 4.2. Mapeo: [nativo](02-mapeo.md) · [Práctica](02-practica-nativo.md) · [Jakarta](02-jakarta.md) | Configuración, XML y anotaciones |
+| [4.3. Estados](03-estados.md) | Estados de las entidades |
+| 4.4. [Relaciones](04-relaciones.md) · [Herencia](04-herencia.md) · [Ejercicios](04-ejercicios.md) | Asociaciones, herencia y carga diferida |
+| [4.5. CRUD](05-crud.md) | Operaciones y transacciones |
+| [4.6. Consultas](06-consultas.md) | JPQL, HQL y SQL nativo |
+| [4.7. Desarrollo](07-desarrollo.md) | Aplicación por capas con DAO |
+| [4.8. Actividades y descargas](08-actividades.md) | Prácticas y proyectos |
+
+Cada apartado con código termina con una **práctica guiada** descargable: enunciado en PDF, proyecto de partida y scripts SQL. Tienes todas reunidas en [Actividades y descargas](08-actividades.md).
 
 ## Evaluación
 
-La UT4 se evalúa con **prueba objetiva (40 %)** y **práctica o prácticas (60 %)**, según la programación. El RA3 representa el **20 % de la calificación del módulo**. Los siete CE del RA3 tienen el mismo peso dentro de ese RA (aproximadamente 14,28 % cada uno).
+La UT4 se evalúa con **prueba objetiva (40 %)** y **práctica o prácticas (60 %)**, según la programación. El RA3 representa el **20 % de la calificación del módulo**. Los siete CE del RA3 tienen el mismo peso dentro de ese RA (aproximadamente 14,29 % cada uno).
 
 La práctica requerirá de un examen oral sobre la entrega realizada. 
 

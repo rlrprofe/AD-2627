@@ -1,115 +1,180 @@
-# Antes de empezar la unidad
+# Antes de empezar: el mapa de nombres
 
-Antes de comenzar a trabajar con persistencia en Java, es importante aclarar algo que genera mucha confusión en vídeos, tutoriales y ejemplos de Internet.
+Al buscar sobre persistencia en Java aparecen muchos nombres: JDBC, ORM, JPA, Jakarta, Hibernate, HQL, Spring Data... No son competidores entre sí: **cada uno es una cosa de un tipo distinto**. Este apartado sirve para colocarlos. No hace falta memorizarlo: vuelve aquí cuando un nombre te despiste.
 
-Hibernate se ha usado de muchas formas diferentes a lo largo de más de 20 años, y por eso hoy existen varias API, varios tipos de configuración y muchos tutoriales mezclados.
+## 1. La pregunta clave: ¿qué tipo de cosa es?
 
-## 1. Hibernate nació primero (años 2001–2006)
+| Tipo | Qué significa | Ejemplos |
+|---|---|---|
+| **Concepto** | Una idea o técnica. No se instala | Persistencia, ORM, DAO |
+| **Especificación** | Un contrato: dice qué debe existir, no lo hace | JDBC, Jakarta Persistence |
+| **Implementación** | Librería que cumple el contrato | Hibernate, MySQL Connector/J |
+| **Framework por encima** | Usa lo anterior para que escribas menos | Spring Data JPA |
 
-En sus inicios, Hibernate funcionaba solo con su propia API, usando:
+!!! tip "Analogía"
+    El carné de conducir fija qué debe saber hacer cualquier coche con sus mandos (**especificación**). Cada fabricante construye su coche (**implementación**). El piloto automático va montado encima de un coche concreto (**framework**).
 
-- `SessionFactory`
-- `Session`
-- `Transaction`
-- `hibernate.cfg.xml`
+## 2. El mapa completo
 
-Esto se llama **Hibernate nativo**. Muchos tutoriales antiguos están escritos así.
+```mermaid
+flowchart TB
+    APP["Tu aplicación Java"]
+    SD["Spring Data JPA<br/>repositorios"]
+    JPA["Jakarta Persistence<br/>especificación: EntityManager"]
+    HIB["Hibernate ORM<br/>implementación y API propia: Session"]
+    JDBC["JDBC<br/>API estándar de Java"]
+    DRV["Driver<br/>MySQL Connector/J"]
+    BD[("MySQL")]
 
-## 2. Más tarde apareció JPA (Java Persistence API)
+    APP -->|"opción A"| SD --> JPA
+    APP -->|"opción B"| JPA
+    JPA -->|"la implementa"| HIB
+    APP -->|"opción C: nativo"| HIB
+    HIB --> JDBC
+    APP -->|"opción D: SQL a mano"| JDBC
+    JDBC --> DRV --> BD
+```
 
-!!! info "Nota de terminología: JPA vs Jakarta Persistence"
-    En muchos materiales antiguos verás «JPA (Java Persistence API)» y paquetes `javax.persistence.*`. Actualmente, el estándar se llama **Jakarta Persistence** y los paquetes han pasado a `jakarta.persistence.*`. En esta unidad, cuando digamos «JPA» nos referiremos a Jakarta Persistence, y por eso en el código usaremos `jakarta.persistence`.
+Todos los caminos acaban en **JDBC**. Un ORM no lo sustituye: lo usa por ti.
 
-JPA es una especificación estándar de persistencia en Java que define cómo deben trabajar las implementaciones ORM que se ajustan a ella. Pero:
+??? question "Si uso Hibernate, ¿sigo necesitando el driver de MySQL?"
+    Sí. Hibernate genera el SQL, pero quien habla con MySQL es el driver, a través de JDBC.
 
-- JPA no es un framework.
-- JPA no funciona sola.
-- JPA necesita una implementación.
+## 3. El estándar y sus tres nombres
 
-Una de las implementaciones más utilizadas es precisamente **Hibernate**.
+En el mapa, la pieza central es la especificación. Es también la que más nombres ha tenido, así que empezamos por ella.
 
-A partir de ese momento:
+| Nombre que verás | Paquete en el código | Época |
+|---|---|---|
+| **JPA** (*Java Persistence API*) | `javax.persistence` | Desde 2006, hasta la versión 2.2 |
+| **Jakarta Persistence** | `javax.persistence` | La 2.2, ya con el nuevo nombre |
+| **Jakarta Persistence 3.x** | `jakarta.persistence` | La actual en Hibernate 6 y 7 |
 
-- Se introduce `EntityManager`.
-- Se usa `persistence.xml`.
-- Aparecen las anotaciones estándar (`@Entity`, `@Id`, `@Column`, etc.).
+Es **el mismo estándar**. Java EE pasó a la Fundación Eclipse, se rebautizó como Jakarta EE y en la versión 3.0 cambiaron los paquetes. En el habla diaria se sigue diciendo "JPA".
 
-Y Hibernate decide soportar esta nueva API también.
+Otras implementaciones del estándar: **EclipseLink** y **OpenJPA**.
 
-## 3. Entonces… ¿qué pasó? Se mezclaron las API
+!!! warning "`javax` y `jakarta` no se mezclan"
+    Con Hibernate 6 o 7, un `import javax.persistence.Entity` de un tutorial antiguo no sirve. (`javax.sql`, de JDBC, no ha cambiado de nombre.)
 
-Durante años se podían usar:
+## 4. Hibernate: una herramienta, dos formas de usarla
 
-- La API original de Hibernate (`Session`).
-- La API estándar JPA (`EntityManager`).
-- Y las dos juntas, según el proyecto.
+Debajo de la especificación está quien hace el trabajo. Aquí nace buena parte de la confusión.
 
-Con el tiempo, los tutoriales mezclaron:
+**Hibernate ORM** es a la vez:
 
-- `Session` + anotaciones JPA.
-- `EntityManager` + `hibernate.cfg.xml`.
-- `.get()`, método marcado como obsoleto en Hibernate 7.
-- Configuraciones antiguas y modernas.
-- Versiones de Hibernate 3, 4, 5, 6 y 7.
-- XML antiguo con DTD ya obsoletas.
+- una **implementación** de Jakarta Persistence, y
+- una librería con **API propia**, anterior al estándar. Es lo que llamamos **Hibernate nativo**.
 
-Resultado: mucha confusión si no conoces la historia. Por eso en Internet ves código muy distinto según el año del tutorial.
+| Para... | Hibernate nativo | Jakarta Persistence |
+|---|---|---|
+| Configurar | `hibernate.cfg.xml` | `persistence.xml` |
+| Fabricar | `SessionFactory` | `EntityManagerFactory` |
+| Trabajar | `Session` | `EntityManager` |
+| Confirmar | `Transaction` | `EntityTransaction` |
+| Importar | `org.hibernate...` | `jakarta.persistence...` |
 
-!!! note "Importante al consultar ejemplos"
-    Utilizar `Session` con anotaciones JPA no es necesariamente incorrecto. Hibernate admite estas anotaciones también con su API nativa. La compatibilidad de cada configuración y método depende de la versión utilizada.
+!!! info "Por qué se confunden"
+    En el Hibernate actual, `Session` **es también** un `EntityManager` (lo extiende). Por eso una `Session` admite `persist`, `find` o `merge`.
 
-## 4. ¿Qué se usa profesionalmente hoy?
+### El mapeo es otra decisión
 
-Un enfoque muy habitual en el desarrollo profesional es:
+Decir cómo una clase se corresponde con una tabla se puede hacer de dos maneras:
 
-**JPA estándar (`EntityManager`) + Hibernate como implementación.**
+| Forma | Dónde se escribe |
+|---|---|
+| **Anotaciones** (`@Entity`, `@Id`, `@Column`) | En la propia clase Java |
+| **XML** (`*.hbm.xml` de Hibernate, `orm.xml` del estándar) | En ficheros aparte |
 
-Es decir, Hibernate se usa «debajo», pero el programador trabaja con la API estándar JPA.
+"Nativo" **no significa** "con XML": una `Session` puede trabajar con clases anotadas. Las anotaciones de `jakarta.persistence` son del estándar; las de `org.hibernate.annotations`, solo de Hibernate.
 
-Este enfoque se utiliza, entre otros, en proyectos de:
+??? question "Veo `@Entity` de `jakarta.persistence` y `session.persist(c)`. ¿Qué es?"
+    Hibernate nativo (se usa `Session`) con mapeo mediante anotaciones estándar.
 
-- Spring Boot.
-- Microservicios Java.
-- API REST.
-- Sistemas empresariales.
+## 5. Los lenguajes de consulta
 
-Es una forma moderna de trabajar que favorece la portabilidad y la mantenibilidad del código de persistencia.
+Con cualquiera de los dos caminos, tarde o temprano querrás preguntar por datos. También aquí hay varios nombres.
 
-## 5. ¿Cómo enfocaremos este tema en el módulo?
+| Nombre | Se escribe sobre... | De quién es |
+|---|---|---|
+| **SQL** | Tablas y columnas | Base de datos |
+| **JPQL** | Entidades y atributos | Jakarta Persistence |
+| **HQL** | Entidades y atributos | Hibernate. Incluye JPQL y añade más |
+| **Criteria API** | Objetos Java, sin cadenas de texto | Jakarta Persistence (Hibernate la amplía) |
 
-Para no liarte y para que entiendas todo bien, veremos los dos modos por separado, sin mezclarlos:
+## 6. Lo que se construye encima
 
-### Parte 1: Hibernate nativo (Session API)
+Hasta ahora hemos hablado de lo imprescindible. En proyectos reales suele aparecer una capa más.
 
-Comenzaremos por esta forma de trabajar para aprender cómo funciona un ORM. Vas a ver:
+| Nombre | Qué es |
+|---|---|
+| **Spring Framework / Spring Boot** | Framework de aplicaciones. No es un ORM |
+| **Spring Data JPA** | Genera repositorios sobre JPA. En Spring Boot usa Hibernate por defecto |
+| **Jakarta Data** | Especificación estándar para repositorios |
+| **Panache** | Capa de Quarkus que simplifica el uso de Hibernate |
 
-- Qué es una `Session`.
-- Cómo se hace un CRUD básico.
-- Cómo se mapea una clase Java a una tabla.
-- Cómo se genera SQL automáticamente.
+??? question "¿Spring Data JPA sustituye a Hibernate?"
+    No. Va encima: tú declaras repositorios y por debajo sigue trabajando una implementación de JPA.
 
-### Parte 2: JPA estándar (EntityManager)
+## 7. Parientes y falsos amigos
 
-Es una forma de trabajo ampliamente utilizada en empresas. Vas a aprender:
+Quedan nombres que suenan relacionados y conviene no confundir con lo anterior.
 
-- Qué es `EntityManager`.
-- Qué es `persistence.xml`.
-- Cómo se hacen consultas JPQL.
-- Cómo se trabajan relaciones 1-N y N-1.
+| Nombre | Qué es en realidad |
+|---|---|
+| **Hibernate Validator** | Valida datos (`@NotNull`, `@Size`). No es el ORM |
+| **Hibernate Search / Envers** | Búsqueda de texto / historial de cambios |
+| **MyBatis** | Tú escribes el SQL y él convierte los resultados en objetos |
+| **jOOQ** | Construye SQL con código Java |
+| **HikariCP** | *Pool* de conexiones: las reutiliza |
+| **H2** | Una base de datos ligera, útil para pruebas |
+| **Entity Framework, SQLAlchemy** | ORM de otros lenguajes (.NET, Python) |
 
-!!! warning "IMPORTANTE: NO mezclaremos Session y EntityManager"
-    Cada parte se explica y se practica separadamente para evitar confusiones.
+## 8. Descifra un proyecto o un tutorial
 
-## Resumen para que no te confundas
+Con todos los nombres colocados, ya puedes diagnosticar cualquier código que encuentres. Mira primero qué objeto usa.
 
-- **Hibernate nativo** → API propia de Hibernate (`Session`).
-- **JPA estándar** → API estándar de persistencia (`EntityManager`).
-- **Hibernate puede trabajar de ambas formas** → por eso hay tantos tutoriales mezclados.
-- **Un enfoque profesional habitual** → JPA + Hibernate (`EntityManager`).
-- Cuando entiendes esta diferencia, **TODO lo demás encaja**.
+```mermaid
+flowchart TB
+    Q{"¿Qué objeto usa<br/>para trabajar?"}
+    Q -->|"JpaRepository"| A["Spring Data JPA"]
+    Q -->|"EntityManager"| B["Jakarta Persistence"]
+    Q -->|"Session"| C["Hibernate nativo"]
+    Q -->|"PreparedStatement"| D["JDBC"]
+```
 
----
+Señales de que es **antiguo**:
 
-## Documentación teórica original de referencia
+| Si ves... | Hoy |
+|---|---|
+| `javax.persistence` | `jakarta.persistence` |
+| `session.save()`, `update()`, `delete()` | `persist()`, `merge()`, `remove()` (en Hibernate 7 ya no existen) |
+| `session.get()` | `find()` |
+| `<artifactId>mysql-connector-java</artifactId>` | `mysql-connector-j` |
+| `groupId` `org.hibernate` para `hibernate-core` | `org.hibernate.orm` |
 
-- [Consultar PDF: 1.0 Antes de empezar](../descargas/ut4/teoria/1.0%20Antes%20de%20empezar.pdf)
+## 9. Qué usamos en esta unidad
+
+| Pieza | Elección |
+|---|---|
+| Especificación | Jakarta Persistence 3.2 |
+| Implementación | Hibernate ORM 7.1 |
+| Base de datos y driver | MySQL con Connector/J |
+| Primer contacto | Hibernate nativo, para ver el mecanismo |
+| Camino principal | `EntityManager`, anotaciones y JPQL |
+
+Los proyectos de herencia usan versiones anteriores (Hibernate 6.4 y Jakarta Persistence 3.1). A fecha de diciembre de 2026 hay versiones de Hibernate más nuevas que la 7.1: no cambies la de un proyecto sin probarlo.
+
+## 10. Comprueba el mapa
+
+??? question "1. Clasifica: Hibernate, Jakarta Persistence, ORM, Spring Data JPA."
+    Implementación, especificación, concepto y framework por encima.
+
+??? question "2. ¿Se puede usar Jakarta Persistence sin ninguna implementación?"
+    No. Define las reglas, pero no ejecuta nada.
+
+??? question "3. Un compañero dice: «No uso Hibernate, uso JPA». ¿Qué le preguntarías?"
+    Qué implementación tiene el proyecto. Puede que sea Hibernate trabajando por debajo.
+
+??? question "4. ¿JPQL consulta tablas?"
+    No: consulta entidades y atributos. Hibernate lo traduce a SQL.

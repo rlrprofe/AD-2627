@@ -1,93 +1,71 @@
 # 4.7. Desarrollo de aplicaciones con ORM
 
-## 1. Del ejemplo aislado a una aplicación mantenible
+!!! abstract "Objetivo"
+    Integrar entidades, transacciones y consultas en una aplicación por capas. Criterios **RA3 a)–g)** y **RA6 e)**.
 
-En la UT3 aprendimos a separar responsabilidades. La UT4 reutiliza esa idea: **el controlador no ejecuta HQL, la vista no abre sesiones y el DAO no lee el teclado**.
+!!! example "Descarga para este apartado"
+    - [`jpa-proyecto` (ZIP)](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) — aplicación completa, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-| Componente | Responsabilidad |
-|---|---|
-| `App` | Configurar y conectar componentes |
-| `ConsolaVista` | Entrada/salida de consola |
-| `ProductoControlador` | Coordinar acciones |
-| `ProductoService` | Validar reglas de negocio |
-| `ProductoDAO` | Definir operaciones de persistencia |
-| `ProductoJpaDAO` | Implementar operaciones mediante Hibernate/JPA |
-| `JpaUtil` | Crear y cerrar la fábrica de entidades |
-| `ConfiguracionBD` | Leer las propiedades locales |
+## De las piezas a la aplicación
 
-## 2. Recorrido de una operación
+Hasta ahora cada ejemplo cabía en un `Main` o en un DAO. Una aplicación completa tiene menús, reglas y datos, y si todo se mezcla se vuelve imposible de mantener. Este apartado muestra cómo repartir lo que ya sabes: primero la organización, después la puesta en marcha y, por último, cómo leer el código.
 
-1. El usuario introduce datos en la vista.
-2. El controlador solicita la operación al servicio.
-3. El servicio comprueba los datos y llama al DAO.
-4. El DAO abre un `EntityManager`, inicia una transacción cuando es necesario y trabaja con entidades.
-5. El DAO cierra el contexto y devuelve el resultado.
-6. El controlador solicita a la vista que muestre el mensaje.
+## 1. Arquitectura
 
-## 3. Configuración externa
+Cada capa solo habla con la siguiente. Así, un cambio en el menú no afecta a las consultas, y un cambio en las consultas no afecta al menú.
 
-El fichero `config/bd.properties` contiene URL, usuario y contraseña. Se lee con `Properties` y `try-with-resources`:
-
-```java
-Properties propiedades = new Properties();
-try (InputStream entrada = Files.newInputStream(ruta)) {
-    propiedades.load(entrada);
-}
+```mermaid
+flowchart LR
+    UI["ui<br/>menús"] --> S["service<br/>reglas"] --> D["dao<br/>EntityManager y JPQL"] --> BD[("MySQL")]
 ```
 
-La aplicación debe ejecutarse desde la raíz del proyecto, donde se encuentra `config/`. La plantilla `.example` permite compartir el código sin credenciales.
+| Paquete | Clases |
+|---|---|
+| `app` | `Main` |
+| `ui` | `Console` |
+| `service` | `ClienteService`, `PedidoService` |
+| `dao` | `DaoSupport`, `ClienteDao`, `PedidoDao` |
+| `model` | `Cliente`, `Pedido` |
+| `util` | `JPAUtil` |
 
-## 4. Gestión de transacciones
+El **componente que encapsula el acceso ORM** es la capa `dao`: las demás no necesitan conocer `EntityManager`.
 
-No basta con llamar a `persist()`: debemos decidir cuándo confirmar. Cada alta, modificación o baja se realiza en una transacción; si falla, se revierte.
+## 2. Puesta en marcha
 
-## 5. Pruebas
+Antes de estudiar el código conviene verlo funcionar.
 
-Comprobaremos: alta válida, búsqueda existente e inexistente, modificación, baja, consulta filtrada, consulta SQL nativa, errores de configuración y rollback. Una prueba con MySQL requiere una base de datos preparada; no debe confundirse con una prueba unitaria sin dependencias externas.
+!!! example "Descarga para este apartado"
+    - [`jpa-proyecto` (ZIP)](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) — aplicación completa, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-## 6. RA6.e: componente reutilizable
+1. Ejecuta `src/main/resources/sql/01_crear_bd.sql` (base `demo_consola_orm`).
+2. Pon tu contraseña en `persistence.xml` (usuario `root`).
+3. `mvn clean compile exec:java`
 
-El componente `ProductoJpaDAO` cumple una interfaz `ProductoDAO`. El servicio depende del contrato, no de la implementación concreta. Esta separación permite sustituir el mecanismo de persistencia sin reescribir la vista.
+El proyecto usa `hbm2ddl.auto=validate`: sin el script, no arranca.
 
-## 7. Actividad de consolidación
+## 3. Cómo estudiarlo
 
-Explica por qué `App` no debería contener sentencias SQL ni métodos para mostrar el menú.
+Con la aplicación en marcha, no leas los ficheros al azar. Sigue el camino que recorre una petición, desde el arranque hasta la base de datos.
 
-??? success "Orientación"
-    Porque son responsabilidades distintas: `App` ensambla; la vista presenta; el controlador coordina; el servicio valida y el DAO accede a datos. Esta organización reduce el acoplamiento y facilita las pruebas.
+1. `Main`: arranque y menús.
+2. `DaoSupport`: `inTransaction` y `withoutTransaction`.
+3. `ClienteDao`: consultas y `JOIN FETCH`.
+4. `ClienteService`: comprobación de correo duplicado.
+5. Sigue un alta desde el menú hasta la base de datos y explícala.
 
-**Referencia:** carpeta `07-desarrollo-sw-orm` del material del curso anterior y criterios RA3/RA6.e de la programación actual.
+## 4. Retos
 
-## Proyecto del curso anterior: aplicación completa con ORM
+Cuando entiendas el recorrido, amplíalo. En cada reto, decide primero **en qué capa** va el cambio.
 
-La carpeta 07 contiene una aplicación de consola que integra el trabajo con entidades, persistencia, consultas y una organización por capas. Este es el proyecto que utilizaremos para **unir lo aprendido**, en lugar de introducir un dominio nuevo que no aparezca en los documentos.
+??? question "1. ¿Qué ventaja tiene `DaoSupport`?"
+    La gestión de transacciones y cierre está en un solo sitio.
 
+??? example "2. Añade la búsqueda de clientes por parte del nombre"
+    En el DAO, con `LIKE :texto` y `setParameter("texto", "%" + t + "%")`; después, el método en el servicio y la opción en el menú.
 
-### Proyecto: `jpa-proyecto`
+??? example "3. Valida que el nombre no esté vacío"
+    La regla va en el servicio, no en la vista ni en el DAO.
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip)**
+## Práctica guiada
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `Main`, `ClienteDao`, `PedidoDao`, `DaoSupport`, `ClienteService`, `PedidoService`, `Console` y `JPAUtil`.
-
-**Clases de referencia:** `Main`, `ClienteDao`, `DaoSupport`, `PedidoDao`, `Cliente`, `Pedido`, `ClienteService`, `PedidoService`.
-
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
-
-### Cómo estudiar la aplicación
-
-**Paso 1. Arranque.** Abre `Main.java` y comprueba cómo se crean o utilizan los servicios y el acceso a datos.
-
-**Paso 2. Vista.** En `Console.java`, identifica dónde se leen las opciones y dónde se muestran los mensajes.
-
-**Paso 3. Servicios.** En `ClienteService` y `PedidoService`, observa las operaciones que se ofrecen al resto de la aplicación.
-
-**Paso 4. DAO.** En `ClienteDao`, `PedidoDao` y `DaoSupport`, localiza el acceso ORM y comprueba cómo se cierran los recursos.
-
-**Paso 5. Configuración.** Revisa `JPAUtil` y `persistence.xml`, así como el esquema SQL que necesita la aplicación.
-
-**Paso 6. Comprobación individual.** Explica el recorrido de una operación desde el menú hasta la base de datos y vuelve a la pantalla. Después modifica una validación o añade una consulta sencilla.
-
-### Relación con el RA6.e
-
-La evidencia no consiste solo en que el programa funcione: debes poder identificar el **componente que encapsula el acceso ORM** y justificar por qué las demás capas no necesitan conocer `EntityManager`.
+Para poner en práctica este apartado, descarga **[Práctica: aplicación de préstamos (ZIP)](../descargas/ut4/practicas/practica-07-desarrollo.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

@@ -1,111 +1,114 @@
-# 4.6. Consultas HQL, JPQL y SQL nativo
+# 4.6. Consultas JPQL, HQL y SQL nativo
 
-## 1. ¿Qué consultamos con HQL?
+!!! abstract "Al terminar este apartado sabrás"
+    Consultar entidades con parámetros, ordenación, paginación y relaciones. Criterios **RA3 e), f)**.
 
-HQL (*Hibernate Query Language*) permite consultar **entidades y sus propiedades**, en vez de escribir únicamente nombres físicos de tablas y columnas. JPQL es el lenguaje de consultas estándar de Jakarta Persistence; HQL es el lenguaje de Hibernate y ofrece capacidades adicionales.
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-jpql-consultas-mysql` (ZIP)](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) — proyecto completo, con su script SQL
 
-SQL:
+## Qué problema queda por resolver
+
+Con `find` recuperas un objeto si conoces su identificador. Pero casi nunca se conoce: se buscan "los clientes que se llaman Ana" o "los pedidos de este mes". Para eso se escriben **consultas**. Veremos en qué lenguaje, cómo se ejecutan, los casos más habituales y cuándo recurrir a SQL.
+
+## 1. Tres lenguajes
+
+La primera decisión es sobre qué se pregunta: sobre tus **clases** o sobre las **tablas**.
+
+| Lenguaje | Consulta sobre | Nota |
+|---|---|---|
+| **JPQL** | Entidades y atributos | Estándar |
+| **HQL** | Entidades y atributos | De Hibernate; amplía JPQL |
+| **SQL nativo** | Tablas y columnas | Específico de la base de datos |
 
 ```sql
-SELECT * FROM productos WHERE precio >= 20;
+-- SQL                              -- JPQL
+SELECT nombre FROM clientes;        SELECT c.nombre FROM Cliente c
 ```
 
-JPQL/HQL:
+!!! warning
+    En JPQL se escribe el nombre de la **clase** y de los **atributos**, y se usa un alias (`c`).
 
-```sql
-SELECT p FROM Producto p WHERE p.precio >= :minimo
-```
+## 2. Crear y ejecutar
 
-Observa que `Producto` es el **nombre de la entidad Java** y `precio` su propiedad.
-
-## 2. Consulta parametrizada
+Elegido el lenguaje, toda consulta sigue tres pasos: **crearla** indicando el tipo de resultado, **dar valor** a sus parámetros y **pedir** los resultados.
 
 ```java
-List<Producto> productos = em.createQuery(
-        "SELECT p FROM Producto p WHERE p.precio >= :minimo ORDER BY p.nombre",
-        Producto.class)
-    .setParameter("minimo", 20.0)
+List<Cliente> clientes = em
+    .createQuery("SELECT c FROM Cliente c WHERE c.nombre = :nombre", Cliente.class)
+    .setParameter("nombre", "Ana")
     .getResultList();
 ```
 
-Los parámetros evitan concatenar valores en el texto de la consulta. También facilitan reutilizarla.
+| Método | Resultado |
+|---|---|
+| `getResultList()` | Lista, vacía si no hay datos |
+| `getSingleResult()` | Uno. Lanza `NoResultException` o `NonUniqueResultException` |
 
-## 3. Consultar un único resultado
+!!! danger "No concatenes valores"
+    Usa siempre parámetros (`:nombre`): evitan la inyección y los errores de comillas.
 
-```java
-List<Producto> encontrados = em.createQuery(
-        "SELECT p FROM Producto p WHERE p.nombre = :nombre",
-        Producto.class)
-    .setParameter("nombre", "Teclado")
-    .getResultList();
-```
+## 3. Ejemplos habituales
 
-Si esperamos cero o un resultado, debemos decidir cómo tratar ambos casos. Una lista evita asumir que siempre habrá un producto.
-
-## 4. SQL nativo: criterio RA3 f)
-
-La programación exige **desarrollar aplicaciones que realizan consultas usando SQL**. Por ello no nos limitaremos a HQL: también practicaremos consultas SQL nativas a través del ORM.
+Sobre esa base se añaden las necesidades más comunes: ordenar, seguir una relación, traer datos relacionados y repartir resultados en páginas. Cada una añade una sola cosa a lo anterior.
 
 ```java
-List<?> filas = em.createNativeQuery(
-        "SELECT nombre, precio FROM productos WHERE precio >= :minimo")
-    .setParameter("minimo", 20.0)
-    .getResultList();
+// Ordenar
+"SELECT c FROM Cliente c ORDER BY c.nombre ASC"
+
+// Navegar una relación, sin escribir el JOIN
+"SELECT p FROM Pedido p WHERE p.cliente.id = :id"
+
+// Traer la colección en la misma consulta
+"SELECT DISTINCT c FROM Cliente c LEFT JOIN FETCH c.pedidos"
 ```
 
-Los resultados de una consulta SQL nativa que selecciona varias columnas pueden llegar como filas de valores (`Object[]`), según la consulta y el proveedor. En el proyecto se incluye una consulta nativa de recuento para mostrar un caso sencillo.
-
-## 5. Actividad
-
-Corrige esta consulta:
+Paginación:
 
 ```java
-"SELECT * FROM Producto WHERE precio > " + minimo
+em.createQuery("SELECT c FROM Cliente c ORDER BY c.id", Cliente.class)
+  .setFirstResult(10)   // salta 10
+  .setMaxResults(10)    // devuelve 10
+  .getResultList();
 ```
 
-??? success "Solución"
-    Para JPQL/HQL: `SELECT p FROM Producto p WHERE p.precio > :minimo` y después `setParameter("minimo", minimo)`. `SELECT *` corresponde a SQL, no a una selección de entidad JPQL.
+## 4. SQL nativo
 
-**Referencia:** `6.1_HQL.pdf`.
-
-## Ejemplo del PDF: consultas JPQL sobre clientes y pedidos
-
-El documento original comienza comparando SQL con HQL/JPQL: **SQL consulta tablas y columnas; JPQL consulta entidades y propiedades Java**. También explica los alias, la navegación por relaciones, los parámetros y las consultas tipadas.
-
-
-### Proyecto: `jpa-demo-jpql-consultas-mysql`
-
-**[Descargar proyecto Maven Java 21](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip)**
-
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `DemoConsultasJPQL`, `SeedDao`, `Cliente` y `Pedido`; analiza cada consulta y el tipo de resultado.
-
-**Clases de referencia:** `DemoConsultasJPQL`, `SeedDao`, `Cliente`, `Pedido`, `JPAUtil`.
-
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
-
-### Recorrido de aprendizaje
-
-1. Ejecuta la preparación de datos del ejemplo (`SeedDao`) después de configurar una base de pruebas.
-2. Abre `DemoConsultasJPQL.java` y localiza consultas que devuelven entidades completas.
-3. Identifica los alias (`c`, `p` u otros) y las propiedades Java utilizadas.
-4. Busca consultas con `WHERE`, `ORDER BY`, parámetros y navegación por asociaciones.
-5. Contrasta una consulta JPQL con su equivalente SQL sobre las tablas.
-
-### SQL nativo y el CE f) del RA3
-
-Aunque el documento se centra en HQL/JPQL, la programación 2026-2027 también exige evidencias de **consultas SQL**. Añade al ejemplo una consulta SQL nativa ejecutada desde `EntityManager` y explica qué devuelve.
+JPQL cubre la mayoría de los casos. Cuando no llega, no hace falta abandonar el ORM: se puede enviar SQL desde el mismo `EntityManager`.
 
 ```java
-Object total = em.createNativeQuery(
-        "SELECT COUNT(*) FROM clientes").getSingleResult();
-System.out.println("Clientes: " + total);
+Object total = em.createNativeQuery("SELECT COUNT(*) FROM clientes").getSingleResult();
 ```
 
-??? success "Actividad"
-    JPQL: `SELECT c FROM Cliente c ORDER BY c.nombre` consulta la entidad `Cliente`. SQL nativo: `SELECT * FROM clientes ORDER BY nombre` consulta directamente la tabla.
+Úsalo cuando necesites funciones propias del gestor o una consulta que JPQL no exprese bien.
 
+!!! note "Modificaciones masivas"
+    JPQL admite `UPDATE` y `DELETE` masivos, ejecutados con `executeUpdate()` dentro de una transacción. Actúan directamente en la base de datos, sin actualizar los objetos que ya tengas cargados.
 
-## Documentación teórica original de referencia
+## 5. Laboratorio
 
-- [Consultar PDF: 6.1_HQL](../descargas/ut4/teoria/6.1_HQL.pdf)
+Ejecuta las consultas y compara cada una con el SQL que aparece en la consola: es la mejor forma de entender qué hace Hibernate por ti.
+
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-jpql-consultas-mysql` (ZIP)](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) — proyecto completo, con su script SQL
+
+Ejecuta el script SQL, pon tu contraseña y lanza `mvn clean compile exec:java`. Recorre: consulta básica, parámetro, ordenación, relación, paginación, error LAZY y `JOIN FETCH`.
+
+## 6. Comprueba lo aprendido
+
+??? question "1. ¿Por qué falla `SELECT c FROM clientes c`?"
+    `clientes` es la tabla. Hay que usar la entidad: `Cliente`.
+
+??? question "2. Si la tabla pasa a llamarse `tbl_clientes`, ¿cambia tu JPQL?"
+    No: basta con actualizar `@Table`.
+
+??? example "Reto: productos con precio mayor o igual que un mínimo, de más caro a más barato"
+    ```java
+    em.createQuery("SELECT p FROM Producto p WHERE p.precio >= :minimo ORDER BY p.precio DESC",
+                   Producto.class)
+      .setParameter("minimo", 20.0)
+      .getResultList();
+    ```
+
+## Práctica guiada
+
+Para poner en práctica este apartado, descarga **[Práctica: consultas JPQL (ZIP)](../descargas/ut4/practicas/practica-06-consultas.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

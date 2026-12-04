@@ -1,100 +1,147 @@
-# 4.5. Operaciones CRUD y transacciones
+# 4.5. CRUD y transacciones
 
-## 1. Antes de escribir CRUD
+!!! abstract "Al terminar este apartado sabrás"
+    Crear, leer, modificar y borrar entidades con transacciones seguras. Criterios **RA3 d), e), g)**.
 
-Necesitamos una unidad de persistencia, un `EntityManagerFactory`, un `EntityManager` y, para las operaciones de escritura, una transacción. El `EntityManagerFactory` suele crearse una vez para la aplicación; cada operación abre y cierra su `EntityManager`.
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-crud-estados-mysql` (ZIP)](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip) — proyecto completo, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-## 2. Crear (CREATE)
+## Qué vamos a hacer
+
+Ya sabes describir entidades, relacionarlas y reconocer sus estados. Ahora lo juntamos en las cuatro operaciones que tiene cualquier aplicación de gestión: **crear** (*Create*), **leer** (*Read*), **modificar** (*Update*) y **borrar** (*Delete*).
+
+Seguiremos este orden: quién participa, qué plantilla se repite, cómo es cada operación, qué cambia cuando hay relaciones y cómo evitar copiar el mismo código una y otra vez.
+
+## 1. Los elementos
+
+En cada operación intervienen tres objetos. La clave para no equivocarse es saber cuánto vive cada uno: la fábrica dura toda la aplicación; los otros dos, solo lo que dura la tarea.
+
+| Elemento | Función | Duración |
+|---|---|---|
+| `EntityManagerFactory` | Crea gestores. Es pesado | Toda la aplicación |
+| `EntityManager` | Gestiona entidades y su contexto | Una operación |
+| `EntityTransaction` | Confirma o deshace | Una operación |
+
+## 2. La plantilla de trabajo
+
+Con esos tres objetos se construye una secuencia que repetirás en toda escritura. Primero se abre el gestor; después, dentro del `try`, se inicia la transacción, se hace el trabajo y se confirma. Si algo falla, `catch` deshace los cambios y vuelve a lanzar el error para que no pase desapercibido. `finally` cierra el gestor en cualquier caso.
 
 ```java
+EntityManager em = JPAUtil.getEmf().createEntityManager();
 EntityTransaction tx = em.getTransaction();
 try {
     tx.begin();
-    em.persist(new Producto("Teclado", 19.95));
+    // operaciones
     tx.commit();
 } catch (RuntimeException e) {
     if (tx.isActive()) tx.rollback();
     throw e;
+} finally {
+    em.close();
 }
 ```
 
-**Por qué hacemos rollback:** si una operación falla, no queremos confirmar cambios parciales. El ejemplo completo del DAO también garantiza el cierre del `EntityManager`.
-
-## 3. Recuperar (READ)
-
-```java
-Producto producto = em.find(Producto.class, 1L);
+```mermaid
+sequenceDiagram
+    participant P as Programa
+    participant EM as EntityManager
+    participant BD as MySQL
+    P->>EM: begin()
+    P->>EM: persist, find, remove
+    P->>EM: commit()
+    EM->>BD: sincroniza y confirma
+    P->>EM: close()
 ```
 
-`find()` busca por identificador y devuelve `null` si no existe. Para listas y filtros utilizaremos HQL/JPQL en 4.6.
+## 3. Las cuatro operaciones
 
-## 4. Modificar (UPDATE)
+Lo único que cambia de un caso a otro es lo que se escribe en el hueco `// operaciones` de la plantilla. Fíjate en el estado en que queda el objeto en cada pestaña: es lo que viste en [4.3](03-estados.md).
+
+=== "Create"
+
+    ```java
+    em.persist(new Cliente("Ana", "ana@demo.es"));  // transient -> managed
+    ```
+
+=== "Read"
+
+    ```java
+    Cliente c = em.find(Cliente.class, 1L);         // null si no existe
+    ```
+
+=== "Update"
+
+    ```java
+    Cliente c = em.find(Cliente.class, 1L);
+    c.setNombre("Nuevo nombre");                    // dirty checking
+
+    Cliente gestionado = em.merge(clienteDetached); // si estaba separado
+    ```
+
+=== "Delete"
+
+    ```java
+    Cliente c = em.find(Cliente.class, 1L);
+    if (c != null) em.remove(c);
+    ```
+
+Crear, modificar y borrar requieren transacción. El momento exacto del `INSERT` depende de la generación del id (ver [4.3](03-estados.md)).
+
+## 4. Relaciones en el CRUD
+
+Los ejemplos anteriores usan un objeto aislado. En una aplicación real, un cliente tiene pedidos, y cada operación puede afectar a más de una tabla. Antes de ejecutar, pregúntate: ¿qué debe pasar con lo relacionado?
+
+- Con `cascade = PERSIST` o `ALL`, al guardar el cliente se guardan sus pedidos.
+- Sin cascada de borrado, eliminar un padre con hijos produce un error de integridad referencial.
+- En N-M no se borra en cascada.
+
+## 5. Reducir código repetido
+
+A estas alturas la plantilla se habría copiado en cada método. Como solo cambia la parte central, se puede escribir una vez y recibir esa parte como parámetro, mediante una expresión lambda.
+
+El [proyecto final](07-desarrollo.md) encapsula la plantilla una sola vez:
 
 ```java
-Producto p = em.find(Producto.class, 1L);
-if (p != null) {
-    p.setPrecio(24.95);
+protected <T> T inTransaction(Function<EntityManager, T> work) {
+    EntityManager em = JPAUtil.getEmf().createEntityManager();
+    EntityTransaction tx = em.getTransaction();
+    try {
+        tx.begin();
+        T result = work.apply(em);
+        tx.commit();
+        return result;
+    } catch (RuntimeException ex) {
+        if (tx.isActive()) tx.rollback();
+        throw ex;
+    } finally {
+        em.close();
+    }
 }
 ```
 
-Dentro de una transacción, los cambios de una entidad gestionada se sincronizan al confirmar. Si la entidad está separada, `merge()` permite copiar su estado a una entidad gestionada.
+## 6. Laboratorio
 
-## 5. Eliminar (DELETE)
+Comprueba todo lo anterior en un programa que recorre las operaciones una a una.
 
-```java
-Producto p = em.find(Producto.class, 1L);
-if (p != null) {
-    em.remove(p);
-}
-```
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-crud-estados-mysql` (ZIP)](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip) — proyecto completo, con `sql/01_crear_bd.sql` en `src/main/resources`
 
-`remove()` requiere una entidad gestionada y, normalmente, una transacción activa.
+1. Ejecuta `src/main/resources/sql/01_crear_bd.sql`.
+2. Pon tu contraseña en `persistence.xml`.
+3. `mvn clean compile exec:java`
+4. El programa recorre ocho escenarios: alta, lectura, *dirty checking*, detached sin y con `merge`, error LAZY, acceso LAZY correcto y borrado.
 
-## 6. Cierre seguro
+## 7. Comprueba lo aprendido
 
-`EntityManager` debe cerrarse al terminar. En el proyecto se utiliza un bloque `finally`, porque el código mantiene un estilo compatible con el ciclo de vida habitual de JPA. En JDBC, en cambio, ya utilizamos `try-with-resources` para `Connection`, `PreparedStatement` y `ResultSet`.
+??? question "1. Dos cambios en una transacción; el segundo falla y haces `rollback`. ¿Qué queda guardado?"
+    Ninguno. Con dos transacciones distintas, el primero sí quedaría.
 
-## 7. Actividad
+??? question "2. ¿Qué devuelve `find` si el id no existe?"
+    `null`.
 
-¿Qué sucede si realizas dos cambios y el segundo falla antes del `commit()`?
+??? question "3. ¿Se puede hacer `remove` de una entidad detached?"
+    No. Primero hay que obtener una gestionada, con `find` o `merge`.
 
-??? success "Solución"
-    Si ambos pertenecen a una única transacción y ejecutamos `rollback()`, ninguno debe quedar confirmado. Si los confirmamos en transacciones distintas, el primero podría permanecer.
+## Práctica guiada
 
-**Referencia:** `5.1_Operaciones_CRUD.pdf`.
-
-## Ejemplo completo del PDF: CRUD y estados con MySQL
-
-El documento original empieza explicando por qué `EntityManagerFactory`, `EntityManager`, contexto de persistencia y `EntityTransaction` son piezas diferentes. A continuación estudia **CREATE, READ, UPDATE y DELETE**, incluyendo `persist`, `find`, detección de cambios (*dirty checking*), `merge` y `remove`.
-
-
-### Proyecto: `jpa-demo-crud-estados-mysql`
-
-**[Descargar proyecto Maven Java 21](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip)**
-
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `CrudEstadosDemo`, `ClienteDao`, `Cliente` y `Pedido`. Sigue las transacciones y observa el estado de las entidades.
-
-**Clases de referencia:** `CrudEstadosDemo`, `ClienteDao`, `Cliente`, `Pedido`, `JPAUtil`.
-
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
-
-### Guía de lectura del código
-
-1. **Preparación:** abre `pom.xml` y `META-INF/persistence.xml`.
-2. **Utilidad JPA:** abre `JPAUtil.java` y busca cómo se crea `EntityManagerFactory`.
-3. **DAO:** en `ClienteDao.java` localiza los métodos que realizan altas, búsquedas, modificaciones y bajas.
-4. **Demostración:** sigue `CrudEstadosDemo.java` y anota qué operaciones requieren transacción.
-5. **Errores:** identifica dónde se realiza `rollback()` si falla una escritura.
-
-### Actividad de ampliación
-
-Modifica el ejemplo para que no se permita un nombre vacío al crear un cliente. ¿Dónde situarías la validación en una aplicación por capas?
-
-??? success "Orientación"
-    La regla de negocio debe situarse preferentemente en el servicio o en una capa de validación, no en la vista ni mezclada con el código de conexión del DAO.
-
-
-## Documentación teórica original de referencia
-
-- [Consultar PDF: 5.1_Operaciones_CRUD](../descargas/ut4/teoria/5.1_Operaciones_CRUD.pdf)
+Para poner en práctica este apartado, descarga **[Práctica: CRUD y transacciones (ZIP)](../descargas/ut4/practicas/practica-05-crud.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

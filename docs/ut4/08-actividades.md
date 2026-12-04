@@ -39,13 +39,28 @@ Integra `ProductoJpaDAO` detrás de la interfaz `ProductoDAO`, sin escribir cód
 ??? success "Comprobación"
     El controlador solo conoce el servicio; el servicio utiliza la interfaz DAO; la implementación ORM utiliza `EntityManager`.
 
+Este apartado reúne en un solo sitio los proyectos que has ido encontrando en cada página, por si necesitas volver a descargarlos.
+
 ## Catálogo completo de proyectos de ejemplo
 
-Los proyectos proceden de las carpetas `code` del curso anterior y se han organizado siguiendo la teoría original. Cada ZIP conserva el código fuente y el POM, adaptado para Java 21.
+Los proyectos proceden de las carpetas `code` del curso anterior y se han organizado siguiendo la teoría original. Cada ZIP conserva el código fuente y el POM del proyecto. Se ejecutan con JDK 21; las versiones de las librerías pueden variar entre proyectos, y la configuración válida es la de `persistence.xml` o `hibernate.cfg.xml`, aunque algún `README` indique otra.
 
 | Apartado | Proyecto | Descarga |
 |---|---|---|
-| 02-mapeo | `demo-hibernate-nativo` | [Descargar ZIP](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) |\n| 02-mapeo | `demo-jackarta-hibernate` | [Descargar ZIP](../descargas/ut4/02-mapeo/demo-jackarta-hibernate-Java21.zip) |\n| 03-estados | `jpa-hibernate-estados-demo` | [Descargar ZIP](../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip) |\n| 04-relaciones | `jpa-demo-relacion-1a1` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-1a1-Java21.zip) |\n| 04-relaciones | `jpa-demo-relacion-1aN` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-1aN-Java21.zip) |\n| 04-relaciones | `jpa-demo-relacion-NaN` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip) |\n| 04-relaciones | `jpa-herencia-single-table` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-single-table-Java21.zip) |\n| 04-relaciones | `jpa-herencia-joined` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-joined-Java21.zip) |\n| 04-relaciones | `jpa-herencia-table-per-class` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-table-per-class-Java21.zip) |\n| 04-relaciones | `jpa-mappedsuperclass` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-mappedsuperclass-Java21.zip) |\n| 05-crud | `jpa-demo-crud-estados-mysql` | [Descargar ZIP](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip) |\n| 06-consultas | `jpa-demo-jpql-consultas-mysql` | [Descargar ZIP](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) |\n| 07-desarrollo | `jpa-proyecto` | [Descargar ZIP](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) |\n
+| 02-mapeo | `demo-hibernate-nativo` | [Descargar ZIP](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) |
+| 02-mapeo | `demo-jackarta-hibernate` | [Descargar ZIP](../descargas/ut4/02-mapeo/demo-jackarta-hibernate-Java21.zip) |
+| 03-estados | `jpa-hibernate-estados-demo` | [Descargar ZIP](../descargas/ut4/03-estados/jpa-hibernate-estados-demo-Java21.zip) |
+| 04-relaciones | `jpa-demo-relacion-1a1` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-1a1-Java21.zip) |
+| 04-relaciones | `jpa-demo-relacion-1aN` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-1aN-Java21.zip) |
+| 04-relaciones | `jpa-demo-relacion-NaN` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip) |
+| 04-relaciones | `jpa-herencia-single-table` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-single-table-Java21.zip) |
+| 04-relaciones | `jpa-herencia-joined` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-joined-Java21.zip) |
+| 04-relaciones | `jpa-herencia-table-per-class` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-herencia-table-per-class-Java21.zip) |
+| 04-relaciones | `jpa-mappedsuperclass` | [Descargar ZIP](../descargas/ut4/04-relaciones/jpa-mappedsuperclass-Java21.zip) |
+| 05-crud | `jpa-demo-crud-estados-mysql` | [Descargar ZIP](../descargas/ut4/05-crud/jpa-demo-crud-estados-mysql-Java21.zip) |
+| 06-consultas | `jpa-demo-jpql-consultas-mysql` | [Descargar ZIP](../descargas/ut4/06-consultas/jpa-demo-jpql-consultas-mysql-Java21.zip) |
+| 07-desarrollo | `jpa-proyecto` | [Descargar ZIP](../descargas/ut4/07-desarrollo/jpa-proyecto-Java21.zip) |
+
 !!! warning "Configuración MySQL y validación"
     Los ejemplos incluyen configuraciones de bases de datos diferentes. Antes de ejecutarlos, crea la base correspondiente y sustituye `CAMBIAR_PASSWORD` en el XML de configuración. Los ZIP están preparados como **materiales para revisión**, no como proyectos ya verificados con MySQL. No utilices una base de datos con información importante si el ejemplo tiene `create` o `create-drop`.
 
@@ -63,3 +78,18 @@ Según la programación: **40 % prueba objetiva** y **60 % práctica(s)**. La pr
 
 !!! note "Material del curso anterior"
     Los PDF y ejemplos de las carpetas 01–07 se han utilizado como referencias para los contenidos. No se incluyen automáticamente todos los proyectos antiguos, porque sus dependencias y configuraciones deben verificarse antes de presentarlos como soluciones actualizadas.
+
+## Prácticas guiadas
+
+Cada ZIP contiene el enunciado en PDF, el proyecto de partida y los scripts SQL.
+
+| Apartado | Práctica |
+|---|---|
+| 4.2 Hibernate nativo | [Descargar ZIP](../descargas/ut4/practicas/practica-02-nativo.zip) |
+| 4.2 Jakarta Persistence | [Descargar ZIP](../descargas/ut4/practicas/practica-02-jakarta.zip) |
+| 4.3 Estados | [Descargar ZIP](../descargas/ut4/practicas/practica-03-estados.zip) |
+| 4.4 Relaciones | [Descargar ZIP](../descargas/ut4/practicas/practica-04-relaciones.zip) |
+| 4.4 Herencia | [Descargar ZIP](../descargas/ut4/practicas/practica-04-herencia.zip) |
+| 4.5 CRUD | [Descargar ZIP](../descargas/ut4/practicas/practica-05-crud.zip) |
+| 4.6 Consultas | [Descargar ZIP](../descargas/ut4/practicas/practica-06-consultas.zip) |
+| 4.7 Desarrollo | [Descargar ZIP](../descargas/ut4/practicas/practica-07-desarrollo.zip) |

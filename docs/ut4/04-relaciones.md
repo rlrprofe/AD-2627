@@ -1,167 +1,265 @@
 # 4.4. Relaciones entre entidades
 
-## 1. ¿Por qué existen relaciones?
+!!! abstract "Al terminar este apartado sabrás"
+    - Modelar relaciones 1-1, 1-N y N-M con anotaciones.
+    - Decidir cuál es el lado **propietario** y usar `mappedBy`.
+    - Usar `cascade`, `orphanRemoval` y `FetchType` con criterio.
 
-Una aplicación real no almacena siempre objetos aislados. Un pedido pertenece a un cliente y contiene líneas; una categoría puede agrupar productos. El ORM permite representar esas asociaciones como referencias y colecciones Java.
+**Sigue en:** [Herencia](04-herencia.md) y [Ejercicios](04-ejercicios.md)
 
-## 2. Cardinalidades
+En SQL las tablas se relacionan con **claves foráneas**. En un ORM relacionamos **objetos**: usamos referencias y colecciones, no ids sueltos.
 
-| Relación | Anotación | Ejemplo |
-|---|---|---|
-| Uno a uno | `@OneToOne` | Usuario y perfil |
-| Muchos a uno | `@ManyToOne` | Varios pedidos de un cliente |
-| Uno a muchos | `@OneToMany` | Cliente y sus pedidos |
-| Muchos a muchos | `@ManyToMany` | Estudiantes y cursos |
+## 1. La idea que lo explica todo: el propietario
 
-## 3. Ejemplo: producto y categoría
+Entre dos objetos la relación puede recorrerse en dos sentidos, pero en las tablas solo hay **una** clave foránea. Hibernate necesita saber cuál de los dos lados manda sobre ella. Entendido esto, los tres tipos de relación son variaciones de la misma idea.
 
-```java
-@Entity
-public class Categoria {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String nombre;
+| Concepto | Significado |
+|---|---|
+| **Lado propietario** | El que controla la clave foránea. Lo que él tenga es lo que se guarda |
+| **Lado inverso** | Lleva `mappedBy`. Solo permite navegar; no crea columnas |
+| `mappedBy = "x"` | "Esta relación ya está definida en el atributo `x` de la otra clase" |
 
-    protected Categoria() { }
-}
+```mermaid
+flowchart LR
+    Q{"¿Qué tabla tiene<br/>la clave foránea?"} --> P["Su entidad es la PROPIETARIA<br/>@JoinColumn"]
+    Q --> I["La otra es la INVERSA<br/>mappedBy"]
 ```
 
-En la clase `Producto`:
+| Relación | Propietario | En la base de datos | Carga por defecto |
+|---|---|---|---|
+| `@OneToOne` | El que elijas (con `@JoinColumn`) | FK única | `EAGER` |
+| `@ManyToOne` | Siempre él | FK en el lado "muchos" | `EAGER` |
+| `@OneToMany(mappedBy)` | No | Nada | `LAZY` |
+| `@ManyToMany` | El que lleva `@JoinTable` | Tabla intermedia | `LAZY` |
 
-```java
-@ManyToOne(fetch = FetchType.LAZY)
-@JoinColumn(name = "categoria_id")
-private Categoria categoria;
+## 2. Uno a uno: `Persona` y `Dni`
+
+Empezamos por el caso más sencillo: cada persona tiene un DNI y cada DNI pertenece a una persona. Mira primero las tablas y después las clases.
+
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-relacion-1a1` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-1a1-Java21.zip)
+
+```mermaid
+erDiagram
+    personas ||--|| dnis : "dni_id"
+    personas {
+        bigint id PK
+        string nombre
+        bigint dni_id FK
+    }
+    dnis {
+        bigint id PK
+        string numero
+    }
 ```
 
-La tabla `productos` tendrá una clave foránea `categoria_id`. En una relación bidireccional, `mappedBy` indica cuál es el lado inverso; **la clave foránea la controla el lado propietario**.
+=== "Persona (propietaria)"
 
-## 4. Cascadas y eliminación de huérfanos
+    ```java
+    @Entity
+    @Table(name = "personas")
+    public class Persona {
+        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-`cascade` propaga determinadas operaciones a entidades relacionadas. `orphanRemoval = true` puede eliminar registros hijos cuando dejan de pertenecer a la relación. No deben añadirse por comodidad: hay que pensar qué debe ocurrir con los datos reales.
+        @Column(nullable = false, length = 80)
+        private String nombre;
 
-## 5. Herencia
+        @OneToOne(cascade = CascadeType.ALL)
+        @JoinColumn(name = "dni_id", unique = true)
+        private Dni dni;
 
-Hibernate y JPA permiten representar jerarquías de clases mediante estrategias como `SINGLE_TABLE`, `JOINED` y `TABLE_PER_CLASS`. Cada una tiene implicaciones en el esquema y las consultas. En esta unidad basta con identificar cuándo conviene usar herencia y cuándo es preferible una relación.
+        public void asignarDni(Dni dni) {   // mantiene los dos lados
+            this.dni = dni;
+            if (dni != null) dni.setPersona(this);
+        }
+    }
+    ```
 
-## 6. Actividad
+=== "Dni (inversa)"
 
-Un pedido pertenece a un cliente y un cliente puede tener muchos pedidos. ¿Dónde pondrías la clave foránea?
+    ```java
+    @Entity
+    @Table(name = "dnis")
+    public class Dni {
+        @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-??? success "Solución"
-    En la tabla `pedidos`, por ejemplo `cliente_id`. En Java, el lado propietario suele representarse mediante `@ManyToOne` en `Pedido`.
+        @Column(nullable = false, unique = true, length = 15)
+        private String numero;
 
-**Referencias:** `4.1_Relaciones_Entidades.pdf` y `4.2_Relaciones_Generalización-Especialización.pdf`.
+        @OneToOne(mappedBy = "dni")
+        private Persona persona;
+    }
+    ```
 
-## Estudio de los ejemplos originales de asociaciones
+`unique = true` declara que dos personas no pueden compartir DNI. Hibernate 7 ya genera esa restricción en un `@OneToOne`; si creas las tablas a mano, incluye `UNIQUE` en el script.
 
-El PDF **4.1** desarrolla las asociaciones 1:1, 1:N y N:M. Para cada una hay un proyecto separado. Es preferible **ejecutarlos por separado**, porque cada uno representa una estructura de tablas y unas reglas de asociación distintas.
+La demo hace: `persist(persona)` (se guarda también el DNI), lectura navegando en los dos sentidos y `remove(persona)` (se borra también el DNI).
 
+??? question "Si haces solo `dni.setPersona(p)`, ¿se guarda la relación?"
+    No. `Dni` es el lado inverso: lo que se guarda es lo que diga `Persona.dni`.
 
-### Proyecto: `jpa-demo-relacion-1a1`
+## 3. Cascadas
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-demo-relacion-1a1-Java21.zip)**
+En el ejemplo anterior bastaba guardar la persona para que se guardara su DNI. Eso no ocurre por sí solo: lo produce `cascade`, que conviene entender antes de pasar a relaciones con colecciones.
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `Persona` y `Dni`; identifica `@OneToOne`, `@JoinColumn` y el lado propietario.
+`cascade` indica qué operaciones se **propagan** a la entidad relacionada.
 
-**Clases de referencia:** `DemoRelacion1a1`, `JPAUtil`, `Dni`, `Persona`.
+| Tipo | Se propaga |
+|---|---|
+| `PERSIST` | Guardar |
+| `MERGE` | Fusionar objetos separados |
+| `REMOVE` | Borrar |
+| `REFRESH` | Recargar desde la BD |
+| `DETACH` | Separar del contexto |
+| `ALL` | Todas las anteriores |
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+```java
+@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })  // sin borrado en cascada
+```
 
-### Proyecto: `jpa-demo-relacion-1aN`
+!!! tip "Criterio"
+    Usa cascada desde el **padre** hacia lo que **depende** de él. Si el otro objeto tiene vida propia, no uses `REMOVE`.
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-demo-relacion-1aN-Java21.zip)**
+## 4. Uno a muchos: `Cliente` y `Pedido`
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `Cliente` y `Pedido`; compara `@OneToMany`, `@ManyToOne` y `mappedBy`.
+Es la relación más frecuente. La novedad respecto al 1-1 es que un lado guarda una **colección**, y hay que mantener coherentes los dos lados.
 
-**Clases de referencia:** `DemoRelacion1aN`, `JPAUtil`, `Cliente`, `Pedido`.
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-relacion-1aN` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-1aN-Java21.zip)
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+```mermaid
+erDiagram
+    clientes ||--o{ pedidos : "cliente_id"
+```
 
-### Proyecto: `jpa-demo-relacion-NaN`
+La clave foránea está **siempre en el lado "muchos"**: `Pedido` es el propietario.
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip)**
+=== "Pedido (propietario)"
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** `Alumno` y `Asignatura`; observa la tabla intermedia y la asociación `@ManyToMany`.
+    ```java
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
+    ```
 
-**Clases de referencia:** `DemoRelacionNaN`, `JPAUtil`, `Alumno`, `Asignatura`.
+=== "Cliente (inverso)"
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+    ```java
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL,
+               orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Pedido> pedidos = new ArrayList<>();
 
-## Generalización y especialización: los cuatro proyectos del PDF 4.2
+    public void addPedido(Pedido p) {
+        pedidos.add(p);
+        p.setCliente(this);      // lado propietario
+    }
 
-La herencia de clases **no es lo mismo que una asociación entre entidades**. En el documento se utiliza el ejemplo `Persona`, `Alumno` y `Profesor` para comparar las estrategias de mapeo.
+    public void removePedido(Pedido p) {
+        pedidos.remove(p);
+        p.setCliente(null);
+    }
+    ```
 
-| Estrategia | Representación | Consecuencia principal |
-|---|---|---|
-| `SINGLE_TABLE` | Una tabla con discriminador | Estructura sencilla, columnas opcionales |
-| `JOINED` | Tabla base y tablas especializadas | Consultas con uniones |
-| `TABLE_PER_CLASS` | Tabla por clase concreta | Posibles consultas `UNION` |
-| `@MappedSuperclass` | Herencia de atributos sin tabla para la clase base | La clase base no es una entidad consultable |
+```java
+Cliente c = new Cliente("Ana", "ana@demo.es");
+c.addPedido(new Pedido("Pedido 1: Portátil"));
+c.addPedido(new Pedido("Pedido 2: Ratón"));
+em.persist(c);           // cascada: se insertan los tres
+```
 
+### `orphanRemoval` frente a `REMOVE`
 
-### Proyecto: `jpa-herencia-single-table`
+| | Se borra el hijo cuando... |
+|---|---|
+| `CascadeType.REMOVE` | borras el **padre** |
+| `orphanRemoval = true` | lo **quitas de la colección** del padre (o borras el padre) |
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-herencia-single-table-Java21.zip)**
+??? question "Con `orphanRemoval = true`, ¿qué SQL provoca `cliente.removePedido(p1)` seguido de `commit`?"
+    Un `DELETE` del pedido, aunque no llames a `em.remove(p1)`.
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** la anotación `@Inheritance` y la columna discriminadora.
+## 5. Muchos a muchos: `Alumno` y `Asignatura`
 
-**Clases de referencia:** `Main`, `Alumno`, `Persona`, `Profesor`, `JPAUtil`.
+Queda el caso en el que ninguno de los dos lados puede tener la clave foránea, porque ambos son "muchos". La solución es una tercera tabla.
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-relacion-NaN` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip)
 
-### Proyecto: `jpa-herencia-joined`
+```mermaid
+erDiagram
+    alumnos ||--o{ alumnos_asignaturas : alumno_id
+    asignaturas ||--o{ alumnos_asignaturas : asignatura_id
+```
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-herencia-joined-Java21.zip)**
+=== "Alumno (propietario)"
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** las tablas para `Persona`, `Alumno` y `Profesor` y cómo se enlazan.
+    ```java
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(name = "alumnos_asignaturas",
+        joinColumns = @JoinColumn(name = "alumno_id"),
+        inverseJoinColumns = @JoinColumn(name = "asignatura_id"))
+    private Set<Asignatura> asignaturas = new HashSet<>();
 
-**Clases de referencia:** `Main`, `Alumno`, `Persona`, `Profesor`, `JPAUtil`.
+    public void addAsignatura(Asignatura a) {
+        asignaturas.add(a);
+        a.getAlumnos().add(this);
+    }
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+    public void removeAsignatura(Asignatura a) {
+        asignaturas.remove(a);
+        a.getAlumnos().remove(this);
+    }
+    ```
 
-### Proyecto: `jpa-herencia-table-per-class`
+=== "Asignatura (inversa)"
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-herencia-table-per-class-Java21.zip)**
+    ```java
+    @ManyToMany(mappedBy = "asignaturas")
+    private Set<Alumno> alumnos = new HashSet<>();
+    ```
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** cómo se distribuyen los atributos heredados entre las tablas concretas.
+- Quitar una asignatura del alumno borra **una fila de la tabla intermedia**, no el alumno ni la asignatura.
+- **No uses `CascadeType.REMOVE`**: borrarías datos compartidos con otros alumnos.
+- Si la relación tiene datos propios (nota, fecha...), conviene crear una entidad intermedia (`Matricula`) con dos relaciones 1-N.
 
-**Clases de referencia:** `Main`, `Alumno`, `Persona`, `Profesor`, `JPAUtil`.
+## 6. Relaciones y estados
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+Las relaciones enlazan con lo visto en el apartado anterior: lo que no se ha cargado no está disponible cuando el objeto queda separado.
 
-### Proyecto: `jpa-mappedsuperclass`
+Acceder a una relación `LAZY` de una entidad separada lanza `LazyInitializationException` (ver [4.3](03-estados.md)).
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/04-relaciones/jpa-mappedsuperclass-Java21.zip)**
+## 7. Cómo ejecutar los tres proyectos
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** qué atributos heredan `Alumno` y `Profesor` de `PersonaBase` sin que esta sea una entidad.
+Los tres se ponen en marcha igual.
 
-**Clases de referencia:** `Main`, `Alumno`, `PersonaBase`, `Profesor`, `JPAUtil`.
+!!! example "Descarga para este apartado"
+    - [`jpa-demo-relacion-1a1` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-1a1-Java21.zip)
+    - [`jpa-demo-relacion-1aN` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-1aN-Java21.zip)
+    - [`jpa-demo-relacion-NaN` (ZIP)](../descargas/ut4/04-relaciones/jpa-demo-relacion-NaN-Java21.zip)
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+1. Crea la base de datos con `src/main/resources/sql/01_crear_bd.sql`.
+2. Pon tu contraseña en `persistence.xml` (usuario `root`).
+3. `mvn clean compile exec:java`
 
-## Ejercicios originales del PDF 4.3
+!!! warning "Repetir la demo N-M"
+    Antes de ejecutarla otra vez, borra y vuelve a crear la base de datos. El script no la borra y el nombre de las asignaturas es único, así que la segunda ejecución fallaría.
 
-**Ejercicio 1.** Implementa `Empleado` y `TarjetaAcceso` con relación 1:1 bidireccional. Decide quién posee la clave foránea, utiliza `mappedBy` en el lado inverso y comprueba el efecto de `cascade` al crear y eliminar.
+    ```sql
+    DROP DATABASE demo_jpa_relacion_nan;
+    ```
 
-??? success "Orientación de solución"
-    Sitúa `@JoinColumn` en el lado propietario y `mappedBy` en el inverso. Si deseas que al persistir `Empleado` se persista su tarjeta, configura la cascada correspondiente. Comprueba que ambas referencias Java están sincronizadas.
+## 8. Comprueba lo aprendido
 
-**Ejercicio 2.** Diseña la relación entre un `Curso` y sus `Modulo` asociados, como se plantea en el documento original.
+??? question "1. En `Departamento` y `Empleado` (1-N), ¿quién lleva `@JoinColumn` y quién `mappedBy`?"
+    `Empleado` lleva `@ManyToOne` y `@JoinColumn`; `Departamento`, `@OneToMany(mappedBy = "departamento")`.
 
-??? success "Orientación de solución"
-    Un `Modulo` pertenece a un `Curso` (`@ManyToOne`) y un `Curso` agrupa varios módulos (`@OneToMany(mappedBy=...)`). La clave foránea se almacena normalmente en la tabla de módulos.
+??? question "2. ¿Por qué existen `addPedido` y `removePedido`?"
+    Para actualizar los dos lados a la vez y que los objetos en memoria sean coherentes con la base de datos.
 
+??? question "3. ¿Pondrías `REMOVE` de `Pedido` hacia `Cliente`?"
+    No. Borrar un pedido borraría al cliente.
 
-## Documentación teórica original de referencia
+## Práctica guiada
 
-- [Consultar PDF: 4.1_Relaciones_Entidades](../descargas/ut4/teoria/4.1_Relaciones_Entidades.pdf)
-- [Consultar PDF: 4.2_Relaciones_Generalización-Especializacion](../descargas/ut4/teoria/4.2_Relaciones_Generalización-Especializacion.pdf)
-- [Consultar PDF: 4.3_Ejercicios](../descargas/ut4/teoria/4.3_Ejercicios.pdf)
+Para poner en práctica este apartado, descarga **[Práctica: relaciones en la biblioteca (ZIP)](../descargas/ut4/practicas/practica-04-relaciones.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL.

@@ -141,10 +141,18 @@ nav:
   - "UT4 · Persistencia con ORM (Hibernate)":
       - Guía de la unidad: ut4/index.md
       - "Antes de empezar": ut4/00-antes-de-empezar.md
-      - "4.1. Introducción al ORM": ut4/01-introduccion.md
-      - "4.2. Configuración y mapeo": ut4/02-mapeo.md
+      - "4.1. Introducción al ORM":
+          - Teoría: ut4/01-introduccion.md
+          - Actividades: ut4/01-actividades-introduccion.md
+      - "4.2. Configuración y mapeo":
+          - Hibernate nativo: ut4/02-mapeo.md
+          - Práctica guiada nativo: ut4/02-practica-nativo.md
+          - Jakarta Persistence: ut4/02-jakarta.md
       - "4.3. Clases persistentes y estados": ut4/03-estados.md
-      - "4.4. Relaciones entre entidades": ut4/04-relaciones.md
+      - "4.4. Relaciones entre entidades":
+          - Asociaciones: ut4/04-relaciones.md
+          - Herencia: ut4/04-herencia.md
+          - Ejercicios: ut4/04-ejercicios.md
       - "4.5. CRUD y transacciones": ut4/05-crud.md
       - "4.6. Consultas HQL y SQL": ut4/06-consultas.md
       - "4.7. Desarrollo de aplicaciones con ORM": ut4/07-desarrollo.md
@@ -167,6 +175,8 @@ nav:
 markdown_extensions:
   - admonition
   - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
   - toc:
       permalink: true
       toc_depth: 4

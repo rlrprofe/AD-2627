@@ -1,155 +1,464 @@
-# 4.2. Configuración de Hibernate y mapeo objeto-relacional
+# 4.2. Mapeo con Hibernate nativo
 
-## Objetivos
+!!! abstract "Al terminar este apartado sabrás"
+    - Explicar qué es el mapeo objeto-relacional.
+    - Identificar `Configuration`, `SessionFactory`, `Session` y `Transaction`.
+    - Configurar Hibernate con `hibernate.cfg.xml` y mapear clases con ficheros `*.hbm.xml`.
 
-Instalar la herramienta mediante Maven, configurarla y comprender el mapeo mediante **ficheros XML** y **anotaciones**. Criterios **RA3 a), b), c)**.
+    Criterios de evaluación: **RA3 a), b), c)**.
 
-## 1. Dos enfoques que debemos distinguir
+**Descargas:** [proyecto `demo-hibernate-nativo`](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) · **Practica en el aula:** [práctica guiada paso a paso](02-practica-nativo.md)
 
-**Hibernate nativo** utiliza `SessionFactory`, `Session` y puede definir el mapeo con archivos `*.hbm.xml`.
+!!! info "¿Dónde estamos?"
+    En esta página se usa la **API propia de Hibernate** (`Session`) y el mapeo en **XML**. En la [página siguiente](02-jakarta.md) harás lo mismo con **Jakarta Persistence** (`EntityManager`) y **anotaciones**.
 
+## El problema que vamos a resolver
 
-**Jakarta Persistence** utiliza `EntityManagerFactory`, `EntityManager` y habitualmente anotaciones `@Entity`, `@Id`, etc. Hibernate puede ser el proveedor de Jakarta Persistence.
-
-No debemos mezclar ejemplos sin explicar qué API utiliza cada uno.
-
-## 2. Preparar un proyecto Maven (Java 21)
-
-En `pom.xml` configuramos Java 21 e incluimos Hibernate, el controlador MySQL y las dependencias de prueba. El proyecto completo está en Descargas.
-
-```xml
-<properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-</properties>
-```
-
-Maven descarga las dependencias al compilar. **Instalar Hibernate** en este contexto significa incorporarlo al proyecto como dependencia y comprobar que Maven la resuelve.
-
-## 3. Mapeo mediante anotaciones
+Una tienda necesita guardar sus clientes. En la unidad anterior lo habrías hecho con JDBC: escribir el `INSERT`, asignar cada parámetro y, al leer, copiar columna por columna del `ResultSet` a un objeto. Con Hibernate queremos escribir algo mucho más corto:
 
 ```java
-@Entity
-@Table(name = "productos")
-public class Producto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false, length = 100)
-    private String nombre;
-
-    @Column(nullable = false)
-    private double precio;
-
-    protected Producto() { } // Constructor requerido por JPA
-
-    public Producto(String nombre, double precio) {
-        this.nombre = nombre;
-        this.precio = precio;
-    }
-    // Getters y setters
-}
+session.persist(cliente);
 ```
 
-`@Entity` identifica una clase persistente; `@Table` indica su tabla; `@Id` señala la clave primaria; `@GeneratedValue` indica cómo se obtiene su valor; `@Column` personaliza la columna. El ORM requiere una forma de construir la entidad y acceder a sus atributos.
+Para que esa línea funcione hay que preparar varias cosas. Este apartado las recorre **en el orden en que las necesitarás**:
 
-## 4. Configuración de Jakarta Persistence
+```mermaid
+flowchart LR
+    A["1. Entender<br/>el mapeo"] --> B["2-3. Piezas<br/>y proyecto"] --> C["4. Conectar<br/>con MySQL"] --> D["5. Describir<br/>la clase"] --> E["6. Arrancar<br/>Hibernate"] --> F["7. Guardar<br/>y consultar"]
+```
 
-El archivo `src/main/resources/META-INF/persistence.xml` define la **unidad de persistencia** y el proveedor. Para evitar publicar contraseñas, en el proyecto descargable las credenciales se leen desde un fichero local `config/bd.properties` y se suministran al crear `EntityManagerFactory`.
+## 1. ¿Qué es mapear?
 
-!!! warning "Seguridad"
-    Nunca publiques `bd.properties` con una contraseña real. Utiliza `bd.properties.example` como plantilla y excluye el fichero privado de Git.
+El punto de partida es que tenemos la misma información descrita dos veces, con dos vocabularios distintos.
 
-## 5. Mapeo con ficheros XML en Hibernate nativo
+Java trabaja con **objetos**; MySQL, con **tablas**. El **mapeo** es el contrato que dice cómo se corresponden.
 
-En los apuntes del curso anterior se trabaja también `hibernate.cfg.xml` junto con `Producto.hbm.xml`. Un fichero de mapeo describe la clase, la tabla, el identificador y las propiedades sin anotarlas directamente en Java.
+=== "Java"
 
-Ejemplo **conceptual**:
+    ```java
+    public class Cliente {
+        private Integer id;
+        private String nombre;
+        private String email;
+        // constructores, getters y setters
+    }
+    ```
+
+=== "SQL"
+
+    ```sql
+    CREATE TABLE clientes (
+        id     INT PRIMARY KEY AUTO_INCREMENT,
+        nombre VARCHAR(100) NOT NULL,
+        email  VARCHAR(120) NOT NULL UNIQUE
+    );
+    ```
+
+```mermaid
+flowchart LR
+    C["Clase Cliente"] -->|mapeo| T["Tabla clientes"]
+    O["Objeto"] -->|equivale a| F["Fila"]
+    A["Atributo"] -->|equivale a| Col["Columna"]
+    I["Atributo id"] -->|equivale a| PK["Clave primaria"]
+```
+
+Hay tres clases de mapeo:
+
+| Mapeo | Ejemplo | Dónde se ve |
+|---|---|---|
+| Atributos simples | `String nombre` → `VARCHAR` | Aquí |
+| Relaciones | un `Cliente` tiene muchos `Pedido` | [4.4](04-relaciones.md) |
+| Herencia | `Alumno extends Persona` | [4.4 Herencia](04-herencia.md) |
+
+??? question "Piensa antes de seguir: si la columna se llama `correo` y el atributo `email`, ¿hay que renombrar alguno?"
+    No. Precisamente el mapeo permite que los nombres sean distintos: se indica que el atributo `email` va a la columna `correo`.
+
+## 2. Las piezas de Hibernate nativo
+
+Ya sabemos que hay que relacionar clases y tablas. ¿Quién usa esa información? Cuatro objetos que colaboran en cadena: el primero lee la configuración y cada uno crea el siguiente. Conviene fijar sus nombres ahora, porque aparecerán en todo el código.
+
+```mermaid
+flowchart LR
+    CFG["Configuration<br/>lee hibernate.cfg.xml"] -->|construye| SF["SessionFactory<br/>una por aplicación"]
+    SF -->|abre| S["Session<br/>una por operación"]
+    S -->|inicia| TX["Transaction<br/>commit o rollback"]
+    S <--> BD[("MySQL")]
+```
+
+| Pieza | Qué es | Cuánto vive |
+|---|---|---|
+| `Configuration` | Lee la configuración y los mapeos | Solo en el arranque |
+| `SessionFactory` | Fábrica de sesiones. Es un objeto **pesado** | Toda la aplicación |
+| `Session` | Unidad de trabajo: guardar, buscar, borrar, consultar | Una operación |
+| `Transaction` | Garantiza el "todo o nada" | Dentro de una sesión |
+
+!!! tip "Analogía"
+    La `SessionFactory` es la centralita de una empresa: se monta una vez y cuesta montarla. Cada `Session` es una llamada: se abre, se usa y se cuelga.
+
+??? question "¿Por qué no creamos una `SessionFactory` en cada método del DAO?"
+    Porque al construirla Hibernate lee la configuración, analiza todos los mapeos y prepara las conexiones. Repetirlo en cada operación sería muy lento.
+
+## 3. Preparar el proyecto
+
+Con la idea clara, montamos el proyecto. Necesitamos dos cosas: las **librerías** que hacen el trabajo y una **organización** que evite mezclar menús, reglas y acceso a datos en la misma clase.
+
+### 3.1. Dependencias Maven
 
 ```xml
-<class name="com.ejemplo.Producto" table="productos">
-    <id name="id" column="id">
-        <generator class="identity"/>
-    </id>
-    <property name="nombre" column="nombre"/>
-    <property name="precio" column="precio"/>
+<dependency>
+    <groupId>org.hibernate.orm</groupId>
+    <artifactId>hibernate-core</artifactId>
+    <version>7.1.11.Final</version>
+</dependency>
+<dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <version>8.4.0</version>
+</dependency>
+```
+
+### 3.2. Estructura en capas
+
+!!! example "Descarga para este apartado"
+    - [`demo-hibernate-nativo` (ZIP)](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) — proyecto completo, con `script db.sql` en `src/main/resources`
+
+El proyecto de ejemplo reparte el código en paquetes. Cada petición del usuario los atraviesa de izquierda a derecha, y solo el último (`dao`) sabe que existe Hibernate.
+
+```text
+src/main/
+├── java/com/example/
+│   ├── App.java
+│   ├── model/        Cliente, Producto, Pedido
+│   ├── dao/          ClienteDao...      (único sitio que usa Session)
+│   ├── service/      ClienteService...  (reglas de negocio)
+│   ├── controller/   ClienteController...
+│   ├── view/         MenuView...        (consola)
+│   └── util/         HibernateUtil, ConsoleUtil
+└── resources/
+    ├── hibernate.cfg.xml
+    └── mappings/     Cliente.hbm.xml...
+```
+
+```mermaid
+flowchart LR
+    V["Vista"] --> C["Controlador"] --> S["Servicio"] --> D["DAO"] --> H["Hibernate"] --> BD[("MySQL")]
+```
+
+| Capa | Hace | No debe |
+|---|---|---|
+| `model` | Representa los datos | Contener SQL o menús |
+| `view` | Pedir y mostrar datos | Acceder a la base de datos |
+| `controller` | Convertir opciones del menú en llamadas | Abrir sesiones |
+| `service` | Validar y aplicar reglas | Imprimir por pantalla |
+| `dao` | Sesiones, transacciones y consultas | Imprimir por pantalla |
+
+## 4. Configuración: `hibernate.cfg.xml`
+
+Hibernate todavía no sabe a qué base de datos conectarse ni qué clases debe gestionar. Ambas cosas se le dicen en un único fichero, que se divide en tres bloques: **conexión**, **comportamiento** y **mapeos**.
+
+Va en `src/main/resources/`.
+
+```xml
+<hibernate-configuration>
+  <session-factory>
+    <!-- 1) Conexión -->
+    <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/tienda_orm?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Europe/Madrid</property>
+    <property name="hibernate.connection.username">tienda_user</property>
+    <property name="hibernate.connection.password">CAMBIAR_PASSWORD</property>
+
+    <!-- 2) Esquema y trazas -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- 3) Ficheros de mapeo -->
+    <mapping resource="mappings/Cliente.hbm.xml"/>
+    <mapping resource="mappings/Producto.hbm.xml"/>
+    <mapping resource="mappings/Pedido.hbm.xml"/>
+  </session-factory>
+</hibernate-configuration>
+```
+
+| `hbm2ddl.auto` | Qué hace al arrancar |
+|---|---|
+| `create` | Borra y vuelve a crear las tablas. **Se pierden los datos** |
+| `create-drop` | Como `create`, y además las borra al cerrar |
+| `update` | Intenta añadir lo que falte sin borrar. Útil en clase |
+| `validate` | Comprueba que las tablas encajan. No modifica nada |
+| `none` | No hace nada |
+
+!!! note "El dialecto"
+    Hibernate 6 y 7 detectan el dialecto a partir de la conexión. Puedes ver `hibernate.dialect` en proyectos antiguos, pero normalmente no hace falta.
+
+!!! danger "Contraseñas"
+    Nunca subas a un repositorio un fichero con una contraseña real.
+
+## 5. La clase y su mapeo
+
+El tercer bloque de la configuración apunta a `Cliente.hbm.xml`. Es el momento de escribirlo. Fíjate en el reparto de papeles: la **clase** describe los datos en Java y el **XML** explica dónde se guarda cada uno. Compara las dos pestañas línea a línea.
+
+=== "Cliente.java"
+
+    ```java
+    package com.example.model;
+
+    public class Cliente {
+        private Integer id;
+        private String nombre;
+        private String email;
+
+        public Cliente() { }          // obligatorio: lo usa Hibernate
+
+        public Cliente(String nombre, String email) {
+            this.nombre = nombre;
+            this.email = email;
+        }
+
+        public Integer getId() { return id; }
+        public void setId(Integer id) { this.id = id; }
+        public String getNombre() { return nombre; }
+        public void setNombre(String nombre) { this.nombre = nombre; }
+        public String getEmail() { return email; }
+        public void setEmail(String email) { this.email = email; }
+    }
+    ```
+
+=== "mappings/Cliente.hbm.xml"
+
+    ```xml
+    <hibernate-mapping>
+        <class name="com.example.model.Cliente" table="clientes">
+            <id name="id" column="id">
+                <generator class="identity"/>
+            </id>
+            <property name="nombre" column="nombre" not-null="true" length="100"/>
+            <property name="email" column="email" not-null="true" length="120" unique="true"/>
+        </class>
+    </hibernate-mapping>
+    ```
+
+| Elemento XML | Significado |
+|---|---|
+| `<class name table>` | Clase (con su paquete) y tabla |
+| `<id>` | Atributo que es la clave primaria |
+| `<generator class="identity">` | El id lo genera la base de datos (`AUTO_INCREMENT`) |
+| `<property>` | Atributo normal. Admite `not-null`, `length`, `unique` |
+
+La clase Java **no tiene ninguna anotación**: todo el mapeo está en el XML.
+
+!!! note "Formato heredado"
+    `hbm.xml` está marcado como obsoleto en las versiones actuales de Hibernate. Lo estudiamos porque lo encontrarás en aplicaciones existentes y porque muestra el mapeo de forma muy explícita.
+
+### 5.1. Relaciones en XML (adelanto)
+
+Hasta aquí cada atributo iba a una columna. Pero en una tienda los datos se relacionan, y el mapeo también debe describirlo. No hace falta que lo domines todavía: basta con reconocer las etiquetas, que se estudian en [4.4](04-relaciones.md).
+
+El proyecto incluye `Pedido`, que pertenece a un cliente y contiene varios productos:
+
+```xml
+<class name="com.example.model.Pedido" table="pedidos">
+    <id name="id" column="id"><generator class="identity"/></id>
+    <property name="fecha" column="fecha" type="timestamp" not-null="true"/>
+    <property name="total" column="total" not-null="true"/>
+
+    <!-- N:1  muchos pedidos, un cliente -->
+    <many-to-one name="cliente" class="com.example.model.Cliente"
+                 column="cliente_id" not-null="true"/>
+
+    <!-- N:M  usa una tabla intermedia -->
+    <set name="productos" table="pedidos_productos" lazy="true">
+        <key column="pedido_id"/>
+        <many-to-many class="com.example.model.Producto" column="producto_id"/>
+    </set>
 </class>
 ```
 
-!!! note "Diferencias de versiones"
-    La sintaxis y el soporte de determinadas configuraciones XML pueden variar entre versiones de Hibernate. Los ejemplos antiguos se conservan como referencia teórica; el proyecto principal actualizado utiliza anotaciones Jakarta Persistence.
+## 6. Arranque: `HibernateUtil`
 
-## 6. Actividad
+Ya tenemos la configuración (apartado 4) y el mapeo (apartado 5), pero **todavía no se ejecuta nada**: son ficheros que alguien debe leer. Ese es el trabajo del arranque, que consiste en construir la `SessionFactory`.
 
-¿Qué cambiarías si la columna de la tabla se llamase `descripcion` pero el atributo Java se llamase `nombre`?
+Recuerda del apartado 2 que construirla es costoso y que basta **una para toda la aplicación**. Si cada DAO creara la suya, el programa sería lento y abriría conexiones de más. La solución habitual es una clase de utilidad que la crea una sola vez y la entrega a quien la pida:
 
-??? success "Solución"
-    `@Column(name = "descripcion")` en el atributo `nombre`. No hace falta renombrar el atributo Java.
+```java
+public class HibernateUtil {
+    private static SessionFactory sessionFactory;
 
-**Referencias:** `2.1 Mapeo OMR con Hibernate nativo.pdf` y `2.2 Mapeo OMR JakartaPersistence.pdf`.
+    public static SessionFactory getSessionFactory() {
+        if (sessionFactory == null) {
+            Configuration cfg = new Configuration();
+            cfg.configure("hibernate.cfg.xml");
+            sessionFactory = cfg.buildSessionFactory();
+        }
+        return sessionFactory;
+    }
 
-## Recorrido guiado por los dos proyectos del PDF
+    public static void close() {      // solo al salir de la aplicación
+        if (sessionFactory != null) sessionFactory.close();
+    }
+}
+```
 
-El documento **2.1** enseña Hibernate nativo mediante un proyecto organizado en modelo, DAO, servicio, controlador y vista. La idea central es que los objetos Java no necesitan anotaciones de persistencia cuando su correspondencia se declara en archivos `*.hbm.xml`.
+Veamos qué hace, paso a paso:
 
-### Hibernate nativo: piezas que debes localizar
+1. El atributo `sessionFactory` es `static`: pertenece a la clase y se comparte en todo el programa.
+2. La **primera vez** que se llama a `getSessionFactory()` vale `null`, así que se construye.
+3. `new Configuration()` crea el objeto de configuración y `configure(...)` lee el fichero XML, incluidos los mapeos que registra.
+4. `buildSessionFactory()` valida todo y prepara la fábrica.
+5. Las **siguientes veces** se devuelve la ya creada.
+6. `close()` libera las conexiones al terminar.
 
-- **`Configuration`** lee la configuración y los mapeos.
-- **`SessionFactory`** se construye normalmente una vez y permite crear sesiones.
-- **`Session`** representa la unidad de trabajo con Hibernate.
-- **`Transaction`** delimita cambios que deben confirmarse o revertirse.
-- **`hibernate.cfg.xml`** configura la conexión y declara los mapeos.
-- **`Cliente.hbm.xml`, `Producto.hbm.xml`, `Pedido.hbm.xml`** describen la relación clase-tabla.
+```mermaid
+sequenceDiagram
+    participant D as DAO
+    participant U as HibernateUtil
+    participant F as SessionFactory
+    D->>U: getSessionFactory()
+    alt primera llamada
+        U->>F: lee la configuración y la construye
+    end
+    U-->>D: la misma fábrica
+```
 
-Sigue este orden: abre `pom.xml`; localiza `hibernate.cfg.xml`; compara `Cliente.java` con `Cliente.hbm.xml`; abre `HibernateUtil.java`; después sigue una operación desde `MenuView` hasta `ClienteDao`. No intentes entender todas las capas a la vez.
+!!! tip "Si algo está mal configurado, fallará aquí"
+    Una contraseña errónea, un mapeo no registrado o un nombre de clase mal escrito suelen aparecer al construir la fábrica. Lee el **último** `Caused by` del error: es el que explica la causa.
 
+??? question "Dos DAO distintos llaman a `getSessionFactory()`. ¿Cuántas fábricas se crean?"
+    Una. La segunda llamada encuentra el atributo ya inicializado. (Este ejemplo sencillo no está pensado para varios hilos a la vez.)
 
-### Proyecto: `demo-hibernate-nativo`
+## 7. El patrón de trabajo
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip)**
+Con la fábrica disponible ya podemos hacer lo que queríamos al principio: guardar un cliente. Toda operación que **modifica** datos sigue siempre los mismos cuatro momentos:
 
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** cómo se conectan `Session`, `SessionFactory`, `hibernate.cfg.xml` y los archivos de mapeo XML.
+```mermaid
+flowchart LR
+    A["Abrir<br/>sesión"] --> B["Iniciar<br/>transacción"] --> C["Trabajar<br/>con objetos"] --> D{"¿Ha ido bien?"}
+    D -->|Sí| E["commit"]
+    D -->|No| F["rollback"]
+    E --> G["Cerrar sesión"]
+    F --> G
+```
 
-**Clases de referencia:** `App`, `ClienteController`, `PedidoController`, `ProductoController`, `ClienteDao`, `PedidoDao`, `ProductoDao`, `Cliente`.
+En Java se escribe así:
 
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
+```java
+try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+    Transaction tx = session.beginTransaction();
+    try {
+        session.persist(new Cliente("Ana", "ana@demo.es"));
+        tx.commit();                       // confirma
+    } catch (RuntimeException e) {
+        if (tx.isActive()) tx.rollback();  // deshace, con la sesión aún abierta
+        throw e;                           // no ocultar el error
+    }
+}                                          // la sesión se cierra sola
+```
 
-### Jakarta Persistence: la misma idea con otra API
+Hay **dos bloques `try`**, y cada uno tiene su misión:
 
-El documento **2.2** utiliza el mismo dominio de clientes, productos y pedidos, pero ahora las entidades se describen mediante anotaciones de `jakarta.persistence.*`. La configuración principal se encuentra en `META-INF/persistence.xml`.
+- El **exterior** (*try-with-resources*) garantiza que la sesión se cierre, pase lo que pase.
+- El **interior** decide si los cambios se confirman o se deshacen. Está dentro para que el `rollback` se ejecute **mientras la sesión sigue abierta**.
 
-El cambio fundamental no es la base de datos, sino la **API de trabajo**: `EntityManagerFactory` y `EntityManager` sustituyen al uso directo de `SessionFactory` y `Session` en los ejemplos. Hibernate sigue actuando como proveedor ORM.
+La **transacción** agrupa varias operaciones en una sola: o se guardan todas o ninguna. Piensa en un pedido: no tiene sentido guardar la cabecera si fallan sus líneas.
 
+### Qué método usar en cada caso
 
-### Proyecto: `demo-jackarta-hibernate`
+El patrón no cambia; solo cambia la línea central:
 
-**[Descargar proyecto Maven Java 21](../descargas/ut4/02-mapeo/demo-jackarta-hibernate-Java21.zip)**
-
-Este es el ejemplo asociado a la teoría del curso anterior. **Qué debes observar:** las anotaciones de `Cliente`, `Producto` y `Pedido`, `persistence.xml` y la clase `JPAUtil`.
-
-**Clases de referencia:** `App`, `ClienteController`, `PedidoController`, `ProductoController`, `ClienteDao`, `PedidoDao`, `ProductoDao`, `Cliente`.
-
-!!! warning "Preparación y límites de la revisión"
-    El proyecto conserva su estructura y dependencias del curso anterior. Se ha cambiado la configuración de compilación a Java 21 y se han sustituido las contraseñas de ejemplo por `CAMBIAR_PASSWORD`. Debes preparar la base MySQL correspondiente. **No se ha verificado todavía la ejecución real con MySQL ni la compilación Maven**.
-
-### Actividad comparativa
-
-Abre ambos proyectos y completa:
-
-| Pregunta | Hibernate nativo | Jakarta Persistence |
+| Operación | Método | Necesita transacción |
 |---|---|---|
-| ¿Dónde se configura la conexión? | `hibernate.cfg.xml` | `persistence.xml` |
-| ¿Dónde se describe el mapeo? | `*.hbm.xml` | Anotaciones en las entidades |
-| ¿Qué clase gestiona las operaciones? | `Session` | `EntityManager` |
-| ¿Qué clase crea esos objetos? | `SessionFactory` | `EntityManagerFactory` |
+| Crear | `session.persist(c)` | Sí |
+| Buscar por id | `session.find(Cliente.class, id)` | No |
+| Listar | `session.createQuery("FROM Cliente", Cliente.class).getResultList()` | No |
+| Modificar | `session.merge(c)`, o cambiar un objeto gestionado | Sí |
+| Borrar | `session.remove(c)` | Sí |
 
-??? success "Comprobación"
-    Ambas opciones permiten persistir entidades. La diferencia principal está en las interfaces y los mecanismos de configuración que utilizamos; Hibernate puede intervenir en ambos casos.
+En `FROM Cliente`, `Cliente` es el nombre de la **clase**, no de la tabla: es una consulta HQL.
 
+!!! warning "Tutoriales antiguos"
+    En **Hibernate 7** ya no existen `save()`, `update()`, `saveOrUpdate()` ni `delete()`, y `get()` está obsoleto. Usa `persist()`, `merge()`, `remove()` y `find()`.
 
-## Documentación teórica original de referencia
+### Dónde va este código: el DAO
 
-- [Consultar PDF: 2.1 Mapeo OMR con Hibernate nativo](../descargas/ut4/teoria/2.1%20Mapeo%20OMR%20con%20Hibernate%20nativo.pdf)
-- [Consultar PDF: 2.2 Mapeo OMR JakartaPersistence](../descargas/ut4/teoria/2.2%20Mapeo%20OMR%20JakartaPersistence.pdf)
+Siguiendo las capas del apartado 3, estas operaciones no se escriben en el menú, sino en el DAO. Así el resto del programa pide "dame el cliente 3" sin saber nada de sesiones. Observa que las lecturas son más cortas, porque no necesitan transacción:
+
+```java
+public class ClienteDao {
+
+    public Cliente buscarPorId(int id) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.find(Cliente.class, id);   // null si no existe
+        }
+    }
+
+    public List<Cliente> listar() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery("FROM Cliente", Cliente.class).getResultList();
+        }
+    }
+}
+```
+
+## 8. Estados de un objeto (primera idea)
+
+En el ejemplo anterior, el mismo objeto `Cliente` pasa por situaciones distintas: recién creado, Hibernate no sabe nada de él; tras `persist`, lo vigila; al cerrarse la sesión, deja de hacerlo. Esas situaciones se llaman **estados** y explican muchos comportamientos que al principio sorprenden.
+
+```mermaid
+flowchart LR
+    T["Transient<br/>new Cliente()"] -->|persist| P["Persistent<br/>gestionado"]
+    P -->|session.close| D["Detached<br/>separado"]
+```
+
+Se estudian a fondo en [4.3](03-estados.md).
+
+## 9. Laboratorio: el proyecto `demo-hibernate-nativo`
+
+!!! example "Descarga para este apartado"
+    - [`demo-hibernate-nativo` (ZIP)](../descargas/ut4/02-mapeo/demo-hibernate-nativo-Java21.zip) — proyecto completo, con `script db.sql` en `src/main/resources`
+
+Ahora comprueba sobre una aplicación completa todo el recorrido. Primero ejecútala; después, lee su código en el orden que se indica al final.
+
+1. Descarga y descomprime el ZIP, y ábrelo como proyecto Maven (Java 21).
+2. Ejecuta `src/main/resources/script db.sql` en MySQL, cambiando `CAMBIAR_PASSWORD`.
+3. Pon la misma contraseña en `hibernate.cfg.xml`.
+4. Ejecuta la clase `com.example.App` desde el IDE.
+5. Da de alta un cliente y observa el SQL de la consola.
+
+!!! warning "MySQL 8.4 o posterior"
+    El paso 3 del script (`ALTER USER ... mysql_native_password`) puede fallar porque ese método viene desactivado. **Coméntalo**: no es necesario. Si al conectar aparece `Public Key Retrieval is not allowed`, añade `&amp;allowPublicKeyRetrieval=true` a la URL de `hibernate.cfg.xml` (solo en el entorno local de prácticas).
+
+Recorre el código en este orden: `pom.xml` → `hibernate.cfg.xml` → `Cliente.java` junto a `Cliente.hbm.xml` → `HibernateUtil` → sigue un alta desde `MenuView` hasta `ClienteDao`.
+
+??? tip "Mejora propuesta sobre el código"
+    En los DAO del proyecto, el `catch` está fuera del `try (Session ...)`, así que `rollback()` se llama cuando la sesión ya se ha cerrado. Compáralo con el patrón del apartado 7 y corrígelo.
+
+## 10. Comprueba lo aprendido
+
+Intenta responder antes de desplegar. Si dudas, vuelve al apartado correspondiente.
+
+??? question "1. ¿Qué dos cosas necesita Hibernate para guardar un objeto de una clase?"
+    La configuración de la conexión y el mapeo de la clase (aquí, su `hbm.xml` registrado en `hibernate.cfg.xml`).
+
+??? question "2. Has creado `Producto.hbm.xml` pero obtienes un error de entidad desconocida. ¿Qué has olvidado?"
+    Registrarlo: `<mapping resource="mappings/Producto.hbm.xml"/>`.
+
+??? question "3. ¿Qué pasa si haces `persist()` y no haces `commit()`?"
+    Los cambios no quedan confirmados en la base de datos.
+
+??? question "4. ¿Por qué `Cliente` necesita un constructor sin parámetros?"
+    Porque Hibernate crea los objetos al leer filas y no sabe qué argumentos pasar.
+
+??? example "Reto: escribe `Producto.hbm.xml` (id, nombre obligatorio de 120 caracteres y precio obligatorio)"
+    ```xml
+    <hibernate-mapping>
+        <class name="com.example.model.Producto" table="productos">
+            <id name="id" column="id"><generator class="identity"/></id>
+            <property name="nombre" column="nombre" not-null="true" length="120"/>
+            <property name="precio" column="precio" not-null="true"/>
+        </class>
+    </hibernate-mapping>
+    ```
+
+## Práctica guiada
+
+Para poner en práctica este apartado, descarga **[Práctica: biblioteca con Hibernate nativo (ZIP)](../descargas/ut4/practicas/practica-02-nativo.zip)**. Incluye el enunciado paso a paso en PDF, el proyecto de partida y los scripts SQL. También puedes seguirla [en la web](02-practica-nativo.md).
