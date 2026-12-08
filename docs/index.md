@@ -91,13 +91,13 @@ Aprenderemos a guardar y recuperar objetos Java en una base de datos relacional 
 
 ---
 
-### UT5 · Bases de datos documentales (MongoDB)
+### UT5 · Bases de datos documentales
 
 Trabajaremos con **MongoDB**, una base de datos que guarda la información en documentos, primero desde la consola y después desde Java.
 
 **Contenidos:**
 
-- Modelo documental frente al relacional.
+- Bases de datos NoSQL y modelo documental frente al relacional.
 - Colecciones, documentos y diseño de datos.
 - Conexión desde Java.
 - Alta, baja y modificación.
@@ -105,6 +105,23 @@ Trabajaremos con **MongoDB**, una base de datos que guarda la información en do
 - Componente de acceso a datos.
 
 [:material-arrow-right-circle: Acceder a la UT5](ut5/index.md){ .md-button }
+
+---
+
+### UT6 · Bases de datos objeto-relacionales y orientadas a objetos
+
+Trabajaremos con **PostgreSQL**, una base de datos relacional que incorpora tipos propios, listas y documentos JSON, y con **Hibernate** como alternativa a JDBC.
+
+**Contenidos:**
+
+- Modelo objeto-relacional y bases de datos orientadas a objetos.
+- Enumerados, tipos compuestos y arrays.
+- Documentos JSON con JSONB.
+- Persistencia de objetos con JDBC.
+- Transacciones y acceso concurrente.
+- Componente de acceso a datos con JDBC y Hibernate.
+
+[:material-arrow-right-circle: Acceder a la UT6](ut6/index.md){ .md-button }
 
 ---
 

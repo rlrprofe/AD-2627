@@ -170,6 +170,18 @@ nav:
       - "Glosario": ut5/10-glosario.md
       - "Anexo: Python": ut5/09-anexo-python.md
 
+  - "UT6 · Bases de datos objeto-relacionales y orientadas a objetos":
+      - Guía de la unidad: ut6/index.md
+      - "Preparar el equipo": ut6/00-instalacion.md
+      - "6.1. Introducción": ut6/01-introduccion.md
+      - "6.2. Tipos de PostgreSQL": ut6/02-tipos.md
+      - "6.3. Documentos JSON con JSONB": ut6/03-jsonb.md
+      - "6.4. Persistencia con JDBC": ut6/04-jdbc.md
+      - "6.5. Transacciones": ut6/05-transacciones.md
+      - "6.6. Componente con Hibernate": ut6/06-componente.md
+      - "6.7. Actividades y descargas": ut6/07-actividades.md
+      - "Glosario": ut6/10-glosario.md
+
   - "Anexo · Apache Maven":
       - Guía del anexo: anexo-maven/index.md
       - "Introducción a Maven": anexo-maven/01-introduccion.md
